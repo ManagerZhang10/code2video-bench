@@ -601,3 +601,7 @@
 {"model": "deepseek-v4.1-flash-1017", "task": "B2_mobius", "round": 5, "usd": 0.021805968, "out": 18102, "secs": 585.6, "ts": 1795965568.968066}
 {"model": "deepseek-v4.1-flash-1017", "task": "H3_pixel_wizard", "round": 6, "usd": 0.024311508, "out": 16996, "secs": 76.6, "ts": 1795965591.136381}
 {"model": "deepseek-v4.1-flash-1017", "task": "G3_fireworks", "round": 8, "usd": 0.016478124, "out": 11082, "secs": 67.8, "ts": 1795965599.407382}
+{"model": "deepseek-v4.1-flash-1017", "task": "H3_pixel_wizard", "round": 7, "usd": 0.029152608, "out": 20781, "secs": 102.2, "ts": 1795965694.940088}
+{"model": "deepseek-v4.1-flash-1017", "task": "H3_pixel_wizard", "round": 8, "usd": 0.029330208, "out": 20652, "secs": 101.5, "ts": 1795965797.184793}
+{"model": "deepseek-v4.1-flash-1017", "task": "G1_fish_school", "round": 6, "usd": 0.031992708, "out": 26588, "secs": 458.5, "ts": 1795965834.105093}
+{"model": "deepseek-v4.1-flash-1017", "task": "G2_elephant_toothpaste", "round": 6, "usd": 0.027767592, "out": 23073, "secs": 442.5, "ts": 1795965940.093355}

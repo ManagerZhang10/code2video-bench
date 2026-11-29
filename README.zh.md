@@ -22,7 +22,7 @@
 | SenseNova-6.8-Code2Video | 22 / 24 | 21 / 24 | 19 | 7 |
 | Qwen3.8-27B (thinking) | 0 / 24 | — | — | — |
 | Qwen3.8-27B (no thinking) | 17 / 24 | 22 / 24 | 24 | 1 |
-| DeepSeek V4.1 Flash (1017) | 21 / 24 | 18 / 24 | 16 | 3 |
+| DeepSeek V4.1 Flash (1017) | 21 / 24 | 21 / 24 | 19 | 3 |
 | GPT-6.2 Sol | 23 / 24 | 24 / 24 | 19 | 24 |
 | GPT-6 Astra | 24 / 24 | 24 / 24 | 9 | 24 |
 | Claude Opus 5.5 | 24 / 24 | 24 / 24 | 21 | 24 |
