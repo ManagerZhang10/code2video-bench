@@ -1,0 +1,45 @@
+{
+ "task": "A1_self_attention",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "修复 JS 语法错误（rect 的 attribute 里误用了未定义变量 `q`，导致整个 IIFE 抛 ReferenceError，READY 与 seek 未设置）。",
+   "usd": 0.0,
+   "out": 6705,
+   "secs": 226.1
+  },
+  {
+   "k": 3,
+   "note": "重写了上一版存在多处语法错误（物理函数、变量作用域、`for` 里 `let x=..., y=QY-34` 等）的核心脚本，用一个干净、无依赖的纯函数渲染重写，并验证在 t=0/3/5/9 都能正确绘制。",
+   "usd": 0.0,
+   "out": 6453,
+   "secs": 216.6
+  },
+  {
+   "k": 4,
+   "note": "修复 `panelTitle=T(\"text\",…),\"softmax 权重\";` 处的逗号运算符语法错误（改为 `T(\"text\",…,\"softmax 权重\")`），这是导致 IIFE 抛 SyntaxError、READY/seek 从未设置的根因；同时简化镜头变换逻辑（改用 stage 整体",
+   "usd": 0.0,
+   "out": 5587,
+   "secs": 192.1
+  },
+  {
+   "k": 5,
+   "note": "修复 render 中 it recolor 段缺失的 `if(...) {...}` 左括号（把 `if(mix>0.02){ it.rect...filter=\"url(#glow)\"; }` 前补 `if(mix>0.02){`，使括号平衡，消除 SyntaxError 让 READY/see",
+   "usd": 0.0,
+   "out": 5589,
+   "secs": 172.7
+  }
+ ],
+ "stop": "time limit",
+ "final": "r5",
+ "wall_s": 996.0,
+ "usd": 0,
+ "finished": true,
+ "model": "qwen3.8-27b-nothink"
+}

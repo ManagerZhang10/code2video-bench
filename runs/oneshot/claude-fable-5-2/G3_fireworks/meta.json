@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "G3_fireworks",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 13149,
+  "secs": 124.0
+ },
+ "html_chars": 16302,
+ "wall_s": 124.0
+}

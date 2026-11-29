@@ -1,0 +1,29 @@
+{
+ "task": "C1_double_pendulum",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "缩小摆长比例（S 270→225），悬点上移到 y=830，让摆的最大可达范围完全留在画面内，不再碰左右边缘，也不会碰到标题区；图例和读数下移，避免与摆的可达区重叠。",
+   "usd": 0.12412000000000001,
+   "out": 4782,
+   "secs": 36.0
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.05112800000000001
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 52.8,
+ "usd": 0.1752,
+ "finished": true,
+ "model": "claude-opus-5-5"
+}

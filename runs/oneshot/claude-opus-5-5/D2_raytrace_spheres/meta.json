@@ -1,0 +1,12 @@
+{
+ "model": "claude-opus-5-5",
+ "task": "D2_raytrace_spheres",
+ "ok": true,
+ "usage": {
+  "input_tokens": 973,
+  "output_tokens": 10772,
+  "secs": 103.3
+ },
+ "html_chars": 8582,
+ "wall_s": 103.3
+}

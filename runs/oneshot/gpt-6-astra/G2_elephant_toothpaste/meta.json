@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "G2_elephant_toothpaste",
+ "ok": true,
+ "usage": {
+  "input_tokens": 657,
+  "output_tokens": 3230,
+  "reasoning_tokens": 82,
+  "secs": 60.5
+ },
+ "html_chars": 7811,
+ "wall_s": 60.5
+}

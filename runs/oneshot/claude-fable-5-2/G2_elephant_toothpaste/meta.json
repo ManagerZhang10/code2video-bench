@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "G2_elephant_toothpaste",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 23833,
+  "secs": 271.8
+ },
+ "html_chars": 14910,
+ "wall_s": 271.8
+}

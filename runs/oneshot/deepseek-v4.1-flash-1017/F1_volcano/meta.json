@@ -1,0 +1,12 @@
+{
+ "model": "deepseek-v4.1-flash-1017",
+ "task": "F1_volcano",
+ "ok": true,
+ "usage": {
+  "input_tokens": 627,
+  "output_tokens": 33282,
+  "secs": 182.3
+ },
+ "html_chars": 18795,
+ "wall_s": 182.3
+}

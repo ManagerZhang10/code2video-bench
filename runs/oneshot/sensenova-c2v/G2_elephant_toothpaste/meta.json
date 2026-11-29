@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "G2_elephant_toothpaste",
+ "ok": true,
+ "usage": {
+  "input_tokens": 643,
+  "output_tokens": 12574,
+  "reasoning_tokens": 7642,
+  "secs": 3947.1
+ },
+ "html_chars": 12136,
+ "wall_s": 3947.1
+}

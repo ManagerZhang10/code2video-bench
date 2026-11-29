@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b-nothink",
+ "task": "D2_raytrace_spheres",
+ "ok": true,
+ "usage": {
+  "input_tokens": 625,
+  "output_tokens": 4955,
+  "reasoning_tokens": 0,
+  "secs": 153.6
+ },
+ "html_chars": 12897,
+ "wall_s": 153.6
+}

@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "A2_hash_chain",
+ "ok": true,
+ "usage": {
+  "input_tokens": 682,
+  "output_tokens": 16557,
+  "reasoning_tokens": 12864,
+  "secs": 4054.3
+ },
+ "html_chars": 9818,
+ "wall_s": 4054.3
+}

@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "H3_pixel_wizard",
+ "ok": true,
+ "usage": {
+  "input_tokens": 690,
+  "output_tokens": 10148,
+  "reasoning_tokens": 772,
+  "secs": 115.7
+ },
+ "html_chars": 18673,
+ "wall_s": 115.7
+}

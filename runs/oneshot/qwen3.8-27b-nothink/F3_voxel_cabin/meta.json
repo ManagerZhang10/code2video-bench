@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b-nothink",
+ "task": "F3_voxel_cabin",
+ "ok": true,
+ "usage": {
+  "input_tokens": 626,
+  "output_tokens": 5529,
+  "reasoning_tokens": 0,
+  "secs": 172.1
+ },
+ "html_chars": 14006,
+ "wall_s": 172.1
+}

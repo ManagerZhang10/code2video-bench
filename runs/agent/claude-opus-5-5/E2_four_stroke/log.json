@@ -1,0 +1,29 @@
+{
+ "task": "E2_four_stroke",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "修正冷却片与曲轴箱外壳的剖切方向，让散热片只保留后半圈、曲轴箱改为后半下壳；同时拉远并上移镜头，消除发动机与底部信息面板、副标题的重叠。",
+   "usd": 0.27104,
+   "out": 11057,
+   "secs": 82.8
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.078028
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 105.6,
+ "usd": 0.3491,
+ "finished": true,
+ "model": "claude-opus-5-5"
+}

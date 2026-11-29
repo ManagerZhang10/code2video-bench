@@ -1,0 +1,12 @@
+{
+ "model": "claude-opus-5-5",
+ "task": "H1_solar_system",
+ "ok": true,
+ "usage": {
+  "input_tokens": 954,
+  "output_tokens": 5979,
+  "secs": 50.1
+ },
+ "html_chars": 8858,
+ "wall_s": 50.1
+}

@@ -1,0 +1,29 @@
+{
+ "task": "G2_elephant_toothpaste",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "修掉背景在 y=300 处的暗角硬边（暗角改为全画布），加大泡沫横向飞散并降低堆积休止角，让泡沫更多落到瓶子周围的桌面上堆开，同时略加密泡沫柱。",
+   "usd": 0.5925878,
+   "out": 10128,
+   "secs": 77.7
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.2254832
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 92.7,
+ "usd": 0.8181,
+ "finished": true,
+ "model": "claude-fable-5-2"
+}

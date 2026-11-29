@@ -1,0 +1,22 @@
+{
+ "task": "H3_pixel_wizard",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "DONE",
+   "usd": 0.2832392
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r1",
+ "wall_s": 19.0,
+ "usd": 0.2832,
+ "finished": true,
+ "model": "claude-fable-5-2"
+}

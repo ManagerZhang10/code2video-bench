@@ -1,0 +1,12 @@
+{
+ "model": "deepseek-v4.1-flash-1017",
+ "task": "C2_wave_interference",
+ "ok": true,
+ "usage": {
+  "input_tokens": 622,
+  "output_tokens": 22912,
+  "secs": 141.3
+ },
+ "html_chars": 8181,
+ "wall_s": 141.3
+}

@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b-nothink",
+ "task": "A2_hash_chain",
+ "ok": true,
+ "usage": {
+  "input_tokens": 646,
+  "output_tokens": 4750,
+  "reasoning_tokens": 0,
+  "secs": 147.0
+ },
+ "html_chars": 12029,
+ "wall_s": 147.0
+}

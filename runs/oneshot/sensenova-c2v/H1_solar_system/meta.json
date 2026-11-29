@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "H1_solar_system",
+ "ok": true,
+ "usage": {
+  "input_tokens": 671,
+  "output_tokens": 6456,
+  "reasoning_tokens": 3474,
+  "secs": 451.4
+ },
+ "html_chars": 6887,
+ "wall_s": 451.4
+}

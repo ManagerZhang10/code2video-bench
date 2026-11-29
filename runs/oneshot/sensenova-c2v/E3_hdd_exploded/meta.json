@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "E3_hdd_exploded",
+ "ok": true,
+ "usage": {
+  "input_tokens": 671,
+  "output_tokens": 12646,
+  "reasoning_tokens": 6313,
+  "secs": 2222.3
+ },
+ "html_chars": 14744,
+ "wall_s": 2222.3
+}

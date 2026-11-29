@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "H2_kinetic_type",
+ "ok": true,
+ "usage": {
+  "input_tokens": 651,
+  "output_tokens": 9534,
+  "reasoning_tokens": 5790,
+  "secs": 2119.0
+ },
+ "html_chars": 9382,
+ "wall_s": 2119.0
+}

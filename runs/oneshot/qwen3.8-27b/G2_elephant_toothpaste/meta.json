@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b",
+ "task": "G2_elephant_toothpaste",
+ "ok": true,
+ "usage": {
+  "input_tokens": 643,
+  "output_tokens": 9915,
+  "reasoning_tokens": 1274,
+  "secs": 304.6
+ },
+ "html_chars": 18166,
+ "wall_s": 304.6
+}

@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "F1_volcano",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 21107,
+  "secs": 220.6
+ },
+ "html_chars": 21336,
+ "wall_s": 220.6
+}

@@ -1,0 +1,210 @@
+改动：把 5 个区块放大并重新居中排布，加粗字段、增大标题，让区块内部三个字段（数据/本块哈希/上一块哈希）和连接箭头在 1080×1440 竖屏里清晰可辨，同时保留只改第 2 块数据、红色按 2→3→4→5 顺序向后传染的逻辑。
+
+```html
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1440">
+<style>
+  html,body{margin:0;padding:0;width:1080px;height:1440px;overflow:hidden;background:#0d1117;
+    font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Source Han Sans SC',system-ui,sans-serif;}
+  #stage{position:relative;width:1080px;height:1440px;overflow:hidden;}
+  #stage::before{content:'';position:absolute;inset:0;
+    background:radial-gradient(120% 75% at 50% 6%,#16223c 0%,#0b1019 55%,#070a10 100%);}
+  #stage::after{content:'';position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 2px,transparent 2px 44px);
+    mix-blend-mode:screen;opacity:.5;}
+  .grid{position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(120,150,200,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,200,.05) 1px,transparent 1px);
+    background-size:50px 50px;mask-image:radial-gradient(130% 100% at 50% 50%,#000 40%,transparent 92%);}
+  .vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 260px 60px rgba(0,0,0,.6);}
+  .layer{position:absolute;inset:0;}
+  .svg{position:absolute;inset:0;width:1080px;height:1440px;pointer-events:none;}
+
+  .header{position:absolute;top:40px;left:52px;right:52px;z-index:6;}
+  .kicker{font-size:24px;letter-spacing:4px;color:#7583a3;font-weight:600;}
+  .kicker .no{color:#f85149;margin-right:12px;}
+  .title{font-size:86px;font-weight:800;color:#f3f7ff;line-height:1;margin-top:10px;letter-spacing:6px;}
+  .sub{font-size:34px;color:#a2b0cc;margin-top:16px;font-weight:500;letter-spacing:1px;}
+  .sub em{color:#ff5a52;font-style:normal;font-weight:800;}
+
+  .legend{position:absolute;left:52px;top:232px;display:flex;gap:34px;align-items:center;z-index:6;}
+  .lg{font-size:25px;color:#9dabca;letter-spacing:1px;}
+  .sw{display:inline-block;width:20px;height:20px;border-radius:6px;margin-right:10px;vertical-align:-4px;}
+  .sw.good{background:#41e08a;box-shadow:0 0 14px rgba(65,224,138,.7);}
+  .sw.bad{background:#ff5a52;box-shadow:0 0 14px rgba(255,90,82,.7);}
+
+  .block{position:absolute;z-index:5;
+    background:linear-gradient(180deg,rgba(30,42,68,.97),rgba(15,22,40,.98));
+    border:2px solid #2c3d60;border-radius:16px;overflow:visible;
+    box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);}
+  .bhead{display:flex;align-items:center;justify-content:space-between;padding:13px 14px 11px;border-bottom:1px solid rgba(255,255,255,.08);}
+  .idx{font-size:34px;font-weight:800;color:#3a5688;line-height:1;}
+  .idx b{font-size:20px;color:#4d6ba1;}
+  .status{font-size:19px;font-weight:800;letter-spacing:1px;}
+  .row{display:flex;flex-direction:column;padding:12px 14px 12px;border-bottom:1px solid rgba(255,255,255,.06);}
+  .row:last-child{border-bottom:none;}
+  .flabel{font-size:16px;letter-spacing:1px;color:#6f80a0;display:flex;align-items:center;gap:8px;font-weight:600;}
+  .flabel .k{color:#566a92;font-size:13px;letter-spacing:1px;}
+  .fval{font-family:'SFMono-Regular',ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace;
+    font-size:23px;font-weight:700;letter-spacing:.3px;white-space:nowrap;margin-top:7px;}
+  .data .ed{display:inline;font-weight:900;color:#ff5a52;}
+  .tick{display:inline-block;width:8px;height:8px;border-radius:50%;background:#41e08a;box-shadow:0 0 10px rgba(65,224,138,.8);}
+
+  .badge{position:absolute;top:-22px;right:-22px;width:64px;height:64px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#fff;
+    background:radial-gradient(circle at 40% 35%,#ff6a60,#e11d12);
+    box-shadow:0 0 24px rgba(255,60,50,.8),0 0 0 5px rgba(255,90,82,.25),0 8px 20px rgba(0,0,0,.55);
+    transform:scale(0) rotate(-40deg);opacity:0;z-index:9;}
+
+  .foot{position:absolute;left:0;right:0;bottom:34px;height:48px;display:flex;align-items:center;justify-content:center;z-index:6;}
+  .ftext{font-size:32px;color:#c9d4ea;letter-spacing:2px;font-weight:600;opacity:0;transform:translateY(14px);}
+  .ftext em{color:#ff5a52;font-style:normal;font-weight:800;}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grid"></div>
+  <div class="header">
+    <div class="kicker"><span class="no">02</span> 测试 · 结构图解</div>
+    <div class="title">哈希链</div>
+    <div class="sub">改一个字，<em>后面全部失效</em></div>
+  </div>
+  <div class="legend">
+    <div class="lg"><span class="sw good"></span>哈希一致 · 有效</div>
+    <div class="lg"><span class="sw bad"></span>哈希不匹配 · 失效</div>
+  </div>
+
+  <div class="layer">
+    <svg id="wires" class="svg"></svg>
+    <div id="blocks"></div>
+  </div>
+
+  <div class="foot"><div class="ftext" id="ftext">改动沿链向后传播 —— 后续区块 <em>全部失效</em></div></div>
+  <div class="vignette"></div>
+</div>
+
+<script>
+(function(){
+  const NS="http://www.w3.org/2000/svg";
+  const BW=176, BH=540, TOP=330;
+  const GAPX=(1080-2*40-5*BW)/4;
+  const L0=40;
+  const BLKX = i => L0 + i*(BW+GAPX);
+  const yHash=0.40*BH, yPrev=0.76*BH;
+
+  const GOOD="#41e08a", GOOD2="#2bc98c", BAD="#ff5a52", GRAY="#6a7a9c";
+
+  const DATA=["交易 转账 100","交易 转账 200","交易 转账 300","交易 转账 400","交易 转账 500"];
+  const HASH=["a3f9","7b2e","c41d","9e05","f6b8"];
+  const H2  =["a3f9","d8a1","d8a1","d8a1","d8a1"];
+  const PREV=["0000","a3f9","7b2e","c41d","9e05"];
+  const PREV2=["0000","a3f9","d8a1","d8a1","d8a1"];
+
+  const H1=3.6, H2s=4.7, INF=[5.6,6.5,7.4,8.3];
+
+  function hashHTML(h){let s=h.slice(0,3);for(let k=0;k<3;k++)s+="·"+h.slice(3+k*3,6+k*3);return s;}
+  function dataHTML(i){
+    if(i===1){const d="交易 转账 500";const p=d.indexOf("5");
+      return d.slice(0,p)+`<span class="ed">${d[p]}</span>`+d.slice(p+1);}
+    return DATA[i];
+  }
+
+  const blk=document.getElementById("blocks");
+  const refs=[];
+  for(let i=0;i<5;i++){
+    const b=document.createElement("div");b.className="block";
+    b.style.left=BLKX(i)+"px"; b.style.top=TOP+"px"; b.style.width=BW+"px"; b.style.height=BH+"px";
+    b.innerHTML=`
+      <div class="bhead"><span class="idx"><b>#</b>${i+1}</span><span class="status ok">✓ 有效</span></div>
+      <div class="row"><div class="flabel">数据 <span class="k">DATA</span></div><div class="fval data">${dataHTML(i)}</div></div>
+      <div class="row"><div class="flabel"><span class="tick"></span>本块哈希 <span class="k">HASH</span></div><div class="fval hash">${hashHTML(HASH[i])}</div></div>
+      <div class="row"><div class="flabel"><span class="k">▲</span>上一块哈希 <span class="k">PREV</span></div><div class="fval prev">${hashHTML(PREV[i])}</div></div>
+      <div class="badge">✗</div>`;
+    blk.appendChild(b);
+    refs.push({root:b,idx:b.querySelector(".idx"),status:b.querySelector(".status"),
+      data:b.querySelector(".data"),hash:b.querySelector(".hash"),prev:b.querySelector(".prev"),
+      badge:b.querySelector(".badge")});
+  }
+
+  const wireEl=document.getElementById("wires");
+  const wires=[];
+  for(let i=0;i<4;i++){
+    const x1=BLKX(i)+BW;
+    const y1=TOP+yHash;
+    const x2=x1+GAPX/2;
+    const y2=TOP+yPrev;
+    const x3=BLKX(i+1);
+    const d=`M ${x1} ${y1} L ${x2} ${y1} L ${x2} ${y2} L ${x3} ${y2}`;
+    const g=document.createElementNS(NS,"g");
+    g.innerHTML=`
+      <path class="wire" d="${d}" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="arrow" d="M ${x3} ${y2} l -16 -9 l 0 18 Z" fill="#7d90b4"/>`;
+    const base=g.querySelector(".wire");base.setAttribute("stroke",GRAY);
+    wireEl.appendChild(g);
+    wires.push({base,arrow:g.querySelector(".arrow")});
+  }
+  const ftext=document.getElementById("ftext");
+  const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+
+  function compute(t){
+    const selfBad=[0,0,0,0,0], badge=[0,0,0,0,0];
+    let wcol=GRAY, wglow=0;
+    if(t>=H1){selfBad[1]=1;badge[1]=1;}
+    if(t>=H2s){selfBad[1]=1;wcol=BAD;wglow=Math.max(wglow,.6);}
+    for(let k=2;k<5;k++){
+      const it=ease((t-INF[k-2])/0.5);
+      if(it>0){selfBad[k]=it;badge[k]=it;wcol=BAD;wglow=Math.max(wglow,it*.95);}
+    }
+    const ft=ease((t-8.3)/0.5);
+
+    for(let i=0;i<5;i++){
+      const r=refs[i];
+      const bad=selfBad[i];
+      r.data.style.color=(i===1&&t>=H1)?BAD:GOOD2;
+      if(selfBad[i]>=1){r.hash.textContent=hashHTML(H2[i]);r.hash.style.color=BAD;}
+      else{r.hash.textContent=hashHTML(HASH[i]);r.hash.style.color=GOOD;}
+      r.prev.textContent=hashHTML(PREV[i]);
+      r.prev.style.color=bad>=1?BAD:GRAY;
+      r.idx.style.color=(i===1&&selfBad[i]>=1)?BAD:"#3a5688";
+      r.status.style.color=bad?BAD:GOOD;
+      r.status.textContent=bad?"✗ 失效":"✓ 有效";
+      const bs=Math.min(1,badge[i]);
+      r.badge.style.transform=`scale(${bs}) rotate(${(1-bs)*-40}deg)`;
+      r.badge.style.opacity=bs;
+      r.root.style.borderColor=bad?BAD:"#2c3d60";
+      r.root.style.boxShadow= bad?`0 18px 44px rgba(0,0,0,.55),0 0 ${22*bs}px ${7*bs}px rgba(255,80,70,${0.35*bs})`:`0 18px 44px rgba(0,0,0,.55)`;
+    }
+    for(const w of wires){
+      w.base.setAttribute("stroke",wcol);
+      w.arrow.setAttribute("fill",wcol);
+      w.base.style.filter=wglow>0?`drop-shadow(0 0 ${6*wglow}px ${BAD})`:"none";
+      w.base.style.opacity=0.45+0.55*wglow;
+    }
+    ftext.style.opacity=ft; ftext.style.transform=`translateY(${(1-ft)*14}px)`;
+  }
+
+  function resetStatic(){
+    for(let i=0;i<5;i++){
+      const r=refs[i];
+      r.data.innerHTML=dataHTML(i);r.data.style.color=GOOD2;
+      r.hash.textContent=hashHTML(HASH[i]);r.hash.style.color=GOOD;
+      r.prev.textContent=hashHTML(PREV[i]);r.prev.style.color=GRAY;
+      r.idx.style.color="#3a5688";
+      r.status.textContent="✓ 有效";r.status.style.color=GOOD;
+      r.badge.style.transform="scale(0) rotate(-40deg)";r.badge.style.opacity=0;
+      r.root.style.borderColor="#2c3d60";r.root.style.boxShadow="0 18px 44px rgba(0,0,0,.55)";
+    }
+    for(const w of wires){w.base.setAttribute("stroke",GRAY);w.arrow.setAttribute("fill",GRAY);w.base.style.filter="none";w.base.style.opacity=1;}
+    ftext.style.opacity=0;ftext.style.transform="translateY(14px)";
+  }
+
+  window.seek=async(t)=>{resetStatic();compute(t);};
+  window.DUR=10;
+  window.READY=true;
+})();
+</script>
+</body>
+</html>
+```

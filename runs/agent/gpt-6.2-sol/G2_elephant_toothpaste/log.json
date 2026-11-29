@@ -1,0 +1,29 @@
+{
+ "task": "G2_elephant_toothpaste",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "修复脚本与浏览器全局 `location` 的命名冲突，并加强瓶口泡沫柱的连续性、回落层次和堆积阴影。",
+   "usd": 0.07741350000000001,
+   "out": 6203,
+   "secs": 72.5
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.019295999999999997
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 126.4,
+ "usd": 0.0967,
+ "finished": true,
+ "model": "gpt-6.2-sol"
+}

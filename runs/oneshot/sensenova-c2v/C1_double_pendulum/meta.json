@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "C1_double_pendulum",
+ "ok": true,
+ "usage": {
+  "input_tokens": 661,
+  "output_tokens": 14110,
+  "reasoning_tokens": 10279,
+  "secs": 3986.4
+ },
+ "html_chars": 9176,
+ "wall_s": 3986.4
+}

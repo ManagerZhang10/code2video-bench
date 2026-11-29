@@ -1,0 +1,12 @@
+{
+ "model": "deepseek-v4.1-flash-1017",
+ "task": "F2_block_tower",
+ "ok": true,
+ "usage": {
+  "input_tokens": 625,
+  "output_tokens": 27881,
+  "secs": 478.4
+ },
+ "html_chars": 11619,
+ "wall_s": 478.4
+}

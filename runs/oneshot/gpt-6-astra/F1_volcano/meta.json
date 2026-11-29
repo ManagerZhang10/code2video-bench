@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "F1_volcano",
+ "ok": true,
+ "usage": {
+  "input_tokens": 667,
+  "output_tokens": 4560,
+  "reasoning_tokens": 435,
+  "secs": 79.8
+ },
+ "html_chars": 10906,
+ "wall_s": 79.8
+}

@@ -1,0 +1,29 @@
+{
+ "task": "D3_moon_phase",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "修正右侧亏月（满月之后）亮区计算错误，使满月→下弦→残月显示正确；调整俯视图轨道与标签位置，避免「新月/满月」标签被裁切或越过分隔线，并把「月球」标签移到轨道内侧，不再与位置标签重叠。",
+   "usd": 0.18879600000000002,
+   "out": 7684,
+   "secs": 60.1
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.063736
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 80.3,
+ "usd": 0.2525,
+ "finished": true,
+ "model": "claude-opus-5-5"
+}

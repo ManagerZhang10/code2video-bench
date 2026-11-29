@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "E1_crank_slider",
+ "ok": true,
+ "usage": {
+  "input_tokens": 662,
+  "output_tokens": 13794,
+  "reasoning_tokens": 10143,
+  "secs": 3981.1
+ },
+ "html_chars": 10066,
+ "wall_s": 3981.1
+}

@@ -1,0 +1,30 @@
+# Serve SenseNova-6.8-Code2Video or its base model Qwen3.8-27B on one H100 80GB with vLLM (SkyPilot task).
+#   sky launch -c c2v-sensenova infra/vllm.yaml --secret VLLM_API_KEY=... \
+#     --env MODEL=sensenova/SenseNova-6.8-Code2Video --env NAME=sensenova-code2video
+#   sky launch -c c2v-qwen infra/vllm.yaml --secret VLLM_API_KEY=... --env MODEL=Qwen/Qwen3.8-27B --env NAME=qwen3.8-27b
+#   export SENSENOVA_BASE_URL=http://$(sky status --endpoint 8000 c2v-sensenova)/v1
+# Both models were served with exactly these flags in the published runs. --max-num-seqs 64 is needed because the
+# hybrid attention/Mamba layers cap the number of concurrent sequences.
+resources:
+  accelerators: H100:1
+  use_spot: true
+  disk_size: 300
+  ports: 8000
+envs:
+  MODEL: sensenova/SenseNova-6.8-Code2Video
+  NAME: sensenova-code2video
+  MAX_LEN: "131072"
+secrets:
+  VLLM_API_KEY: null
+setup: |
+  pip install -U uv
+  uv venv $HOME/venv --python 3.12 && . $HOME/venv/bin/activate
+  uv pip install -U vllm "huggingface_hub[hf_transfer]"
+  HF_HUB_ENABLE_HF_TRANSFER=1 hf download $MODEL --local-dir $HOME/model
+run: |
+  . $HOME/venv/bin/activate
+  vllm serve $HOME/model --served-model-name $NAME --api-key $VLLM_API_KEY \
+    --max-model-len $MAX_LEN --gpu-memory-utilization 0.92 \
+    --kv-cache-dtype fp8 --enable-prefix-caching --max-num-seqs 64 \
+    --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder \
+    --host 0.0.0.0 --port 8000

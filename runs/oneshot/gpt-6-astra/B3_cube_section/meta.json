@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "B3_cube_section",
+ "ok": true,
+ "usage": {
+  "input_tokens": 668,
+  "output_tokens": 2535,
+  "reasoning_tokens": 309,
+  "secs": 44.6
+ },
+ "html_chars": 5319,
+ "wall_s": 44.6
+}

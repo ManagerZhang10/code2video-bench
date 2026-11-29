@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "H2_kinetic_type",
+ "ok": true,
+ "usage": {
+  "input_tokens": 647,
+  "output_tokens": 1997,
+  "reasoning_tokens": 0,
+  "secs": 38.0
+ },
+ "html_chars": 5347,
+ "wall_s": 38.0
+}

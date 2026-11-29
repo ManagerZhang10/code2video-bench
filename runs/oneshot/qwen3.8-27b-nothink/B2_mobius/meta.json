@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b-nothink",
+ "task": "B2_mobius",
+ "ok": true,
+ "usage": {
+  "input_tokens": 636,
+  "output_tokens": 3696,
+  "reasoning_tokens": 0,
+  "secs": 112.9
+ },
+ "html_chars": 9661,
+ "wall_s": 112.9
+}

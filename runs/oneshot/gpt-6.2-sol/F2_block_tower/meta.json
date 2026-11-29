@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "F2_block_tower",
+ "ok": true,
+ "usage": {
+  "input_tokens": 646,
+  "output_tokens": 5083,
+  "reasoning_tokens": 1200,
+  "secs": 59.3
+ },
+ "html_chars": 11700,
+ "wall_s": 59.3
+}

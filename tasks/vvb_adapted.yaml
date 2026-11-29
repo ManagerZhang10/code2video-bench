@@ -1,0 +1,108 @@
+# Code2Video Bench — tasks adapted from VibeVideoBench (license: CC BY-NC-SA 4.0, see tasks/LICENSE.md)
+# Each task is a heavily shortened (<=10 s, single shot) rewrite of the VibeVideoBench task named in `source`.
+# VibeVideoBench: https://github.com/vibevideobench/VibeVideoBench  data: https://huggingface.co/datasets/diaomuxi/vibevideobench
+tasks:
+- id: A1_self_attention
+  axis: A
+  title: 自注意力
+  title_en: Self-attention
+  subtitle: 每个词都在看别的词
+  dur: 10
+  source: adapted from VibeVideoBench PA01
+  prompt: 句子「The animal didn't cross the street because it was tired」横排成一行词块。镜头聚焦词「it」：它发出 Query 箭头，和每个词的 Key 做点积，连线粗细和亮度代表注意力权重，「animal」那条最粗最亮；最后各词的 Value 按权重汇入「it」，「it」的颜色变成和「animal」接近。角落用小字标出 softmax(QKᵀ/√d)·V。
+  checks:
+  - 11 个词块完整可读
+  - it 发出到所有词的连线
+  - animal 的权重明显最大
+  - Value 加权汇入 it 的过程可见
+- id: A2_hash_chain
+  axis: A
+  title: 哈希链
+  title_en: Hash chain
+  subtitle: 改一个字，后面全部失效
+  dur: 10
+  source: adapted from VibeVideoBench W0051
+  prompt: 5 个区块从左到右排成链，每块显示「数据 / 本块哈希 / 上一块哈希」，箭头把上一块哈希连到下一块。第 2 块的数据被改了一个字，它的哈希重新计算并变红，随后红色沿箭头逐块传染到第 5 块，每块都出现 ✗。
+  checks:
+  - 5 个区块和连接箭头
+  - 每块含三个字段
+  - 只改了第 2 块数据
+  - 红色按顺序向后传染
+- id: A3_binary_search
+  axis: A
+  title: 二分查找
+  title_en: Binary search
+  subtitle: 每一步砍掉一半
+  dur: 9
+  source: adapted from VibeVideoBench ZH25
+  prompt: 16 个有序数字的格子（3 到 61），查找 47。用 lo / mid / hi 三个指针标记，每一步比较 mid 后把不可能的一半变灰，直到命中 47 高亮。底部显示「第 n 步」，总步数 ≤4。
+  checks:
+  - 16 个有序数字
+  - lo/mid/hi 指针可见
+  - 每步灰掉一半
+  - 最终命中 47 且不超过 4 步
+- id: B3_cube_section
+  axis: B
+  title: 正方体的截面
+  title_en: Cross-sections of a cube
+  subtitle: 一刀切下去，最多是六边形
+  dur: 10
+  source: adapted from VibeVideoBench ZH01
+  prompt: 线框半透明正方体缓慢转动，一个半透明平面沿体对角线方向从一个顶点平移到对角顶点，平面与正方体的截面实时填色并标出边数：从三角形变成六边形（正六边形出现在中点时）再变回三角形。
+  checks:
+  - 正方体与切割平面都可见
+  - 截面多边形实时更新
+  - 中点处为正六边形
+  - 边数标注正确
+- id: C3_galton_board
+  axis: C
+  title: 高尔顿板
+  title_en: Galton board
+  subtitle: 一颗颗随机，一堆就是正态
+  dur: 10
+  source: adapted from VibeVideoBench ZH08
+  prompt: 竖直的高尔顿板，12 排钉子，小球从顶部连续落下，每碰一颗钉子随机左右弹开，落入底部槽中堆积。随着球数增加，柱状堆积逐渐贴合一条叠加的正态曲线。显示已落下的球数。
+  checks:
+  - 钉阵与落球物理可信
+  - 底部槽内堆积
+  - 分布逐渐呈钟形
+  - 叠加的正态曲线
+- id: E2_four_stroke
+  axis: E
+  title: 四冲程
+  title_en: Four-stroke engine
+  subtitle: 一个活塞，曲轴转两圈
+  dur: 10
+  source: adapted from VibeVideoBench W0048
+  prompt: 单缸发动机 3D 剖视图：活塞、连杆、曲轴、进气门、排气门、火花塞。依次演示进气（进气门开、蓝色混合气进入）、压缩（两门关）、做功（火花塞闪光、橙色燃烧）、排气（排气门开、灰色废气排出）。屏幕显示当前冲程名称和曲轴转角 0–720°。
+  checks:
+  - 剖视结构完整
+  - 气门开闭时序正确
+  - 做功时火花与燃烧
+  - 曲轴转角到 720°
+- id: F3_voxel_cabin
+  axis: F
+  title: 体素小屋
+  title_en: Voxel cabin build
+  subtitle: 一块一块，搭出一个家
+  dur: 10
+  source: adapted from VibeVideoBench D0013
+  prompt: 雪地针叶林中，体素方块逐层搭出一座八边形小木屋：地基一圈 → 浅色木墙逐层升高（留出门窗洞）→ 深色木屋顶逐层内收封顶 → 门口两盏暖色灯亮起，窗户透出暖光。镜头绕小屋缓慢旋转。
+  checks:
+  - 八边形平面
+  - 墙体逐层升高留门窗
+  - 屋顶逐层内收
+  - 暖灯亮起
+- id: H3_pixel_wizard
+  axis: H
+  title: 像素巫师
+  title_en: Pixel-art wizard
+  subtitle: 蓄力、施法、回收
+  dur: 8
+  source: adapted from VibeVideoBench W0042
+  prompt: 像素风横版场景，一个像素小巫师完整演示一次施法循环：举杖蓄力（法杖顶端光球逐渐变大、粒子向内收拢）→ 释放（光球飞出击中右侧木桩，爆出像素火花）→ 收杖回到待机呼吸动作。像素颗粒要统一，不出现平滑抗锯齿边缘。
+  checks:
+  - 像素风统一无抗锯齿
+  - 蓄力光球变大
+  - 光球飞出命中木桩
+  - 回到待机动作

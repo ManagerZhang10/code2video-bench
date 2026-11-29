@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b-nothink",
+ "task": "A3_binary_search",
+ "ok": true,
+ "usage": {
+  "input_tokens": 637,
+  "output_tokens": 3830,
+  "reasoning_tokens": 0,
+  "secs": 117.2
+ },
+ "html_chars": 9757,
+ "wall_s": 117.2
+}

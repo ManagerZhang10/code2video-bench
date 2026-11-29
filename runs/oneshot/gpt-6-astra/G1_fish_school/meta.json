@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "G1_fish_school",
+ "ok": true,
+ "usage": {
+  "input_tokens": 646,
+  "output_tokens": 3699,
+  "reasoning_tokens": 169,
+  "secs": 65.6
+ },
+ "html_chars": 8610,
+ "wall_s": 65.6
+}

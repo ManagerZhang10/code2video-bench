@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "F3_voxel_cabin",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 16326,
+  "secs": 170.3
+ },
+ "html_chars": 14492,
+ "wall_s": 170.3
+}

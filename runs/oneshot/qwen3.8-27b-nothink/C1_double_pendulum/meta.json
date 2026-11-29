@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b-nothink",
+ "task": "C1_double_pendulum",
+ "ok": true,
+ "usage": {
+  "input_tokens": 625,
+  "output_tokens": 4289,
+  "reasoning_tokens": 0,
+  "secs": 131.9
+ },
+ "html_chars": 9838,
+ "wall_s": 131.9
+}

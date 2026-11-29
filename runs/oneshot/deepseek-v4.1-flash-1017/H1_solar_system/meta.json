@@ -1,0 +1,12 @@
+{
+ "model": "deepseek-v4.1-flash-1017",
+ "task": "H1_solar_system",
+ "ok": true,
+ "usage": {
+  "input_tokens": 645,
+  "output_tokens": 15626,
+  "secs": 93.5
+ },
+ "html_chars": 8419,
+ "wall_s": 93.5
+}

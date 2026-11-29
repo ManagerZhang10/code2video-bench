@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "C1_double_pendulum",
+ "ok": true,
+ "usage": {
+  "input_tokens": 664,
+  "output_tokens": 5153,
+  "reasoning_tokens": 1137,
+  "secs": 59.4
+ },
+ "html_chars": 10152,
+ "wall_s": 59.4
+}

@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "B3_cube_section",
+ "ok": true,
+ "usage": {
+  "input_tokens": 668,
+  "output_tokens": 4485,
+  "reasoning_tokens": 866,
+  "secs": 53.7
+ },
+ "html_chars": 9108,
+ "wall_s": 53.7
+}

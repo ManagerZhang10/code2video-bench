@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "D2_raytrace_spheres",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 21561,
+  "secs": 231.5
+ },
+ "html_chars": 12852,
+ "wall_s": 231.5
+}

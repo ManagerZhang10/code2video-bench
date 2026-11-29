@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "E3_hdd_exploded",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 28733,
+  "secs": 306.6
+ },
+ "html_chars": 15997,
+ "wall_s": 306.6
+}

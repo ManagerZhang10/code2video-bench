@@ -1,0 +1,29 @@
+{
+ "task": "B1_fourier_cat",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "将起收笔点移到猫背，给椭圆下缘留足空间，并让 128 圆轮廓在第 9 秒前闭合，收笔后淡化圆链以突出双耳和尾巴。",
+   "usd": 0.14936,
+   "out": 2792,
+   "secs": 35.3
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.051680000000000004
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 50.0,
+ "usd": 0.201,
+ "finished": true,
+ "model": "gpt-6-astra"
+}

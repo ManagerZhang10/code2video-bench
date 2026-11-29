@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "E1_crank_slider",
+ "ok": true,
+ "usage": {
+  "input_tokens": 669,
+  "output_tokens": 3607,
+  "reasoning_tokens": 271,
+  "secs": 56.9
+ },
+ "html_chars": 9009,
+ "wall_s": 56.9
+}

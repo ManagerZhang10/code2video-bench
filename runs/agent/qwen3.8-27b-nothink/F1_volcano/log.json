@@ -1,0 +1,38 @@
+{
+ "task": "F1_volcano",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "修复 `ppy`/`ppz` 重复声明导致的 SyntaxError，删除无用的死函数，并把 boot 改为幂等可重入。",
+   "usd": 0.0,
+   "out": 8238,
+   "secs": 276.6
+  },
+  {
+   "k": 3,
+   "note": "`makeTerrain` 里 `base.copy(rock)` 之前 `base` 尚未初始化导致 `undefined.copy` 抛错；改成 `base.copy(rockDark).lerp(rock, clamp((h-2.4)/4,0,1))`（同时修正了原来颜色随高度反向的 bug）",
+   "usd": 0.0,
+   "out": 8296,
+   "secs": 281.1
+  },
+  {
+   "k": 4,
+   "note": "大幅削弱辉光/泛光/大气叠加强度并把发光贴图尺寸缩小，让画面回到黄昏基调、露出火山地形与烟柱结构；提高烟柱灰度透明度让翻滚体积清晰，同时保留底部岩浆照亮；把火山口位置下移并加大，使喷发中心位于画面中部而非顶部边缘。",
+   "usd": 0.0,
+   "out": 8395,
+   "secs": 283.6
+  }
+ ],
+ "stop": "time limit",
+ "final": "r4",
+ "wall_s": 940.8,
+ "usd": 0,
+ "finished": true,
+ "model": "qwen3.8-27b-nothink"
+}

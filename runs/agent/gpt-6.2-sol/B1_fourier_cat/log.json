@@ -1,0 +1,29 @@
+{
+ "task": "B1_fourier_cat",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "提前完成三次描线，让关键帧分别展示闭合的椭圆、粗描和细描；收笔后淡化圆链，突出猫耳、卷尾和闭合点。",
+   "usd": 0.062942,
+   "out": 4966,
+   "secs": 58.5
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.016492
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 67.0,
+ "usd": 0.0794,
+ "finished": true,
+ "model": "gpt-6.2-sol"
+}

@@ -1,0 +1,29 @@
+{
+ "task": "H1_solar_system",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "放大行星和轨道线、增大标签字体、优化布局居中、增强日期计数器可见度",
+   "usd": 0.0,
+   "out": 3558,
+   "secs": 112.2
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 153.5,
+ "usd": 0,
+ "finished": true,
+ "model": "sensenova-c2v"
+}

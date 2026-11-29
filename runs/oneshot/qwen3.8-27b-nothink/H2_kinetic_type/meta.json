@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b-nothink",
+ "task": "H2_kinetic_type",
+ "ok": true,
+ "usage": {
+  "input_tokens": 615,
+  "output_tokens": 5123,
+  "reasoning_tokens": 0,
+  "secs": 158.6
+ },
+ "html_chars": 12488,
+ "wall_s": 158.6
+}

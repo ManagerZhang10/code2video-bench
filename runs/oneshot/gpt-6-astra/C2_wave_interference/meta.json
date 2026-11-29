@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "C2_wave_interference",
+ "ok": true,
+ "usage": {
+  "input_tokens": 653,
+  "output_tokens": 3194,
+  "reasoning_tokens": 283,
+  "secs": 56.5
+ },
+ "html_chars": 7823,
+ "wall_s": 56.5
+}

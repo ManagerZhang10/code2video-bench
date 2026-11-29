@@ -1,0 +1,35 @@
+{
+ "task": "D2_raytrace_spheres",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "改用真实前向光线追踪离线生成焦散贴图（含三通道色散），提升玻璃球折射对比度、让金属球反射出玻璃球，并改用解析半影软阴影。",
+   "usd": 0.035457432,
+   "out": 29486,
+   "secs": 470.3
+  },
+  {
+   "k": 3,
+   "note": "把面光源缩小以让焦散真正聚焦，重写焦散前向追踪参数（更高分辨率+色散），地面改为单次解析软阴影（去噪）、加接触AO与微弱地面反射，玻璃球加吸收色散与更清晰的倒像，两球靠近让金属球反射出玻璃球的面积更大。",
+   "usd": 0.040826724,
+   "out": 32050,
+   "secs": 183.6
+  },
+  {
+   "k": 4,
+   "error": "gateway timeout (HTTP 504, the gateway cuts requests at ~5 min)"
+  }
+ ],
+ "stop": "request failed",
+ "final": "r3",
+ "wall_s": 1272.7,
+ "usd": 0.0763,
+ "finished": true,
+ "model": "deepseek-v4.1-flash-1017"
+}

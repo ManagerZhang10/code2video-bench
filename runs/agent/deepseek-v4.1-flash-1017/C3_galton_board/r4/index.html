@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>09 高尔顿板</title>
+<style>
+  html,body{margin:0;padding:0;width:1080px;height:1440px;overflow:hidden;background:#05070d;}
+  canvas{display:block;width:1080px;height:1440px;}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1440"></canvas>
+<script>
+(function(){
+"use strict";
+
+const cv  = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const W = 1080, H = 1440;
+
+/* ---------------- 常量 ---------------- */
+const CX         = 540;
+const NROWS      = 12;
+const DX         = 66;                          // 钉距 / 槽宽
+const DY         = 46;
+const Y0         = 400;
+const SLOT_TOP   = Y0 + (NROWS - 1) * DY;       // 906
+const SLOT_FLOOR = 1342;
+const BALL_R     = 6.3;
+const PITCH      = 13.3;                        // 5 球正好撑满 66px 槽宽
+const PILE_ROW_H = PITCH * 0.8660254;           // 11.52
+const PER_ROW    = 4.5;                         // 每排平均球数 (5/4 交替)
+const START_Y    = 300;
+const T_TOP      = 0.20;
+const T_ROW      = 0.072;
+const G          = 2600;
+
+const FF = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif';
+
+/* ---------------- 确定性随机 ---------------- */
+function mulberry32(a){
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const rng = mulberry32(90210);
+
+/* ---------------- 槽内堆叠位置（六方密堆） ---------------- */
+function pilePos(slot, n){
+  const cxp = CX + (slot - 6) * DX;
+  let row = 0, rem = n;
+  for(;;){
+    const cnt = (row % 2 === 0) ? 5 : 4;
+    if (rem < cnt) break;
+    rem -= cnt; row++;
+  }
+  const ox = (row % 2 === 0) ? (rem - 2) * PITCH : (rem - 1.5) * PITCH;
+  return { x: cxp + ox, y: SLOT_FLOOR - BALL_R - row * PILE_ROW_H };
+}
+
+/* ---------------- 预生成轨迹 ---------------- */
+const balls = [];
+const slotCounts = new Array(13).fill(0);
+
+const T_START = 0.10, T_END = 8.30, INTERVAL = 0.02;
+
+for (let ts = T_START; ts <= T_END + 1e-9; ts += INTERVAL){
+  const pts = [];
+  pts.push({ x: CX + (rng() - 0.5) * 16, y: START_Y, t: ts });
+
+  let j = 0, tcur = ts + T_TOP;
+  for (let r = 0; r < NROWS; r++){
+    pts.push({ x: CX + (j - r / 2) * DX, y: Y0 + r * DY, t: tcur });
+    if (rng() < 0.5) j += 1;
+    tcur += T_ROW;
+  }
+
+  const slot = j;
+  const n    = slotCounts[slot]++;
+  const pos  = pilePos(slot, n);
+
+  const last = pts[pts.length - 1];
+  /* 撞最后一颗钉子后：先侧向快弹，再垂直自由落体 */
+  const hopY = last.y + 52;
+  const hopT = last.t + 0.075;
+  pts.push({ x: pos.x, y: hopY, t: hopT });
+
+  const h     = Math.max(pos.y - hopY, 20);
+  const landT = hopT + Math.sqrt(2 * h / G);
+  pts.push({ x: pos.x, y: pos.y, t: landT });
+
+  balls.push({ t0: ts, landT: landT, pts: pts, restX: pos.x, restY: pos.y });
+}
+
+/* ---------------- 背景 ---------------- */
+function drawBG(){
+  const g = ctx.createRadialGradient(CX, 780, 60, CX, 780, 1020);
+  g.addColorStop(0.00, '#18233f');
+  g.addColorStop(0.55, '#0d1424');
+  g.addColorStop(1.00, '#05070d');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.save();
+  ctx.globalAlpha = 0.045;
+  ctx.strokeStyle = '#6fa0ff';
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= W; x += 60){
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* ---------------- 圆角矩形 ---------------- */
+function roundRect(x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+/* ---------------- 顶部文字 ---------------- */
+function drawHeader(count){
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+
+  ctx.font = '500 24px ' + FF;
+  ctx.fillStyle = 'rgba(140,165,205,0.85)';
+  ctx.fillText('09 — 测试 · 物理仿真', 60, 66);
+
+  ctx.font = '800 76px ' + FF;
+  ctx.fillStyle = '#eaf1ff';
+  ctx.fillText('高尔顿板', 60, 158);
+
+  const s1 = '一颗颗随机，一堆就是';
+  ctx.font = '400 33px ' + FF;
+  ctx.fillStyle = '#9db0d0';
+  ctx.fillText(s1, 60, 220);
+  const w1 = ctx.measureText(s1).width;
+  ctx.font = '700 33px ' + FF;
+  ctx.fillStyle = '#ff3b5c';
+  ctx.fillText('正态', 60 + w1 + 2, 220);
+
+  /* 计数胶囊 */
+  const numStr = String(count);
+  ctx.font = '400 24px ' + FF; const wA = ctx.measureText('已落下').width;
+  ctx.font = '700 34px ' + FF; const wB = ctx.measureText(numStr).width;
+  ctx.font = '400 24px ' + FF; const wC = ctx.measureText('颗').width;
+  const gap = 10, padX = 26, pillH = 60;
+  const pillW = wA + gap + wB + gap + wC + padX * 2;
+  const pillX = 1020 - pillW, pillY = 42;
+
+  roundRect(pillX, pillY, pillW, pillH, 30);
+  ctx.fillStyle = 'rgba(255,178,60,0.10)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,178,60,0.34)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  let px = pillX + padX;
+  const by = pillY + pillH / 2 + 9;
+  ctx.font = '400 24px ' + FF; ctx.fillStyle = '#9db0d0';
+  ctx.fillText('已落下', px, by); px += wA + gap;
+  ctx.font = '700 34px ' + FF; ctx.fillStyle = '#ffc247';
+  ctx.fillText(numStr, px, by); px += wB + gap;
+  ctx.font = '400 24px ' + FF; ctx.fillStyle = '#9db0d0';
+  ctx.fillText('颗', px, by);
+}
+
+/* ---------------- 漏斗 ---------------- */
+function drawHopper(){
+  ctx.beginPath();
+  ctx.moveTo(496, 250);
+  ctx.lineTo(584, 250);
+  ctx.lineTo(556, 314);
+  ctx.lineTo(524, 314);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(110,145,205,0.10)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(130,165,225,0.42)';
+  ctx.lineWidth = 2.5;
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+}
+
+/* ---------------- 钉板 + 槽 ---------------- */
+function drawBoard(){
+  const xL = CX - 6.5 * DX;
+  const xR = CX + 6.5 * DX;
+
+  /* 槽壁 */
+  for (let k = 0; k <= 13; k++){
+    const x = CX + (k - 6.5) * DX;
+    const g = ctx.createLinearGradient(0, SLOT_TOP, 0, SLOT_FLOOR);
+    g.addColorStop(0, 'rgba(122,158,218,0.40)');
+    g.addColorStop(0.7, 'rgba(96,132,192,0.22)');
+    g.addColorStop(1, 'rgba(60,92,148,0.10)');
+    ctx.strokeStyle = g;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x, SLOT_TOP);
+    ctx.lineTo(x, SLOT_FLOOR);
+    ctx.stroke();
+  }
+
+  /* 槽底 */
+  ctx.strokeStyle = 'rgba(122,158,218,0.55)';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(xL, SLOT_FLOOR);
+  ctx.lineTo(xR, SLOT_FLOOR);
+  ctx.stroke();
+
+  /* 钉子 */
+  for (let r = 0; r < NROWS; r++){
+    const y = Y0 + r * DY;
+    for (let j = 0; j <= r; j++){
+      const x = CX + (j - r / 2) * DX;
+
+      ctx.beginPath();
+      ctx.arc(x, y + 1.5, 8.5, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(70,104,160,0.16)';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(x, y, 8.2, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(88,124,182,0.22)';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(x, y, 5.4, 0, Math.PI * 2);
+      ctx.fillStyle = '#a8c4f2';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(x - 1.6, y - 1.8, 1.9, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(240,248,255,0.95)';
+      ctx.fill();
+    }
+  }
+}
+
+/* ---------------- 小球 ---------------- */
+function ballXY(b, t){
+  if (t >= b.landT) return { x: b.restX, y: b.restY };
+  const pts = b.pts;
+  let k = 0;
+  while (k < pts.length - 2 && t >= pts[k + 1].t) k++;
+  const p0 = pts[k], p1 = pts[k + 1];
+  const dt = p1.t - p0.t;
+  let s = dt > 0 ? (t - p0.t) / dt : 1;
+  if (s < 0) s = 0; else if (s > 1) s = 1;
+  const isFall = (k === pts.length - 2);
+  const se = isFall ? (s * s) : (0.45 * s + 0.55 * s * s);
+  return {
+    x: p0.x + (p1.x - p0.x) * s,
+    y: p0.y + (p1.y - p0.y) * se
+  };
+}
+
+function drawBalls(t){
+  /* 已落定的球 */
+  for (let i = 0; i < balls.length; i++){
+    const b = balls[i];
+    if (t < b.landT) continue;
+    const x = b.restX, y = b.restY;
+    ctx.beginPath();
+    ctx.arc(x, y, BALL_R, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffb43c';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(x - 2, y - 2.1, 2.1, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,246,210,0.90)';
+    ctx.fill();
+  }
+
+  /* 飞行中的球：拖尾 + 辉光 + 高光 */
+  ctx.save();
+  ctx.shadowColor = 'rgba(255,170,60,0.80)';
+  ctx.shadowBlur = 12;
+  for (let i = 0; i < balls.length; i++){
+    const b = balls[i];
+    if (t < b.t0 || t >= b.landT) continue;
+
+    for (let k = 2; k >= 1; k--){
+      const tt = t - k * 0.022;
+      if (tt < b.t0) continue;
+      const q = ballXY(b, tt);
+      ctx.globalAlpha = (k === 2) ? 0.10 : 0.24;
+      ctx.beginPath();
+      ctx.arc(q.x, q.y, BALL_R * 0.82, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffb43c';
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    const p = ballXY(b, t);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, BALL_R, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffc154';
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
+    ctx.beginPath();
+    ctx.arc(p.x - 2, p.y - 2.1, 2.0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,250,225,0.95)';
+    ctx.fill();
+    ctx.shadowBlur = 12;
+  }
+  ctx.restore();
+}
+
+/* ---------------- 正态曲线 ---------------- */
+function buildCurve(settled){
+  if (settled < 6) return null;
+
+  const sigmaX  = Math.sqrt(NROWS * 0.25) * DX;                       // 114.3 px
+  const perSlot = settled * DX / (sigmaX * Math.sqrt(2 * Math.PI));   // 中心槽球数
+  let amp = 2 * BALL_R + perSlot * (PILE_ROW_H / PER_ROW);
+  const maxAmp = (SLOT_FLOOR - SLOT_TOP) - 40;
+  if (amp > maxAmp) amp = maxAmp;
+
+  const xL = CX - 6.5 * DX;
+  const xR = CX + 6.5 * DX;
+
+  const p = new Path2D();
+  let first = true;
+  for (let x = xL; x <= xR; x += 2){
+    const d = (x - CX) / sigmaX;
+    const y = SLOT_FLOOR - amp * Math.exp(-0.5 * d * d);
+    if (first){ p.moveTo(x, y); first = false; }
+    else p.lineTo(x, y);
+  }
+
+  const f = new Path2D(p);
+  f.lineTo(xR, SLOT_FLOOR);
+  f.lineTo(xL, SLOT_FLOOR);
+  f.closePath();
+
+  return { stroke: p, fill: f, amp: amp };
+}
+
+/* ---------------- 底部说明 + 图例 ---------------- */
+function drawCaption(){
+  ctx.textBaseline = 'alphabetic';
+
+  ctx.textAlign = 'left';
+  ctx.font = '400 22px ' + FF;
+  ctx.fillStyle = 'rgba(128,152,196,0.55)';
+  ctx.fillText('每颗球经过 12 次左右随机 · 落点服从二项分布', 60, 1408);
+
+  const label = '理论正态分布';
+  ctx.textAlign = 'right';
+  ctx.font = '400 22px ' + FF;
+  const lw = ctx.measureText(label).width;
+  ctx.fillStyle = 'rgba(255,110,132,0.80)';
+  ctx.fillText(label, 1020, 1408);
+
+  const x1 = 1020 - lw - 46, x2 = 1020 - lw - 12;
+  ctx.strokeStyle = '#ff3b5c';
+  ctx.lineWidth = 3.5;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x1, 1401);
+  ctx.quadraticCurveTo((x1 + x2) / 2, 1392, x2, 1401);
+  ctx.stroke();
+  ctx.lineCap = 'butt';
+
+  ctx.textAlign = 'left';
+}
+
+/* ---------------- 主渲染 ---------------- */
+function render(t){
+  ctx.clearRect(0, 0, W, H);
+
+  drawBG();
+
+  let settled = 0, released = 0;
+  for (let i = 0; i < balls.length; i++){
+    const b = balls[i];
+    if (t >= b.t0) released++;
+    if (t >= b.landT) settled++;
+  }
+
+  drawHeader(released);
+  drawHopper();
+  drawBoard();
+
+  /* 底部堆积暖光 */
+  if (settled > 0){
+    const a = Math.min(settled / 320, 1) * 0.10;
+    const rg = ctx.createRadialGradient(CX, SLOT_FLOOR - 40, 20, CX, SLOT_FLOOR - 40, 430);
+    rg.addColorStop(0, 'rgba(255,170,60,' + a.toFixed(3) + ')');
+    rg.addColorStop(1, 'rgba(255,170,60,0)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(CX - 440, SLOT_FLOOR - 470, 880, 480);
+  }
+
+  const c = buildCurve(settled);
+  if (c){
+    const g = ctx.createLinearGradient(0, SLOT_FLOOR - c.amp, 0, SLOT_FLOOR);
+    g.addColorStop(0, 'rgba(255,59,92,0.20)');
+    g.addColorStop(1, 'rgba(255,59,92,0.02)');
+    ctx.fillStyle = g;
+    ctx.fill(c.fill);
+  }
+
+  drawBalls(t);
+
+  if (c){
+    ctx.save();
+    ctx.strokeStyle = '#ff3b5c';
+    ctx.lineWidth = 3.5;
+    ctx.lineJoin = 'round';
+    ctx.shadowColor = 'rgba(255,59,92,0.85)';
+    ctx.shadowBlur = 16;
+    ctx.stroke(c.stroke);
+    ctx.restore();
+  }
+
+  drawCaption();
+}
+
+/* ---------------- 对外接口 ---------------- */
+window.DUR = 10;
+
+window.seek = async function(t){
+  if (typeof t !== 'number' || !isFinite(t)) t = 0;
+  if (t < 0) t = 0;
+  if (t > window.DUR) t = window.DUR;
+  render(t);
+};
+
+render(0);
+window.READY = true;
+
+})();
+</script>
+</body>
+</html>

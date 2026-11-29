@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "G3_fireworks",
+ "ok": true,
+ "usage": {
+  "input_tokens": 651,
+  "output_tokens": 5393,
+  "reasoning_tokens": 142,
+  "secs": 64.3
+ },
+ "html_chars": 13244,
+ "wall_s": 64.3
+}

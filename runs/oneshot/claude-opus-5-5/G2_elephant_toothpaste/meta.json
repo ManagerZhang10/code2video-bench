@@ -1,0 +1,12 @@
+{
+ "model": "claude-opus-5-5",
+ "task": "G2_elephant_toothpaste",
+ "ok": true,
+ "usage": {
+  "input_tokens": 956,
+  "output_tokens": 12157,
+  "secs": 118.9
+ },
+ "html_chars": 12161,
+ "wall_s": 118.9
+}

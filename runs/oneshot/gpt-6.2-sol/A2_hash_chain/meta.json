@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "A2_hash_chain",
+ "ok": true,
+ "usage": {
+  "input_tokens": 668,
+  "output_tokens": 4842,
+  "reasoning_tokens": 727,
+  "secs": 57.2
+ },
+ "html_chars": 10402,
+ "wall_s": 57.2
+}

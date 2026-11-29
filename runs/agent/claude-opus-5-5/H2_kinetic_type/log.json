@@ -1,0 +1,29 @@
+{
+ "task": "H2_kinetic_type",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "修复副标题「code is the camera」过宽、贴边甚至被裁切的问题：去掉等宽字体下被放大的细空格，改用适度字距，并同步修正光标位置。",
+   "usd": 0.127688,
+   "out": 4941,
+   "secs": 36.9
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.046164
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 51.0,
+ "usd": 0.1739,
+ "finished": true,
+ "model": "claude-opus-5-5"
+}

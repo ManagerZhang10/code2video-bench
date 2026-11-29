@@ -1,0 +1,29 @@
+{
+ "task": "E1_crank_slider",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "拉远并重新对准相机，让机构整体移到副标题下方，不再遮挡文字；加长连杆、抬高导轨，消除导轨与飞轮轮缘的穿模；把飞轮颜色调成更偏红褐的金属色。",
+   "usd": 0.148044,
+   "out": 5865,
+   "secs": 45.6
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.05319600000000001
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 66.2,
+ "usd": 0.2012,
+ "finished": true,
+ "model": "claude-opus-5-5"
+}

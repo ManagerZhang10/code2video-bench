@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "errors": [
+  "seek(5.40): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20",
+  "seek(5.43): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20",
+  "seek(5.47): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20",
+  "seek(5.50): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20",
+  "seek(5.53): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20",
+  "seek(5.57): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20",
+  "seek(5.60): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20",
+  "seek(5.63): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20",
+  "seek(5.67): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20",
+  "seek(5.70): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20",
+  "seek(5.73): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20",
+  "seek(5.77): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20",
+  "seek(5.80): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20",
+  "seek(5.83): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20",
+  "seek(5.87): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20",
+  "seek(5.90): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20",
+  "seek(5.93): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20",
+  "seek(5.97): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20",
+  "seek(6.00): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20",
+  "seek(6.03): Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')\n    at beamColor (http://127.0.0.1:53374/index.html:70:127)\n    at drawIncident (http://127.0.0.1:53374/index.html:20"
+ ],
+ "frames": 240,
+ "dur": 8,
+ "ms_per_frame": 29
+}

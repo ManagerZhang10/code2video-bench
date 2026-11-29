@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "G3_fireworks",
+ "ok": true,
+ "usage": {
+  "input_tokens": 651,
+  "output_tokens": 3133,
+  "reasoning_tokens": 0,
+  "secs": 51.1
+ },
+ "html_chars": 7905,
+ "wall_s": 51.1
+}

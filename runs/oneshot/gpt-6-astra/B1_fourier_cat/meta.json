@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "B1_fourier_cat",
+ "ok": true,
+ "usage": {
+  "input_tokens": 672,
+  "output_tokens": 2853,
+  "reasoning_tokens": 353,
+  "secs": 53.7
+ },
+ "html_chars": 5990,
+ "wall_s": 53.7
+}

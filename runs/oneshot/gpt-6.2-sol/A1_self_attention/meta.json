@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "A1_self_attention",
+ "ok": true,
+ "usage": {
+  "input_tokens": 704,
+  "output_tokens": 5453,
+  "reasoning_tokens": 1003,
+  "secs": 64.6
+ },
+ "html_chars": 11922,
+ "wall_s": 64.6
+}

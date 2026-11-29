@@ -1,0 +1,50 @@
+{
+ "task": "F2_block_tower",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "重做塔脚与滚撞仿真，让白球实际撞散底层并带动整塔倒塌，同时为散落过程重新取景，保留移动球光和逐块投影。",
+   "usd": 0.078892,
+   "out": 6679,
+   "secs": 77.6
+  },
+  {
+   "k": 3,
+   "note": "",
+   "usd": 0.085678,
+   "out": 7081,
+   "secs": 82.3
+  },
+  {
+   "k": 4,
+   "note": "",
+   "usd": 0.080754,
+   "out": 6502,
+   "secs": 75.6
+  },
+  {
+   "k": 5,
+   "note": "",
+   "usd": 0.086032,
+   "out": 6951,
+   "secs": 80.6
+  },
+  {
+   "k": 6,
+   "note": "DONE",
+   "usd": 0.01996
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r5",
+ "wall_s": 390.2,
+ "usd": 0.3513,
+ "finished": true,
+ "model": "gpt-6.2-sol"
+}

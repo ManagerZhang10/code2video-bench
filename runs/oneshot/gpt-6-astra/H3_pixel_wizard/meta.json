@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "H3_pixel_wizard",
+ "ok": true,
+ "usage": {
+  "input_tokens": 690,
+  "output_tokens": 3465,
+  "reasoning_tokens": 129,
+  "secs": 67.9
+ },
+ "html_chars": 7396,
+ "wall_s": 67.9
+}

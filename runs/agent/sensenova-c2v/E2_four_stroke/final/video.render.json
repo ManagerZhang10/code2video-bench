@@ -1,0 +1,9 @@
+{
+ "ok": false,
+ "errors": [
+  "pageerror: TypeError: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.",
+  "not ready: TimeoutError: page.waitForFunction: Timeout 60000ms exceeded."
+ ],
+ "frames": 0,
+ "stage": "ready"
+}

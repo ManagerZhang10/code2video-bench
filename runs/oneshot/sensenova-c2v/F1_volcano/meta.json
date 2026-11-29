@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "F1_volcano",
+ "ok": true,
+ "usage": {
+  "input_tokens": 653,
+  "output_tokens": 13035,
+  "reasoning_tokens": 7287,
+  "secs": 2234.9
+ },
+ "html_chars": 13894,
+ "wall_s": 2234.9
+}

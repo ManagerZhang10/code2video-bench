@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "H1_solar_system",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 12067,
+  "secs": 119.4
+ },
+ "html_chars": 12360,
+ "wall_s": 119.4
+}

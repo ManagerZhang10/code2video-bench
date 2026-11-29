@@ -1,0 +1,21 @@
+{
+ "task": "B3_cube_section",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "error": "gateway timeout (HTTP 504, the gateway cuts requests at ~5 min)"
+  }
+ ],
+ "stop": "request failed",
+ "final": "r1",
+ "wall_s": 611.1,
+ "usd": 0,
+ "finished": true,
+ "model": "deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,12 @@
+{
+ "model": "claude-opus-5-5",
+ "task": "B1_fourier_cat",
+ "ok": true,
+ "usage": {
+  "input_tokens": 969,
+  "output_tokens": 6338,
+  "secs": 61.5
+ },
+ "html_chars": 6121,
+ "wall_s": 61.5
+}

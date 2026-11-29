@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "D2_raytrace_spheres",
+ "ok": true,
+ "usage": {
+  "input_tokens": 675,
+  "output_tokens": 8070,
+  "reasoning_tokens": 2115,
+  "secs": 92.3
+ },
+ "html_chars": 15526,
+ "wall_s": 92.3
+}

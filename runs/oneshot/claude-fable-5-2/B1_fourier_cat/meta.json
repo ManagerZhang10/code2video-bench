@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "B1_fourier_cat",
+ "ok": true,
+ "usage": {
+  "input_tokens": 969,
+  "output_tokens": 15997,
+  "secs": 469.2
+ },
+ "html_chars": 11535,
+ "wall_s": 469.2
+}

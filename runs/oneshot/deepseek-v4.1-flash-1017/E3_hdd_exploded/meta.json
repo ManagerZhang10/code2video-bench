@@ -1,0 +1,9 @@
+{
+ "model": "deepseek-v4.1-flash-1017",
+ "task": "E3_hdd_exploded",
+ "ok": false,
+ "usage": {},
+ "html_chars": null,
+ "wall_s": 2400.6,
+ "error": "client timeout after 2401s"
+}

@@ -1,0 +1,22 @@
+{
+ "task": "H2_kinetic_type",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "DONE",
+   "usd": 0.044952000000000006
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r1",
+ "wall_s": 9.3,
+ "usd": 0.045,
+ "finished": true,
+ "model": "gpt-6-astra"
+}

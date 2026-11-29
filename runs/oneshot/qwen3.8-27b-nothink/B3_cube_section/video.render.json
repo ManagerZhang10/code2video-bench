@@ -1,0 +1,9 @@
+{
+ "ok": false,
+ "errors": [
+  "pageerror: TypeError: Cannot read properties of undefined (reading '0')",
+  "not ready: TimeoutError: page.waitForFunction: Timeout 60000ms exceeded."
+ ],
+ "frames": 0,
+ "stage": "ready"
+}

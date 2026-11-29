@@ -1,0 +1,12 @@
+{
+ "model": "deepseek-v4.1-flash-1017",
+ "task": "C1_double_pendulum",
+ "ok": true,
+ "usage": {
+  "input_tokens": 637,
+  "output_tokens": 21650,
+  "secs": 128.9
+ },
+ "html_chars": 10220,
+ "wall_s": 128.9
+}

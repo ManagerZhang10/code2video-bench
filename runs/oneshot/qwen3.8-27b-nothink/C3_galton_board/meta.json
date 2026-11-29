@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b-nothink",
+ "task": "C3_galton_board",
+ "ok": true,
+ "usage": {
+  "input_tokens": 621,
+  "output_tokens": 3892,
+  "reasoning_tokens": 0,
+  "secs": 119.2
+ },
+ "html_chars": 10682,
+ "wall_s": 119.2
+}

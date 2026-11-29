@@ -1,0 +1,12 @@
+{
+ "model": "claude-opus-5-5",
+ "task": "F1_volcano",
+ "ok": true,
+ "usage": {
+  "input_tokens": 963,
+  "output_tokens": 19025,
+  "secs": 177.2
+ },
+ "html_chars": 17310,
+ "wall_s": 177.2
+}

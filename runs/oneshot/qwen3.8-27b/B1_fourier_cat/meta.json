@@ -1,0 +1,9 @@
+{
+ "model": "qwen3.8-27b",
+ "task": "B1_fourier_cat",
+ "ok": false,
+ "usage": {},
+ "html_chars": null,
+ "wall_s": 7201.2,
+ "error": "client timeout after 7201s"
+}

@@ -1,0 +1,24 @@
+{
+ "task": "B1_fourier_cat",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "重写为按频率排序的 DFT 圆链（修正上一版画成实心圆盘的 bug），并换成清晰可辨认的坐姿猫轮廓（双耳+卷尾），2 个圆出椭圆、128 个圆闭合出猫。",
+   "usd": 0.0,
+   "out": 8304,
+   "secs": 3780.1
+  }
+ ],
+ "stop": "time limit",
+ "final": "r2",
+ "wall_s": 3781.8,
+ "usd": 0,
+ "finished": true,
+ "model": "sensenova-c2v"
+}

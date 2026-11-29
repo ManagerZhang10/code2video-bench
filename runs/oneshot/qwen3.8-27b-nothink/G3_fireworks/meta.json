@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b-nothink",
+ "task": "G3_fireworks",
+ "ok": true,
+ "usage": {
+  "input_tokens": 613,
+  "output_tokens": 13057,
+  "reasoning_tokens": 0,
+  "secs": 404.5
+ },
+ "html_chars": 17172,
+ "wall_s": 404.5
+}

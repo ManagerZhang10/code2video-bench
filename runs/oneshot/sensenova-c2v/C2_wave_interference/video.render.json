@@ -1,0 +1,9 @@
+{
+ "ok": true,
+ "errors": [
+  "console: THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: ShaderMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:189: 'uAmp' : redefinition\n\n  184:   varying vec3 vWorldPos;\n  185:   varying float vH;\n  186:   uniform vec3 uLightDir;\n "
+ ],
+ "frames": 300,
+ "dur": 10,
+ "ms_per_frame": 27
+}

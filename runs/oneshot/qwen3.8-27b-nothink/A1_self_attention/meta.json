@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b-nothink",
+ "task": "A1_self_attention",
+ "ok": true,
+ "usage": {
+  "input_tokens": 670,
+  "output_tokens": 6699,
+  "reasoning_tokens": 0,
+  "secs": 208.0
+ },
+ "html_chars": 16925,
+ "wall_s": 208.0
+}

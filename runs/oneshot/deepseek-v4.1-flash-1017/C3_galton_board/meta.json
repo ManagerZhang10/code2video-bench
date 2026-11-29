@@ -1,0 +1,12 @@
+{
+ "model": "deepseek-v4.1-flash-1017",
+ "task": "C3_galton_board",
+ "ok": true,
+ "usage": {
+  "input_tokens": 631,
+  "output_tokens": 27839,
+  "secs": 482.1
+ },
+ "html_chars": 8826,
+ "wall_s": 482.1
+}

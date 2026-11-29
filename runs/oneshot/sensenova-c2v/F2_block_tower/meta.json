@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "F2_block_tower",
+ "ok": true,
+ "usage": {
+  "input_tokens": 645,
+  "output_tokens": 11927,
+  "reasoning_tokens": 8909,
+  "secs": 260.3
+ },
+ "html_chars": 8139,
+ "wall_s": 260.3
+}

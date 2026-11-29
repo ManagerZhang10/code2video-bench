@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "H3_pixel_wizard",
+ "ok": true,
+ "usage": {
+  "input_tokens": 673,
+  "output_tokens": 23240,
+  "reasoning_tokens": 17000,
+  "secs": 4225.7
+ },
+ "html_chars": 13159,
+ "wall_s": 4225.7
+}

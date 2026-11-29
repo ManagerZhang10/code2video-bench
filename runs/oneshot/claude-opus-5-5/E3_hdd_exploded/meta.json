@@ -1,0 +1,13 @@
+{
+ "model": "claude-opus-5-5",
+ "task": "E3_hdd_exploded",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 42554,
+  "secs": 418.4
+ },
+ "html_chars": 18393,
+ "wall_s": 418.4,
+ "note": "the gateway timed out 3 times on this task; answered via Claude Code print mode instead"
+}

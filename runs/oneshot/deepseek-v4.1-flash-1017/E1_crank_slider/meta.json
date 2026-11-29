@@ -1,0 +1,12 @@
+{
+ "model": "deepseek-v4.1-flash-1017",
+ "task": "E1_crank_slider",
+ "ok": true,
+ "usage": {
+  "input_tokens": 638,
+  "output_tokens": 22652,
+  "secs": 440.0
+ },
+ "html_chars": 8906,
+ "wall_s": 440.0
+}

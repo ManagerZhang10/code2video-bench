@@ -1,0 +1,12 @@
+{
+ "model": "claude-opus-5-5",
+ "task": "H3_pixel_wizard",
+ "ok": true,
+ "usage": {
+  "input_tokens": 983,
+  "output_tokens": 13761,
+  "secs": 750.2
+ },
+ "html_chars": 13169,
+ "wall_s": 750.2
+}

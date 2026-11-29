@@ -1,0 +1,29 @@
+{
+ "task": "H1_solar_system",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "拉大内轨间距并加大倾角，填满画面；标签改为最后统一绘制并自动避让，解决内行星标签与太阳的重叠；底部新增八大行星真实公转周期表。",
+   "usd": 0.174592,
+   "out": 7109,
+   "secs": 53.9
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.056196
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 67.3,
+ "usd": 0.2308,
+ "finished": true,
+ "model": "claude-opus-5-5"
+}

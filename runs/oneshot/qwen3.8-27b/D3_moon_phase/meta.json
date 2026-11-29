@@ -1,0 +1,9 @@
+{
+ "model": "qwen3.8-27b",
+ "task": "D3_moon_phase",
+ "ok": false,
+ "usage": {},
+ "html_chars": null,
+ "wall_s": 7200.2,
+ "error": "client timeout after 7200s"
+}

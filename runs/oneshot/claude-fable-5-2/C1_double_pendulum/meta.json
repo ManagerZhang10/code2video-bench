@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "C1_double_pendulum",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 10055,
+  "secs": 102.8
+ },
+ "html_chars": 12064,
+ "wall_s": 102.9
+}

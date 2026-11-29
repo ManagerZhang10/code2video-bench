@@ -1,0 +1,29 @@
+{
+ "task": "B2_mobius",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "放大莫比乌斯带并略微上移以减少下方空白；「第 1 圈结束 · 到了起点的背面」字幕停留时间延长到约 6.4 秒，并在第一圈结束时给背面的小点加一个提示圆环，让「在背面」更易读。",
+   "usd": 0.4802120000000001,
+   "out": 8163,
+   "secs": 65.2
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.193219
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 83.4,
+ "usd": 0.6734,
+ "finished": true,
+ "model": "claude-fable-5-2"
+}

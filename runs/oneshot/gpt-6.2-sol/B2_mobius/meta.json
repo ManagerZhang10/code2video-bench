@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "B2_mobius",
+ "ok": true,
+ "usage": {
+  "input_tokens": 669,
+  "output_tokens": 4453,
+  "reasoning_tokens": 618,
+  "secs": 52.0
+ },
+ "html_chars": 11283,
+ "wall_s": 52.0
+}

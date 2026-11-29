@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b-nothink",
+ "task": "B1_fourier_cat",
+ "ok": true,
+ "usage": {
+  "input_tokens": 643,
+  "output_tokens": 4100,
+  "reasoning_tokens": 0,
+  "secs": 125.7
+ },
+ "html_chars": 9097,
+ "wall_s": 125.7
+}

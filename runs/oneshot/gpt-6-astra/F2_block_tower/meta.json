@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "F2_block_tower",
+ "ok": true,
+ "usage": {
+  "input_tokens": 646,
+  "output_tokens": 3208,
+  "reasoning_tokens": 172,
+  "secs": 50.2
+ },
+ "html_chars": 8784,
+ "wall_s": 50.2
+}

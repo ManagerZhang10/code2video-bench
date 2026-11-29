@@ -1,0 +1,29 @@
+{
+ "task": "F3_voxel_cabin",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "拉远并抬高镜头，让小屋完整入画、八边形平面看得清；同时调低暖灯和室内光强度，消除末帧墙面过曝，让窗洞透光清晰可辨。",
+   "usd": 0.189832,
+   "out": 7592,
+   "secs": 57.6
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.058244
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 79.7,
+ "usd": 0.2481,
+ "finished": true,
+ "model": "claude-opus-5-5"
+}

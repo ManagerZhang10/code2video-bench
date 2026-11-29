@@ -1,0 +1,12 @@
+{
+ "model": "deepseek-v4.1-flash-1017",
+ "task": "A1_self_attention",
+ "ok": true,
+ "usage": {
+  "input_tokens": 681,
+  "output_tokens": 28979,
+  "secs": 176.0
+ },
+ "html_chars": 12167,
+ "wall_s": 176.0
+}

@@ -1,0 +1,12 @@
+{
+ "model": "deepseek-v4.1-flash-1017",
+ "task": "G1_fish_school",
+ "ok": true,
+ "usage": {
+  "input_tokens": 624,
+  "output_tokens": 26701,
+  "secs": 155.8
+ },
+ "html_chars": 15865,
+ "wall_s": 155.8
+}

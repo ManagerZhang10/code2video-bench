@@ -1,0 +1,29 @@
+{
+ "task": "E2_four_stroke",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "",
+   "usd": 0.241336,
+   "out": 4728,
+   "secs": 57.0
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.071768
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 78.6,
+ "usd": 0.3131,
+ "finished": true,
+ "model": "gpt-6-astra"
+}

@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "D3_moon_phase",
+ "ok": true,
+ "usage": {
+  "input_tokens": 665,
+  "output_tokens": 5770,
+  "reasoning_tokens": 581,
+  "secs": 67.5
+ },
+ "html_chars": 13542,
+ "wall_s": 67.5
+}

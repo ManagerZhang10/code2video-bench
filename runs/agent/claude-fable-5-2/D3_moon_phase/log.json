@@ -1,0 +1,29 @@
+{
+ "task": "D3_moon_phase",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "太阳光晕改为上下羽化的柔和椭圆（去掉生硬矩形边）；俯视图轨道与月球放大；四个关键位置标签错开视线虚线避免被压住；新月时地照略提亮，让“月亮本身不变”更可见。",
+   "usd": 0.6315586,
+   "out": 11001,
+   "secs": 86.0
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.25512840000000003
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 108.6,
+ "usd": 0.8867,
+ "finished": true,
+ "model": "claude-fable-5-2"
+}

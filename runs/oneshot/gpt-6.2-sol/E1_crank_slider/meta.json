@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "E1_crank_slider",
+ "ok": true,
+ "usage": {
+  "input_tokens": 669,
+  "output_tokens": 6073,
+  "reasoning_tokens": 763,
+  "secs": 72.0
+ },
+ "html_chars": 14744,
+ "wall_s": 72.0
+}

@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "F3_voxel_cabin",
+ "ok": true,
+ "usage": {
+  "input_tokens": 666,
+  "output_tokens": 6534,
+  "reasoning_tokens": 1118,
+  "secs": 75.9
+ },
+ "html_chars": 14443,
+ "wall_s": 75.9
+}

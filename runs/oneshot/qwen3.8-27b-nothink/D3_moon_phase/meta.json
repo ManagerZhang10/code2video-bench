@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b-nothink",
+ "task": "D3_moon_phase",
+ "ok": true,
+ "usage": {
+  "input_tokens": 624,
+  "output_tokens": 5706,
+  "reasoning_tokens": 0,
+  "secs": 178.1
+ },
+ "html_chars": 14600,
+ "wall_s": 178.1
+}

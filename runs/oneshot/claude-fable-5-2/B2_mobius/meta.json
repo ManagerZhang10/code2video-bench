@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "B2_mobius",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 15805,
+  "secs": 171.3
+ },
+ "html_chars": 13132,
+ "wall_s": 171.3
+}

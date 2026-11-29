@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "D1_prism",
+ "ok": true,
+ "usage": {
+  "input_tokens": 660,
+  "output_tokens": 7247,
+  "reasoning_tokens": 1420,
+  "secs": 83.4
+ },
+ "html_chars": 15428,
+ "wall_s": 83.4
+}

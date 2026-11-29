@@ -1,0 +1,530 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code2Video Bench</title>
+<style>
+:root{--bg:#f6f4ef;--fg:#1d1c1a;--mut:#77736b;--line:#e2ddd3;--acc:#c8502e;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#161512;--fg:#ece9e2;--mut:#9a958b;--line:#2c2a26;--acc:#e7774f;--card:#201f1b}}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,"PingFang SC",system-ui,sans-serif}
+header{padding:28px 32px 12px;max-width:1800px;margin:auto}
+h1{font-size:24px;margin:0 0 6px}.lede{color:var(--mut);margin:0 0 14px;max-width:900px}
+table{border-collapse:collapse;font-size:13px;margin:8px 0 14px}td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 32px;border-bottom:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
+.bar button,.play{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:4px 10px;border-radius:6px;cursor:pointer;font-size:13px}
+.bar button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+main{max-width:1800px;margin:auto;padding:0 32px 80px}
+.row{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.task{flex:0 0 220px}.tag{color:var(--mut);font-size:12px}.task h2{margin:2px 0;font-size:19px}.zh{margin:0 0 8px}.zh span{color:var(--acc)}
+details{font-size:12px;color:var(--mut);margin-bottom:8px}details ul{padding-left:16px;margin:4px 0}.src{font-style:italic}
+.grid{flex:1;display:grid;grid-template-columns:repeat(8,minmax(140px,1fr));gap:10px;overflow-x:auto}
+.cell{background:var(--card);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.vid{position:relative;aspect-ratio:3/4;background:#111;cursor:zoom-in}.vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.empty{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;color:var(--mut);font-size:12px;word-break:break-word;background:repeating-linear-gradient(45deg,transparent,transparent 8px,var(--line) 8px,var(--line) 16px)}
+.cap{padding:6px 8px;font-size:12px;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}.cap span{color:var(--mut)}
+.nav{font-size:13px;margin-bottom:8px}.nav a{color:var(--acc)}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:9}
+#zoom video{height:92vh;max-width:100vw;aspect-ratio:3/4}
+@media (max-width:800px){.row{flex-direction:column}.task{flex:none}header,main,.bar{padding-left:16px;padding-right:16px}}
+</style></head><body>
+<header><div class="nav"><a href="index.html">← one-shot tier</a> · <a href="https://github.com/ManagerZhang10/code2video-bench">GitHub</a></div><h1>Agentic tier: write → look → revise</h1>
+<p class="lede">Round 1 is the one-shot answer. Each later round sends back the current code, a 3×2 contact sheet of six rendered frames and automatic checks (page errors, READY); the model either returns revised HTML or a per-requirement checklist ending in DONE. Up to 8 rounds and 15 minutes per task. Hover a cell to see what changed each round.</p>
+<table><tr><th>model</th><th>renders</th><th>tasks where it changed the code</th><th>stopped by saying DONE</th></tr><tr><td>SenseNova-6.8-Code2Video</td><td>21 / 24</td><td>19</td><td>7</td></tr><tr><td>Qwen3.8-27B (thinking)</td><td>0 / 24</td><td>0</td><td>0</td></tr><tr><td>Qwen3.8-27B (no thinking)</td><td>22 / 24</td><td>24</td><td>1</td></tr><tr><td>DeepSeek V4.1 Flash (1017)</td><td>18 / 24</td><td>16</td><td>3</td></tr><tr><td>GPT-6.2 Sol</td><td>24 / 24</td><td>19</td><td>24</td></tr><tr><td>GPT-6 Astra</td><td>24 / 24</td><td>9</td><td>24</td></tr><tr><td>Claude Opus 5.5</td><td>24 / 24</td><td>21</td><td>24</td></tr><tr><td>Claude Fable 5.2</td><td>24 / 24</td><td>17</td><td>24</td></tr></table></header>
+<div class="bar"><button data-a="" class="on">all</button><button data-a="A">Structure diagrams</button><button data-a="B">Math concepts</button><button data-a="C">Physics simulation</button><button data-a="D">Optics & rendering</button><button data-a="E">3D mechanisms</button><button data-a="F">3D scenes</button><button data-a="G">Crowds & particles</button><button data-a="H">Typography & characters</button></div>
+<main><section class="row" data-axis="A" id="A1_self_attention"><div class="task"><div class="tag">01 · Structure diagrams</div><h2>Self-attention</h2><p class="zh">自注意力 · <span>每个词都在看别的词</span></p><details><summary>prompt & checks</summary><p>句子「The animal didn&#x27;t cross the street because it was tired」横排成一行词块。镜头聚焦词「it」：它发出 Query 箭头，和每个词的 Key 做点积，连线粗细和亮度代表注意力权重，「animal」那条最粗最亮；最后各词的 Value 按权重汇入「it」，「it」的颜色变成和「animal」接近。角落用小字标出 softmax(QKᵀ/√d)·V。</p><ul><li>11 个词块完整可读</li><li>it 发出到所有词的连线</li><li>animal 的权重明显最大</li><li>Value 加权汇入 it 的过程可见</li></ul><p class="src">adapted from VibeVideoBench PA01</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: 修复 clamp 函数缺参数的 NaN 错误（导致 createRadialGradient 崩溃），并大幅放大词块和连线、优化时间轴让动画在 10 秒内更流畅完整。
+round 3: 加大多值粒子大小和数量使其更醒目、提前颜色渐变起始时间让9.17s时&quot;it&quot;明显变色、减小词块内边距防止&quot;was&quot;被裁切、增强价值汇入的视觉效果
+round 4: 放大词块和字号使其更易读、大幅增强Value粒子的大小/数量/轨迹使其清晰可见、加强&quot;it&quot;颜色渐变效果、优化整体布局和视觉层次。
+round 5: 修复词块溢出画布的关键问题（Courier New等宽字体太宽），改用sans-serif比例字体并缩小字号和间距，确保10个词块完整可读；增强Value粒子可见度和it颜色渐变效果。
+round 6: 放大词块字号至26px提升可读性、增加弧线基础可见度、增强Value粒子效果、优化it的颜色渐变时间使更早开始变色"><div class="vid" data-src="videos/agent/sensenova-c2v/A1_self_attention.mp4"><img src="videos/agent/sensenova-c2v/A1_self_attention.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>6 rounds · hit 15 min · 1056s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell fail" title="round 1: 快速档原样结果
+round 2: 修复 JS 语法错误（rect 的 attribute 里误用了未定义变量 `q`，导致整个 IIFE 抛 ReferenceError，READY 与 seek 未设置）。
+round 3: 重写了上一版存在多处语法错误（物理函数、变量作用域、`for` 里 `let x=..., y=QY-34` 等）的核心脚本，用一个干净、无依赖的纯函数渲染重写，并验证在 t=0/3/5/9 都能正确绘制。
+round 4: 修复 `panelTitle=T(&quot;text&quot;,…),&quot;softmax 权重&quot;;` 处的逗号运算符语法错误（改为 `T(&quot;text&quot;,…,&quot;softmax 权重&quot;)`），这是导致 IIFE 抛 SyntaxError、READY/seek 从未设置的根因；同时简化镜头变换逻辑（改用 stage 整体
+round 5: 修复 render 中 it recolor 段缺失的 `if(...) {...}` 左括号（把 `if(mix&gt;0.02){ it.rect...filter=&quot;url(#glow)&quot;; }` 前补 `if(mix&gt;0.02){`，使括号平衡，消除 SyntaxError 让 READY/see"><div class="empty">render failed: pageerror: SyntaxError: Unexpected token &#x27;)&#x27;; not ready: TimeoutError: page.waitForFunction: Timeout 60000ms exceeded.</div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>5 rounds · hit 15 min · 996s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 把词块放大到接近满宽、加快入场，补上 Value 粒子拖尾汇入 it、权重条形图与权重数值，公式移到右下角并提前出现，重排整体构图。
+round 3: 重排构图（词块下移放大、新增阶段说明行），大幅强化 Value 粒子的可见性（拖尾、到达涟漪、流动期连线变暗），并让「it」的 Query 标签在结尾morph成「≈ animal」。
+round 4: 
+round 5: 
+round 6: 把 Value 汇入过程拉长到 4.0–6.8 秒，粒子改成更大的白色亮核加橙色拖尾彗星（带到达涟漪），让第 4、5 帧能明显看到「按权重流入 it」；同时略放大词块字号、微调阶段文案时间。
+round 7: 放大词块并加高（字号 31→32、块高 64→74），曲线弧顶略收浅避开柱状图；新增结尾聚焦阶段——7 秒后非 animal 的连线与柱条淡出、animal 弧线增亮脉动，Value 粒子加大加长拖尾。
+round 8: 给每条连线补上&quot;绘制时的高光头&quot;和&quot;命中 Key 时的涟漪&quot;（让点积过程可见），并略微提高低权重连线的可见度、加强结尾 animal 弧线的对比。"><div class="vid" data-src="videos/agent/deepseek-v4.1-flash-1017/A1_self_attention.mp4"><img src="videos/agent/deepseek-v4.1-flash-1017/A1_self_attention.jpg" loading="lazy" alt=""></div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b><span>8 rounds · hit 8 rounds · 645s · $0.15</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/A1_self_attention.mp4"><img src="videos/agent/gpt-6.2-sol/A1_self_attention.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>3 rounds · said DONE · 71s · $0.08</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/A1_self_attention.mp4"><img src="videos/agent/gpt-6-astra/A1_self_attention.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>2 rounds · said DONE · 22s · $0.06</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 加强 Value 汇入过程：粒子更大、更多、带拖尾，粒子到达时「it」出现脉冲光环，「it」上方标注 Σ wᵢ·vᵢ，让加权汇入清晰可见。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/A1_self_attention.mp4"><img src="videos/agent/claude-opus-5-5/A1_self_attention.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>3 rounds · said DONE · 92s · $0.32</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 步骤说明放大并移到副标题下方（原先在左下角太小，放大后会与公式相撞），公式放大到 30px；点积阶段在每个词下方显示 Q·K 原始分数；输出圆提前以虚线占位出现，填补前半段下方的空白；百分比字号略增。
+round 3: 修复 5.8 秒前后「it 的新表示」标签重影（改为单一标签、按可见宽度居中）；步骤说明切换提前并去掉延迟，避免切换瞬间空白；animal 的 Value 流起点下移，不再压住「60%」。
+round 4: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/A1_self_attention.mp4"><img src="videos/agent/claude-fable-5-2/A1_self_attention.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>4 rounds · said DONE · 190s · $1.53</span></div></div></div></section><section class="row" data-axis="A" id="A2_hash_chain"><div class="task"><div class="tag">02 · Structure diagrams</div><h2>Hash chain</h2><p class="zh">哈希链 · <span>改一个字，后面全部失效</span></p><details><summary>prompt & checks</summary><p>5 个区块从左到右排成链，每块显示「数据 / 本块哈希 / 上一块哈希」，箭头把上一块哈希连到下一块。第 2 块的数据被改了一个字，它的哈希重新计算并变红，随后红色沿箭头逐块传染到第 5 块，每块都出现 ✗。</p><ul><li>5 个区块和连接箭头</li><li>每块含三个字段</li><li>只改了第 2 块数据</li><li>红色按顺序向后传染</li></ul><p class="src">adapted from VibeVideoBench W0051</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/sensenova-c2v/A2_hash_chain.mp4"><img src="videos/agent/sensenova-c2v/A2_hash_chain.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>2 rounds · said DONE · 55s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 重排布局使 5 个区块不再被裁切、标题与图例不再与链重叠，并修正哈希值传播逻辑让 3~5 块的哈希/上一块哈希随红色逐块变红。
+round 3: 把 5 个区块竖排成真正的链（从上到下），箭头把上一块的「本块哈希」连到下一块的「上一块哈希」，并修正哈希/prev 传播逻辑与配色，让红色按 2→3→4→5 顺序逐块传染。
+round 4: 按题面要求把 5 个区块改回从左到右横排成链（箭头把上一块哈希连到下一块），第 5 块不再被裁切，红色按 2→3→4→5 顺序逐块向后传染。
+round 5: 把 5 个区块放大并重新居中排布，加粗字段、增大标题，让区块内部三个字段（数据/本块哈希/上一块哈希）和连接箭头在 1080×1440 竖屏里清晰可辨，同时保留只改第 2 块数据、红色按 2→3→4→5 顺序向后传染的逻辑。
+round 6: 把区块放大（194×500）让字段和箭头清晰可读，修正 hash/prev 传播逻辑（每块的「本块哈希」与「上一块哈希」都随红色逐块变红并更新为新值），调整箭头从上一块哈希字段连到下一块上一块哈希字段，保留红色 2→3→4→5 顺序传染与 ✗ 徽章。
+round 7: 把 5 个区块改为竖排成链（从上到下），箭头从上一块的「本块哈希」连到下一块的「上一块哈希」，并修正 hash/prev 传播逻辑让红色按 2→3→4→5 顺序逐块传染。
+round 8: 把第 5 块「全部失效」底部的结论文字上移、缩小，避免与第 5 块内容重叠遮挡。"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/A2_hash_chain.mp4"><img src="videos/agent/qwen3.8-27b-nothink/A2_hash_chain.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>8 rounds · hit 8 rounds · 984s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 
+round 3: 右上角新增「链有效／链已失效」状态徽标，第 2 块上方加「篡改点」红标，重绘箭头为平滑 S 形连接，并给每块失效时加一次弹跳强调。
+round 4: 
+round 5: DONE"><div class="vid" data-src="videos/agent/deepseek-v4.1-flash-1017/A2_hash_chain.mp4"><img src="videos/agent/deepseek-v4.1-flash-1017/A2_hash_chain.jpg" loading="lazy" alt=""></div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b><span>5 rounds · said DONE · 375s · $0.08</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/A2_hash_chain.mp4"><img src="videos/agent/gpt-6.2-sol/A2_hash_chain.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>2 rounds · said DONE · 9s · $0.02</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/A2_hash_chain.mp4"><img src="videos/agent/gpt-6-astra/A2_hash_chain.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>2 rounds · said DONE · 13s · $0.05</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/A2_hash_chain.mp4"><img src="videos/agent/claude-opus-5-5/A2_hash_chain.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>2 rounds · said DONE · 16s · $0.06</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/A2_hash_chain.mp4"><img src="videos/agent/claude-fable-5-2/A2_hash_chain.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>2 rounds · said DONE · 17s · $0.25</span></div></div></div></section><section class="row" data-axis="A" id="A3_binary_search"><div class="task"><div class="tag">03 · Structure diagrams</div><h2>Binary search</h2><p class="zh">二分查找 · <span>每一步砍掉一半</span></p><details><summary>prompt & checks</summary><p>16 个有序数字的格子（3 到 61），查找 47。用 lo / mid / hi 三个指针标记，每一步比较 mid 后把不可能的一半变灰，直到命中 47 高亮。底部显示「第 n 步」，总步数 ≤4。</p><ul><li>16 个有序数字</li><li>lo/mid/hi 指针可见</li><li>每步灰掉一半</li><li>最终命中 47 且不超过 4 步</li></ul><p class="src">adapted from VibeVideoBench ZH25</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: 重写了整个实现，移除了 GSAP 依赖，修复了指针不可见的问题（加大字体、明确定位），优化了布局间距（消除大片空白），添加了公式框填充中间空间，并确保了 seek 函数在任意时间点都能正确渲染完整状态。
+round 3: 大幅提升了 lo/mid/hi 指针的可见度（使用彩色标签+箭头+背景色），确保每帧中三个指针都清晰可辨，同时微调了布局间距。
+round 4: 修复了4×4网格中指针无法正确定位的问题——将lo/mid/hi指针改为直接显示在格子内部底部的彩色标签，大幅提高可见度；同时优化了整体间距和视觉效果。
+round 5: 修复了 `si.lo === si.mid &amp;&amp; si.mid === si.hi` 时使用 `.badge:first-child` 选择器导致的 null 错误——改用直接创建并 append 三个小标签；同时增强 `.cell.gray` 的 CSS 覆盖力确保灰掉后不再有 mid 高亮残留。"><div class="vid" data-src="videos/agent/sensenova-c2v/A3_binary_search.mp4"><img src="videos/agent/sensenova-c2v/A3_binary_search.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>5 rounds · hit 15 min · 1173s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 重写二分查找状态机，使指针(lo/mid/hi)在每一步精确对齐真实算法位置，每步砍掉一半变灰，第3步在中间格命中47并高亮，同时修复了命中格上lo/hi/mid标签堆叠遮挡的bug并加粗指针。
+round 3: 重构二分查找算法状态，使每步的lo/mid/hi完全对齐真实算法（33→53→37→47），每步精确砍掉一半变灰，命中时只保留hi指针避免标签堆叠，整体布局下移让指针标签有足够空间显示。
+round 4: 重构二分查找状态为 5 个阶段（初始 + 3 次比较 + 命中），每步指针精确对齐真实算法（33→51→43→47），每步只灰掉被砍掉的那一半（另一半保留高亮），命中时仅保留 mid 标签避免堆叠，并把格子区下移留出指针标签空间。
+round 5: 修复二分查找逻辑错误——将&quot;灰掉一半&quot;改为保留搜索范围、灰掉已排除的两侧（第2步搜索范围 8–10 保持高亮），并加入卡片/指针过渡动画让每步更清晰。
+round 6: 修复二分查找的逻辑错误（mid 在比较前应处于当前窗口的中间位置，而不是被砍掉那一侧的边界），并让&quot;已砍掉&quot;与&quot;当前窗口&quot;的灰/亮状态在每一步都精确一致。
+round 7: 把 16 个格子从单行改为 2×8 两行布局（单行在 1080 宽下每个格子被压缩到极窄导致数字几乎看不清），并按算法重排格子，让每步“砍掉的半边”都落在同一行的左半/右半，视觉上一眼可见每步砍一半。
+round 8: 把 16 个格子从&quot;蛇形两行&quot;还原为单行水平排布（每步砍掉的半边是同一水平段的连续区间，视觉上更符合&quot;砍掉一半&quot;的直觉），并按真实算法把步数拆为 5 个视觉阶段（初始 + 3 次比较 + 命中，共 3 次比较 + 1 次命中 ≤ 4 步），每步精确砍掉被排除的那一半，命中帧仅保留 ✓ 命中 47 标"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/A3_binary_search.mp4"><img src="videos/agent/qwen3.8-27b-nothink/A3_binary_search.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>8 rounds · hit 8 rounds · 1022s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 
+round 3: 
+round 4: 重构版面填满下半屏（新增比较记录面板、下移「第 n 步」到底部），放大格子并修正第 2 步灰化与文案时序不同步的问题。
+round 5: 把 lo/mid/hi 指针的出现时间提前到 0.5s（0.75s 截帧即可见），修正第 2 条比较记录的淡入时序（避免 5.25s 出现半透明残行），描述文案加淡入过渡，并在「第 n 步」下方补 4 点步数进度以强化「≤4 步」。
+round 6: 修复了画布覆盖 HTML 标题层的严重层级问题（canvas 排在 #ui 之后且绘制了不透明背景，导致「03 — 测试 · 结构图解」、大标题、副标题、目标 47 卡片全部被盖住看不见），并让「16 / 8 / 1」候选数胶囊在切换后正确变灰标注「已排除」。
+round 7: 把 lo/hi 指针的箭头尖端精确对齐到格子中心（只在标签处做水平错位，避免汇聚时指针指错格），并把指针淡入、lo 位移与 mid 位移的时序提前，使 0.75s 与 3.75s 的截帧状态与文案完全一致。
+round 8: 把开场时间线整体提前（0.75s 时格子/下标/指针/候选胶囊/箭头/脚注全部就位，消除首帧下半屏空洞），命中高亮提前到 4.70s 使 5.25s 帧已是满血红，第 2 条比较记录推迟到 5.32s 避免半透明残行，并让 lo/hi 指针在 6.55s 前完成汇聚（6.75s 帧精确落在 47 格"><div class="vid" data-src="videos/agent/deepseek-v4.1-flash-1017/A3_binary_search.mp4"><img src="videos/agent/deepseek-v4.1-flash-1017/A3_binary_search.jpg" loading="lazy" alt=""></div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b><span>8 rounds · hit 8 rounds · 859s · $0.20</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/A3_binary_search.mp4"><img src="videos/agent/gpt-6.2-sol/A3_binary_search.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>3 rounds · said DONE · 44s · $0.05</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/A3_binary_search.mp4"><img src="videos/agent/gpt-6-astra/A3_binary_search.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>2 rounds · said DONE · 12s · $0.05</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 放大格子并加入随 lo/hi 移动的蓝色区间底带，在原先空白的上方区域加入大号「搜索区间 [lo, hi]」读数，填补留白、强化&quot;区间减半&quot;的结构感。
+round 3: 修正「搜索区间」读数在区间收缩动画途中出现 [8, 14] 这类中间值的问题，改为在灰化过半时直接跳到正确的整数区间。
+round 4: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/A3_binary_search.mp4"><img src="videos/agent/claude-opus-5-5/A3_binary_search.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>4 rounds · said DONE · 103s · $0.34</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/A3_binary_search.mp4"><img src="videos/agent/claude-fable-5-2/A3_binary_search.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>2 rounds · said DONE · 21s · $0.21</span></div></div></div></section><section class="row" data-axis="B" id="B1_fourier_cat"><div class="task"><div class="tag">04 · Math concepts</div><h2>Fourier series (epicycle cat)</h2><p class="zh">傅里叶级数 · <span>圆越多，画得越像</span></p><details><summary>prompt & checks</summary><p>用首尾相接、各自旋转的圆（本轮 epicycles）画一只猫的轮廓线。依次用 2、16、128 个圆各画一遍，圆的数量在画面下方显示。2 个圆时只是椭圆，128 个圆时猫的耳朵和尾巴清晰闭合。</p><ul><li>旋转圆链可见</li><li>圆数 2→16→128 递增且有数字</li><li>圆越多轮廓越像猫</li><li>最终轮廓闭合</li></ul><p class="src">inspired by a Xiaohongshu community demo</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: 重写为按频率排序的 DFT 圆链（修正上一版画成实心圆盘的 bug），并换成清晰可辨认的坐姿猫轮廓（双耳+卷尾），2 个圆出椭圆、128 个圆闭合出猫。"><div class="vid" data-src="videos/agent/sensenova-c2v/B1_fourier_cat.mp4"><img src="videos/agent/sensenova-c2v/B1_fourier_cat.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>2 rounds · hit 15 min · 3782s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修正轨迹绘制中 C2 的坐标映射错误（原来用单个圆坐标而非链端点），移除自运行 rAF 循环，让 seek 正确驱动画面。
+round 3: 重写猫轮廓形状（用椭圆体+尖耳+弯尾+尾巴尖构造清晰闭合猫），加大圆链可视性与尺寸（更亮、半径上限、发光）、让各阶段画满整圈并循环、加淡白目标猫虚线全程显示。
+round 4: 清理 catPoints 里重复声明的常量（hx 等）、去掉重复的死代码块，让模块成功加载并设置 READY/seek。
+round 5: 把猫改为更饱满清晰的坐姿猫形（更突出的尖耳、明显上翘卷尾、圆润头部），加大圆链绘制尺寸与半径上限并加发光，扩大轨迹窗口让 128 圆更接近完整闭合，圆链/轨迹整体放大并居中。
+round 6: 把旋转圆链改为可见的青色实线圆+连杆并统一缩放，让「首尾相接的圆」在三个阶段都能被看清；用固定相位与真实链端点采样出更亮的红色轨迹（128 圆更贴合猫的耳朵/尾巴并闭合）；底部三个圆数始终可见、当前阶段高亮红色，并修正 128 阶段轨迹在收尾时完整闭合。
+round 7: 把 catPoints 重写成清晰可辨的猫（大圆头+尖耳+小身+卷尾的轮廓），把圆链整体缩小到不再撑满画面，去掉 128 圆里的半径截断（让每个圆按真实振幅绘制，首尾相接更可信），并把圆链/轨迹都居中、加发光。"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/B1_fourier_cat.mp4"><img src="videos/agent/qwen3.8-27b-nothink/B1_fourier_cat.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>7 rounds · hit 15 min · 920s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 重画猫的轮廓（头+双耳+身体+上翘尾巴），并加强圆链可见度（更亮的圆、关节小点），底部改为「大数字 + 2/16/128 进度胶囊」。
+round 3: 
+round 4: 重画了猫的轮廓（耳/头/身体/上翘钩尾，消除自交），放大构图，并重排时间轴让 6 个采样帧都能看到有效进度（尤其 5.83s 不再是空帧）。
+round 5: 
+round 6: 重排时间轴让 6 个采样帧各有有效进度（2 圆收尾 / 16 圆 80% / 128 圆 29%、67% / 完成+闭合），并把末段加入轮廓闭合后的高亮巡游、圆链渐隐与数字弹入。
+round 7: 重排时间轴让 4.17s 落在 16 圆阶段 92% 处（形状已像猫），并加上淡虚线猫轮廓作参照、完成时标注 ✓ 闭合，整体构图放大下移避免数字与轮廓贴边。
+round 8: 加入轮廓闭合瞬间的扩散光环与常驻脉冲环（笔尖回到起点即闭合），略降最大几个本轮圆的亮度让猫轮廓更突出，并微调虚线参照的可见度。"><div class="vid" data-src="videos/agent/deepseek-v4.1-flash-1017/B1_fourier_cat.mp4"><img src="videos/agent/deepseek-v4.1-flash-1017/B1_fourier_cat.jpg" loading="lazy" alt=""></div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b><span>8 rounds · hit 8 rounds · 867s · $0.16</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 提前完成三次描线，让关键帧分别展示闭合的椭圆、粗描和细描；收笔后淡化圆链，突出猫耳、卷尾和闭合点。
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/B1_fourier_cat.mp4"><img src="videos/agent/gpt-6.2-sol/B1_fourier_cat.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>3 rounds · said DONE · 67s · $0.08</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 将起收笔点移到猫背，给椭圆下缘留足空间，并让 128 圆轮廓在第 9 秒前闭合，收笔后淡化圆链以突出双耳和尾巴。
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/B1_fourier_cat.mp4"><img src="videos/agent/gpt-6-astra/B1_fourier_cat.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>3 rounds · said DONE · 50s · $0.20</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 每轮描绘时长从 2.65 秒缩短到 2.2 秒，让 128 个圆的轮廓在约 9.0 秒闭合并发光（9.17 秒的帧就能看到）；同时把上一轮的结果淡淡叠在画面上，方便对比“越来越像”。
+round 3: 底部数字区整体上移约 40px，数字字号略缩小，避免底部圆数标签贴边或被裁切。
+round 4: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/B1_fourier_cat.mp4"><img src="videos/agent/claude-opus-5-5/B1_fourier_cat.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>4 rounds · said DONE · 78s · $0.26</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/B1_fourier_cat.mp4"><img src="videos/agent/claude-fable-5-2/B1_fourier_cat.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>2 rounds · said DONE · 16s · $0.18</span></div></div></div></section><section class="row" data-axis="B" id="B2_mobius"><div class="task"><div class="tag">05 · Math concepts</div><h2>Möbius strip</h2><p class="zh">莫比乌斯带 · <span>只有一个面，走两圈才回到原处</span></p><details><summary>prompt & checks</summary><p>一条三维莫比乌斯带缓慢旋转，柔和的淡紫色光照。一个发光小点沿带子中线前进，留下橙色轨迹；走完第一圈时它来到了出发点的「背面」，第二圈结束才回到起点，此时出现「2 圈」字样。</p><ul><li>莫比乌斯带几何正确（只有一个面）</li><li>小点沿中线移动留下轨迹</li><li>第一圈结束在背面</li><li>两圈后回到起点</li></ul><p class="src">inspired by a Xiaohongshu community demo</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: 修正小点到中线位置(U=0)、调整相机角度更好地展示莫比乌斯带的扭转、增大带子宽度、使&quot;1圈/2圈&quot;标签更醒目
+round 3: 调整相机角度更侧面展示莫比乌斯带的扭转特征，增大带子宽度使扭转更明显，调整光照和材质让带子更清晰可见，增大小点尺寸提升可见度。
+round 4: DONE"><div class="vid" data-src="videos/agent/sensenova-c2v/B2_mobius.mp4"><img src="videos/agent/sensenova-c2v/B2_mobius.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>4 rounds · said DONE · 349s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修复莫比乌斯带绕竖直轴旋转（使带子像圆盘那样直立），让发光点真正贴着带子中线运行（中线在带面内绕竖直轴做半扭转），轨迹随带一起旋转，并用红色高亮第一圈「背面」、金色高亮「两圈回到起点」来呼应红色强调词。
+round 3: 把莫比乌斯带改用标准公式（中圈半径 R，v 沿竖直法向偏移，绕中圈扭转半周），让带子真正呈现扭转的立体质感；将中线轨迹改为带面内随扭转而上下翻绕中心圆的曲线（而非平直圆环），发光点严格贴合中线运行；加强淡紫色氛围光与中线橙色轨迹的对比，让「一个面」的连续性在旋转中清晰可辨，并在第二圈结束弹出「2 圈
+round 4: 在第二圈结束（t≈9s，f→2）让发光点回到起点位置并触发「2 圈 / 回到出发点」字幕，同时让中线轨迹更明显（加亮橙色）、第一圈结束（f≈1，t≈4.5s）处用一个红色高亮点标出「背面」位置，明确呈现「第一圈结束在背面、两圈后回到起点」的叙事；并延长点运动时间到 9s、轨迹全程保留到结束以呈现完整
+round 5: 修正核心数学——发光点与橙色轨迹改走莫比乌斯带真正的中线（带面内绕中心圆并随扭转上下翻转），从而第一圈结束点自然落在「背面」位置（中线另一侧）而非起点；把起点固定标记移到中线起点 (R,0,0) 并把背面标记放到第一圈终点 (R,0,±W)，使「第一圈结束在背面、两圈后回到起点」在几何上真实成立；同"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/B2_mobius.mp4"><img src="videos/agent/qwen3.8-27b-nothink/B2_mobius.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>5 rounds · hit 15 min · 963s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 重做莫比乌斯带的形态与光照（加宽带面、增加边界描边、改进镜头构图），小点沿中线带法向偏移前进，第一圈末落在“背面”，并补充第 1 圈的说明文字与回到起点时的爆闪和「2 圈」。
+round 3: 重建莫比乌斯带的比例与视角（带宽收窄、半径加大、小点严格走在中线上），并新增“背面”标记环与文字标注，让第一圈末落点清晰可见。
+round 4: 
+round 5: 重排时间轴让「第一圈结束在背面」正好落在截帧时刻，整体下移并放大带子改善构图，加入沿带面渐变的顶点色与更清晰的双圈轨迹配色。"><div class="vid" data-src="videos/agent/deepseek-v4.1-flash-1017/B2_mobius.mp4"><img src="videos/agent/deepseek-v4.1-flash-1017/B2_mobius.jpg" loading="lazy" alt=""></div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b><span>5 rounds · hit 15 min · 1359s · $0.12</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 让第一圈的背面停留和第二圈的回归都落在检查帧内，并用同一标记处的局部法向翻转区分两次到达。
+round 3: 为带体留出安全边距，避免遮挡副标题，并用同一截面的方向图明确标出第一圈翻面、第二圈复位。
+round 4: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/B2_mobius.mp4"><img src="videos/agent/gpt-6.2-sol/B2_mobius.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>4 rounds · said DONE · 131s · $0.14</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 把背面到达与最终复位留作清晰停帧，用虚线透视标出被带面挡住的光点，并增加同步的局部朝向示意。  
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/B2_mobius.mp4"><img src="videos/agent/gpt-6-astra/B2_mobius.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>3 rounds · said DONE · 57s · $0.21</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 相机对准带子中心，消除标题与带子之间的大片空白；小点被带子遮挡时降低光晕亮度，让「第一圈停在背面」看得出来。
+round 3: 重排小点的时间轴，让它在第一圈结束时停留约 1.4 秒（4.5–5.9 秒），关键帧能拍到这一刻；停留期间在起点处加一条穿过带子的法向虚线，并标出「起点（正面）」和「此刻在背面」，把「第一圈停在背面」直接画出来。
+round 4: 放大「起点（正面）/此刻在背面」标签，加粗并延长穿过带子的法向虚线；第一圈停留期间，在背面小点处加一个可透过带子看见的橙色虚线环，让“停在背面”一眼可辨。
+round 5: 把第一圈停留延长到 4.5–6.4 秒，让 5.83 秒那一帧的标注完全不透明；同时加大、加亮背面的橙色虚线环，并加粗法向虚线。
+round 6: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/B2_mobius.mp4"><img src="videos/agent/claude-opus-5-5/B2_mobius.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>6 rounds · said DONE · 230s · $0.73</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 放大莫比乌斯带并略微上移以减少下方空白；「第 1 圈结束 · 到了起点的背面」字幕停留时间延长到约 6.4 秒，并在第一圈结束时给背面的小点加一个提示圆环，让「在背面」更易读。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/B2_mobius.mp4"><img src="videos/agent/claude-fable-5-2/B2_mobius.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>3 rounds · said DONE · 83s · $0.67</span></div></div></div></section><section class="row" data-axis="B" id="B3_cube_section"><div class="task"><div class="tag">06 · Math concepts</div><h2>Cross-sections of a cube</h2><p class="zh">正方体的截面 · <span>一刀切下去，最多是六边形</span></p><details><summary>prompt & checks</summary><p>线框半透明正方体缓慢转动，一个半透明平面沿体对角线方向从一个顶点平移到对角顶点，平面与正方体的截面实时填色并标出边数：从三角形变成六边形（正六边形出现在中点时）再变回三角形。</p><ul><li>正方体与切割平面都可见</li><li>截面多边形实时更新</li><li>中点处为正六边形</li><li>边数标注正确</li></ul><p class="src">adapted from VibeVideoBench ZH01</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: 修复了多个严重视觉问题——将相机后移以避免物体撑满画面，修复切割平面位置计算错误（d/3 vs d/sqrt(3)），大幅缩小截面顶点标记点尺寸，缩小切割平面尺寸并降低不透明度，调整整体布局使各元素比例合理。
+round 3: 修复了 PointsMaterial 使用世界单位导致顶点标记变成巨大黄色方块的问题（改为 sizeAttenuation:false 像素模式），增强切割平面可见度，优化截面填充和边框的渲染层次。
+round 4: 修复截面与切割平面的z-fighting问题（添加polygonOffset），区分正六边形（仅中点）与一般六边形的标注，正六边形时高亮金色描边并添加光效，增强整体视觉效果。"><div class="vid" data-src="videos/agent/sensenova-c2v/B3_cube_section.mp4"><img src="videos/agent/sensenova-c2v/B3_cube_section.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>4 rounds · hit 15 min · 2651s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修复 FACES 数据结构（数组含标签导致 f.pts 为 undefined 引发的崩溃），重写为干净的两立方体（线框+切割平面+实时截面填色与边数标注、中点正六边形高亮）的 2D 投影实现。
+round 3: 修复了 `Vb` 计算处的语法错误（把 `]();` 改回 `]();`→`]();` 即 `[...]();` 应为 `]();`，正确写法是 `]();` → 改为 `]();`，实际是把多余的 `()();` 去掉），使页面能就绪并逐帧截图。
+round 4: 回复里没有 HTML
+round 5: 修复了 Vb 计算处多余的 `()();` 括号，使脚本无语法错误并能就绪。
+round 6: 彻底重写为干净的单文件实现，用 Three.js 直接构建真实 3D 场景（线框半透明正方体 + 半透明切割平面 + 实时截面填色与边数标注），彻底消除上一版所有语法错误，保证 `window.READY` 与 `window.seek` 正常就绪。"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/B3_cube_section.mp4"><img src="videos/agent/qwen3.8-27b-nothink/B3_cube_section.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>6 rounds · hit 15 min · 955s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: gateway timeout (HTTP 504, the gateway cuts requests at ~5 min)"><div class="vid" data-src="videos/agent/deepseek-v4.1-flash-1017/B3_cube_section.mp4"><img src="videos/agent/deepseek-v4.1-flash-1017/B3_cube_section.jpg" loading="lazy" alt=""></div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b><span>2 rounds · request failed · 611s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 将图例移出几何绘图区，并新增同步更新的截面正视图，让 5.00 秒时的正六边形不受投影影响、清晰可辨。
+round 3: 为切割平面的完整行程留出安全边距，并在 5.00 秒的截面正视图上用等长刻痕标出正六边形的六条边。
+round 4: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/B3_cube_section.mp4"><img src="videos/agent/gpt-6.2-sol/B3_cube_section.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>4 rounds · said DONE · 117s · $0.13</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 新增随切割同步变化的截面正视图，并在中点短暂停留，让六条等长边清晰可辨，同时保留三维图中的斜视效果。
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/B3_cube_section.mp4"><img src="videos/agent/gpt-6-astra/B3_cube_section.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>3 rounds · said DONE · 48s · $0.19</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 把切割平面裁剪在画面区内，不再越过底部面板；修正末帧文字和进度条重叠的问题；底部面板新增截面的「真实形状」正视小图，中点处的正六边形不受透视影响，六条边等长标记可直接看出。
+round 3: 把平面中心红点移到截面和标签之前绘制，修复红点压在「n 边」标签文字上的问题；方程读数在接近 0 时不再显示「−0.00」。
+round 4: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/B3_cube_section.mp4"><img src="videos/agent/claude-opus-5-5/B3_cube_section.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>4 rounds · said DONE · 128s · $0.42</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 缩小切割平面并把相机拉远、整体下移，避免平面在后段遮挡标题和副标题或贴近左边缘；截面顶点处的小标号在三角形很小时淡出得更干净。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/B3_cube_section.mp4"><img src="videos/agent/claude-fable-5-2/B3_cube_section.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>3 rounds · said DONE · 82s · $0.63</span></div></div></div></section><section class="row" data-axis="C" id="C1_double_pendulum"><div class="task"><div class="tag">07 · Physics simulation</div><h2>Chaotic double pendulum</h2><p class="zh">混沌双摆 · <span>起点只差 0.34°，轨迹很快分开</span></p><details><summary>prompt & checks</summary><p>两套双摆共用同一个悬挂点，初始角度只差 0.34°，分别用橙色和青色，末端拖着彩色尾迹。前 3 秒几乎完全重合，之后迅速分叉成完全不同的轨迹。用真实的数值积分（RK4）。</p><ul><li>两套双摆同屏同悬点</li><li>开头重合</li><li>数秒后明显分叉</li><li>运动符合重力摆动</li></ul><p class="src">inspired by a Xiaohongshu community demo</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: 修复尾迹透明度反向的关键bug（旧点透明度高、新点几乎不可见），增大摆臂和尾迹的视觉尺寸，改善整体画面效果
+round 3: 大幅增强尾迹的宽度和不透明度使其更醒目，增粗摆臂，加大摆球尺寸，增强发光效果，使两色尾迹的分叉过程更加清晰可见。
+round 4: 大幅加宽尾迹（4-18px），改用 source-over 混合模式避免橙+青叠加成白色导致颜色不可见，加粗摆臂并去掉白色芯线让颜色更纯粹，增大摆球尺寸和发光效果。
+round 5: 将尾迹绘制改为 lighter（加色混合）模式并降低alpha，使重叠区域呈现明显的绿色（橙+青=绿），从而在开头重合阶段同时看见两条尾迹的存在，分叉后颜色各自独立。
+round 6: 重写尾迹绘制逻辑，消除虚线问题（保证桶间边界点连续），提升尾迹宽度和可见度，确保分叉后橙/青轨迹清晰可辨。"><div class="vid" data-src="videos/agent/sensenova-c2v/C1_double_pendulum.mp4"><img src="videos/agent/sensenova-c2v/C1_double_pendulum.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>6 rounds · hit 15 min · 1194s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修正 RK4 中状态数组的 4 分量下标越界 bug（原第 4 维误读为 ang[1] 导致两摆运动完全相同、永不分叉），现在双摆前 3 秒重合、随后迅速分叉出橙青双色尾迹。
+round 3: 把重力从 11 调到 19（摆更快进入混沌区）、初始角从 20° 提到 30°、尾迹上限提到 1300 帧并让尾迹始终覆盖从 0 到 t 的完整历史（不再滑窗），同时把发散标注的箭头改小、标签底色加亮避免被尾迹吞掉。
+round 4: 把 L1/L2 加大（155/185）、PIVOT 下移到 y=270，让双摆摆幅更大、尾迹在画面里更铺展；尾迹 alpha 略增强、长度上限提到 1500，使分叉后的双色尾迹更清晰可读。
+round 5: 大幅增强尾迹亮度（提高 alpha 系数、加宽线宽、增大末端发光）并用「lighter」叠加上亮，使双摆混沌轨迹铺满画面、橙青双色清晰可见；同时略微增强发散标注的对比度。
+round 6: 诊断出根因——buildTraj 里 bob[0] 被错误地塞了 4 个值/帧而 bob[1] 只塞 2 个，导致 stateAt(off=1) 读青色摆时索引整体错位、把橙色摆的坐标当成了青色摆，两摆因此永久重合、永远不分叉（拼图里&quot;角度差 0.34°&quot;恒定、只看到一条尾迹正是此症）。现将 bob
+round 7: 诊断出根因——`drawPend` 只画末端 `bob[1]` 的尾迹，而两摆末端的分叉在 30° 初始、DT=0.005 的 RK4 下 10 秒内尚未放大到肉眼可见（截图里两条摆臂几乎叠在一起、角度差读数 0.26°~0.32° 也印证了这一点）。修复：让尾迹改为沿「杆 1+杆 2」整条折线绘制"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/C1_double_pendulum.mp4"><img src="videos/agent/qwen3.8-27b-nothink/C1_double_pendulum.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>7 rounds · hit 15 min · 926s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修正核心问题——上一版时间缩放太小（0.34×，10 秒只跑了 3.4 物理秒）导致两摆始终重合、看不到分叉；同时尾迹太短太淡、橙色被青色完全盖住。这版把物理时间放大到 11.5 秒，尾迹延长到 7 物理秒并做彩色渐变，两摆用粗细/大小区分以便重合时都可见，并加了 Δ 角度实时读数与「重合/分叉」状
+round 3: 把状态判据从抖动的末端方位角差改成两摆末端的真实间距，分叉提示更早更准；尾迹加了一层外发光并提亮，早段不再发白发淡；底部读数改为实时间距。
+round 4: 修正末段状态胶囊会退回「几乎重合」的抖动问题（改用单调递增的最大末端间距锁存分叉状态），并在两摆分离时加一条虚线连接以直观呈现分叉。
+round 5: DONE"><div class="vid" data-src="videos/agent/deepseek-v4.1-flash-1017/C1_double_pendulum.mp4"><img src="videos/agent/deepseek-v4.1-flash-1017/C1_double_pendulum.jpg" loading="lazy" alt=""></div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b><span>5 rounds · said DONE · 324s · $0.07</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/C1_double_pendulum.mp4"><img src="videos/agent/gpt-6.2-sol/C1_double_pendulum.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>2 rounds · said DONE · 9s · $0.02</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/C1_double_pendulum.mp4"><img src="videos/agent/gpt-6-astra/C1_double_pendulum.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>2 rounds · said DONE · 19s · $0.05</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 缩小摆长比例（S 270→225），悬点上移到 y=830，让摆的最大可达范围完全留在画面内，不再碰左右边缘，也不会碰到标题区；图例和读数下移，避免与摆的可达区重叠。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/C1_double_pendulum.mp4"><img src="videos/agent/claude-opus-5-5/C1_double_pendulum.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>3 rounds · said DONE · 53s · $0.18</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/C1_double_pendulum.mp4"><img src="videos/agent/claude-fable-5-2/C1_double_pendulum.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>2 rounds · said DONE · 17s · $0.20</span></div></div></div></section><section class="row" data-axis="C" id="C2_wave_interference"><div class="task"><div class="tag">08 · Physics simulation</div><h2>Two-source interference</h2><p class="zh">双波源干涉 · <span>峰峰相遇加强，峰谷相遇抵消</span></p><details><summary>prompt & checks</summary><p>3D 水面（着色器渲染，有高光和反射），两个点波源先后开始振动，圆形波纹扩散相遇后形成稳定的干涉条纹：加强带波峰更高，抵消带几乎平静。镜头略俯视。</p><ul><li>两个波源</li><li>圆形波纹扩散</li><li>稳定的加强/抵消条纹</li><li>水面有光照质感</li></ul><p class="src">inspired by a Xiaohongshu community demo</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: 修复 fragment shader 中 `uAmp` 重复声明导致的编译错误
+round 3: 降低衰减让干涉条纹更清晰可见，缩短波长增加条纹数量，减少雾浓度和边缘遮挡，优化水面亮度使加强/抵消区域对比更鲜明
+round 4: 大幅抬高并拉远镜头以俯视全貌，减小波长使干涉条纹更密集清晰，降低振幅衰减让波覆盖更大区域，增强水面光照对比度使加强/抵消带更鲜明。
+round 5: 增大水面尺寸并调整边缘渐变避免可见边界、增强干涉条纹对比度使抵消带更暗更清晰、增加水面光照质感细节
+round 6: 大幅降低镜头高度和距离使波纹充满画面，加快速度使波覆盖更大区域，增大振幅增强3D水面质感，调整干涉参数使加强/抵消条纹更清晰可见"><div class="vid" data-src="videos/agent/sensenova-c2v/C2_wave_interference.mp4"><img src="videos/agent/sensenova-c2v/C2_wave_interference.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>6 rounds · hit 15 min · 932s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修复关键帧大量黑屏/闪烁的根因（Reflector 自渲染 + 复杂反射管线导致部分帧渲染失败），移除 Reflector 与 composer 双 pass，改用单 pass + 程序化反射/高光着色；强化干涉条纹对比（降低 uLift、提高法线响应）、加入随时间扩散的圆形波前环纹，使两个波源、圆
+round 3: 重写水面着色器，用解析的波包+干涉因子（1+cos(Δφ)）显式生成&quot;稳定明暗条纹&quot;（垂直于两源连线的扇形亮带），加入菲涅尔镜面高光/天空反射的水面质感；两个波源加时间延迟先后起振；相机改得更俯视。
+round 4: 把水面从&quot;只画扩散圆环&quot;改成真正的波高干涉着色——顶点按两波源解析位移合成并求解析法线，片元用法线驱动的菲涅尔天空反射+镜面高光+波峰亮度，并叠加垂直于两源连线的稳定加强/抵消条纹（加强带更亮更高、抵消带平静偏暗）；保留扩散波前环纹但减弱，使画面既有圆波纹又有色泽质感与清晰明暗条纹。
+round 5: 大幅增强稳定干涉条纹对比（vAmp 平滑区拉宽 + 新增 vBand 稳定包络直接调制反射/高光/底色，加强带更亮、抵消带更暗），让后期帧的垂直于两源连线的明暗扇形条纹清晰可见，同时保留圆形波纹环、波峰/波谷高光与菲涅尔质感。
+round 6: 将「干涉条纹带」从静态包络（仅依赖 d1-d2）改为真实的时间演化波包——片元直接对两波源求和得到逐点瞬时振幅，使峰峰/峰谷相遇随时间形成并移动的双曲线明暗带，同时保持加强带高亮、抵消带平静，并增强高光对比。
+round 7: 把「稳定干涉条纹」从纯时间演化瞬时波高（导致条纹随时间漂移、看不清）改为显式的静态干涉包络 |1+cos(Δφ)|（仅依赖 d1-d2，垂直于两源连线、稳定不变），用它直接调制底色/反射/高光形成清晰的加强亮带与抵消暗带；同时保留圆形波纹环与随时间起伏的波峰高光/菲涅尔反射质感，并让两个波源先后起振"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/C2_wave_interference.mp4"><img src="videos/agent/qwen3.8-27b-nothink/C2_wave_interference.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>7 rounds · hit 15 min · 901s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 缩短波长、降低振幅，让圆形波纹与双曲线干涉条纹清晰可辨；在片元着色器中加入天空反射、锐利高光和按高度分层的配色，让“加强带”与“抵消带”形成对比；把镜头抬高，并给波源加上标签。
+round 3: 放大波长、缩短源间距（λ=3、d=12），减少条纹数量让双曲线干涉带清晰可辨；镜头抬高更俯视；波源标签改为始终可见的清晰精灵。
+round 4: 
+round 5: 
+round 6: 放慢波速、加大波长与源间距（λ=3、c=3.5、d=12），让圆形波纹在 10 秒内持续可见地向外扩散、干涉条纹更疏朗；同时加强抵消带的压暗与平静感，收敛高光闪烁，镜头略微拉近。
+round 7: 
+round 8: 让第一帧不再空（两个波源提前起振并保留可见圆环），并强化水面质感：更锐利的高光与峰顶细亮线、更强的天空菲涅耳反射、更暗更静的抵消带，同时把波源标签抬高避免压住波纹。"><div class="vid" data-src="videos/agent/deepseek-v4.1-flash-1017/C2_wave_interference.mp4"><img src="videos/agent/deepseek-v4.1-flash-1017/C2_wave_interference.jpg" loading="lazy" alt=""></div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b><span>8 rounds · hit 8 rounds · 630s · $0.13</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/C2_wave_interference.mp4"><img src="videos/agent/gpt-6.2-sol/C2_wave_interference.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>3 rounds · said DONE · 86s · $0.10</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/C2_wave_interference.mp4"><img src="videos/agent/gpt-6-astra/C2_wave_interference.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>2 rounds · said DONE · 20s · $0.05</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 两波源改用共同的距离衰减，使抵消带能真正抵消、条纹更清晰；稳定后用淡青色标出加强带；太阳移到镜头后方，消除遮挡右上角图例的大眩光；天空改为冷色调，减少杂乱的橙色反光；上下加暗色渐变，保证文字可读。
+round 3: 降低波幅并加强远处衰减，减弱杂乱的白色高光；把干涉条纹着色提前到 4.5 秒开始，加强带用亮青色、抵消带压暗，让双曲线形的加强带和抵消带一眼可辨。
+round 4: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/C2_wave_interference.mp4"><img src="videos/agent/claude-opus-5-5/C2_wave_interference.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>4 rounds · said DONE · 110s · $0.33</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 削弱静水面上过曝的大片白色太阳眩光（收窄并降低宽高光瓣与天空日晕），让起始帧水面更干净，同时保留波峰上的锐利高光；其余保持不变。
+round 3: 把太阳降低并侧移（平静水面的镜面反射点移出画面），消除起始帧静水上的大片白色眩光，高光只落在倾斜的波峰坡面上；同时略微补偿水体漫反射亮度。
+round 4: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/C2_wave_interference.mp4"><img src="videos/agent/claude-fable-5-2/C2_wave_interference.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>4 rounds · said DONE · 140s · $1.12</span></div></div></div></section><section class="row" data-axis="C" id="C3_galton_board"><div class="task"><div class="tag">09 · Physics simulation</div><h2>Galton board</h2><p class="zh">高尔顿板 · <span>一颗颗随机，一堆就是正态</span></p><details><summary>prompt & checks</summary><p>竖直的高尔顿板，12 排钉子，小球从顶部连续落下，每碰一颗钉子随机左右弹开，落入底部槽中堆积。随着球数增加，柱状堆积逐渐贴合一条叠加的正态曲线。显示已落下的球数。</p><ul><li>钉阵与落球物理可信</li><li>底部槽内堆积</li><li>分布逐渐呈钟形</li><li>叠加的正态曲线</li></ul><p class="src">adapted from VibeVideoBench ZH08</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/sensenova-c2v/C3_galton_board.mp4"><img src="videos/agent/sensenova-c2v/C3_galton_board.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>2 rounds · said DONE · 48s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 彻底重写物理与落槽逻辑——用「每颗钉独立碰撞 + 确定性反弹方向」的可信下落仿真，球落到钉阵下方即进入对应槽、按槽内计数堆叠（不再全堆中间一列）；正态曲线改为基于理论二项分布 PDF 叠加在堆积上并逐渐淡入，整体提亮并加边框/光带让钉阵与槽清晰可见。
+round 3: 彻底重写为确定性 Galton 仿真——用固定种子的 binomial 路径让小球沿钉阵真实左右弹跳下落，落入 13 个槽并在槽内逐层堆叠，正态曲线随堆积逐渐淡入叠加，底部清晰可见钟形堆积与红色曲线贴合。
+round 4: 重写为干净的确定性 Galton 仿真，删除含 `dir is not defined` 的死代码，改为预生成每球逐行路径，底部槽内逐层堆叠、理论正态曲线随堆积淡入叠加，并修复渲染与就绪逻辑。
+round 5: 重写堆叠与运动插值——改为「先入先出」的堆叠顺序（避免中间槽提前爆高形成倒U），落槽后做平滑上升沉降动画，下落路径用 easeInOut 平滑且逐钉有弧线，球堆明显呈钟形、红色正态曲线贴合且更晚淡入。
+round 6: 正态曲线完全消失——原因是曲线几何体只按「槽中心」共 13 个点、且 `round((x-sx0)/dx)` 在浮点误差下会塌缩；改成沿连续高斯（σ=√N/2）采 400 点的平滑红线，并抬高基线、增大高度与光带，让它清晰叠加在堆积上；同时让堆积更贴近理论钟形（降低单列堆叠高度的视觉过高）。
+round 7: 大幅抬高底部托盘让堆积高度（最高约17层）不被裁切，把堆积层距缩小并改用交错六角堆叠使钟形更清晰，正态曲线基线同步抬高、峰值对齐中央堆积顶部；下落改为逐钉真实反弹的缓动路径，钉阵更亮、槽壁清晰，标题字号微调避免溢出。"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/C3_galton_board.mp4"><img src="videos/agent/qwen3.8-27b-nothink/C3_galton_board.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>7 rounds · hit 15 min · 8115s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修正正态曲线振幅（此前比实际堆积高约 5 倍），加大球数与球径让堆积更饱满成钟形，重排版式并给计数加胶囊底，补漏斗与底部说明。
+round 3: 修正槽内堆球列之间的空隙（加大球心间距与每排球数使堆积连成整片），并按新的堆积几何重新标定正态曲线振幅；补上底部「正态曲线」图例、飞行球的辉光与更清晰的槽壁层次。
+round 4: 修正槽内柱体之间的空隙（加大球心间距让 5 球刚好撑满 66px 槽宽），把入槽前最后一段改为「侧向快弹 + 垂直自由落体」，球数改为统计已投入球数，并按新堆积几何重新标定正态曲线振幅，补飞行拖尾与底部堆积辉光。
+round 5: 
+round 6: 
+round 7: 
+round 8: 加宽钉阵与球径（钉距 66→70、球径 6.3→6.7）填满画面、球数提升到 562 颗并让全部在 9.8s 前落定，正态曲线振幅改为「理论值 + 实际堆顶」各半融合，使曲线更贴合堆积。"><div class="vid" data-src="videos/agent/deepseek-v4.1-flash-1017/C3_galton_board.mp4"><img src="videos/agent/deepseek-v4.1-flash-1017/C3_galton_board.jpg" loading="lazy" alt=""></div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b><span>8 rounds · hit 8 rounds · 770s · $0.17</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 加强了钉阵的碰撞反馈和收集槽的层叠效果，让球数增长、钟形堆积与红色正态曲线的关系更清楚。
+round 3: 校准触钉反弹并拉开落球间距，让槽内堆积与红色正态曲线更容易对照。
+round 4: 改用带导口的窄槽和交错堆球，让钟形轮廓随球数增长更明显，并将红色正态曲线与槽内球数刻度对齐。
+round 5: 
+round 6: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/C3_galton_board.mp4"><img src="videos/agent/gpt-6.2-sol/C3_galton_board.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>6 rounds · said DONE · 261s · $0.28</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/C3_galton_board.mp4"><img src="videos/agent/gpt-6-astra/C3_galton_board.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>2 rounds · said DONE · 19s · $0.05</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修正左上说明文字与漏斗线条的重叠；把 N(6,3) 标签移到右上角的固定图例，避免压住堆积柱；钉子和小球略微放大，提高可读性。
+round 3: 把发球时间窗从 0.3–7.8 秒延长到 0.3–8.3 秒，9.17 秒附近仍有球在钉阵中下落，最后一颗约 9.65 秒落槽，避免结尾画面空板。
+round 4: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/C3_galton_board.mp4"><img src="videos/agent/claude-opus-5-5/C3_galton_board.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>4 rounds · said DONE · 93s · $0.30</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/C3_galton_board.mp4"><img src="videos/agent/claude-fable-5-2/C3_galton_board.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>2 rounds · said DONE · 19s · $0.19</span></div></div></div></section><section class="row" data-axis="D" id="D1_prism"><div class="task"><div class="tag">10 · Optics & rendering</div><h2>Prism dispersion</h2><p class="zh">棱镜色散 · <span>每种颜色偏折不同，白光被拆开</span></p><details><summary>prompt & checks</summary><p>深紫色背景，一束白光从左上射入一个玻璃三棱镜，在棱镜内折射，出射时散开成彩虹光带。颜色顺序必须物理正确：红光偏折最小、紫光偏折最大。棱镜有玻璃质感和内部反光。</p><ul><li>白光入射</li><li>出射光散开成光谱</li><li>红光偏折最小紫光最大</li><li>棱镜有玻璃质感</li></ul><p class="src">inspired by a Xiaohongshu community demo</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>SenseNova-6.8-Code2Video</b></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell fail" title="round 1: 快速档原样结果
+round 2: 把出射彩虹改为真正「散开」的扇形（每色独立出射点/角度，红偏折最小紫最大），重定位棱镜与光路、修掉 beamColor 越界报错并保证全程稳定。
+round 3: 修复彩虹渐变里 `cc.c` 的 `undefined` 报错（改用正确色值 hex），让画面稳定渲染。
+round 4: 将入射白光改为穿过棱镜左侧面进入，出射面从底边改为右侧面，每色射线在右面独立出射点且偏折角度递增（红最浅紫最深），形成经典扇形彩虹光谱，并延长出射光以增强「散开」感。
+round 5: 在棱镜内部加入随色散同步展开的七色扇形光谱（红在上偏折小、紫在下偏折大），让色散过程在棱镜内可见且与出射彩虹对应，同时保留原出射扇形与玻璃质感。
+round 6: 将出射彩虹改为从同一出射点扇形散开、红在顶部（偏折最小）紫在底部（偏折最大）的物理正确顺序，增大色散角度（红 +2°→紫 +22°），让扇形更展开且光谱顺序明确正确。"><div class="empty">render failed: pageerror: SyntaxError: Unexpected token &#x27;&gt;&gt;&gt;&#x27;; not ready: TimeoutError: page.waitForFunction: Timeout 60000ms exceeded.</div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>6 rounds · hit 15 min · 947s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 保留按斯涅尔定律计算的光路，让光谱在画框内渐隐，并加强棱镜的透明边缘和内部反光。
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/D1_prism.mp4"><img src="videos/agent/gpt-6.2-sol/D1_prism.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>3 rounds · said DONE · 86s · $0.10</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 将偏折标注移出光带，增强玻璃边缘与内部反光，并在后半段加入从红到紫的波长扫描，让刻度与对应光路同步高亮。
+round 3: 让出射光谱收束在独立的观测屏上，避免紫光遮挡偏折标注和底部波长刻度，并让屏上光点与波长扫描同步。 
+round 4: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/D1_prism.mp4"><img src="videos/agent/gpt-6-astra/D1_prism.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>4 rounds · said DONE · 107s · $0.39</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 重设棱镜朝向和入射角，让白光明显从左上射入、在最小偏向角附近折射；加大色散，让光谱扇面足够宽，并给色带加填充；把光谱和标签都收进画面内，修掉红光标签被裁切的问题；缩短入射面反射线，避免它穿过标题。
+round 3: 把入射点从靠近棱镜顶角的位置下移到入射面中部，让光在棱镜内部走得更长、出射点离开顶角高光，避免内部光路挤在角上；同时微调紫光标签位置，防止它下移后贴近底部说明文字。
+round 4: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/D1_prism.mp4"><img src="videos/agent/claude-opus-5-5/D1_prism.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>4 rounds · said DONE · 170s · $0.51</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 把「白光／所有颜色叠在一起」标注下移，避免被入射白光束穿过遮挡，其余保持不变。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/D1_prism.mp4"><img src="videos/agent/claude-fable-5-2/D1_prism.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>3 rounds · said DONE · 91s · $0.84</span></div></div></div></section><section class="row" data-axis="D" id="D2_raytrace_spheres"><div class="task"><div class="tag">11 · Optics & rendering</div><h2>Ray-traced spheres</h2><p class="zh">光线追踪 · <span>反射、折射与焦散</span></p><details><summary>prompt & checks</summary><p>棋盘格地面上放一个玻璃球和一个镜面金属球，一盏面光源。镜头环绕两球缓慢转半圈。要看得出：金属球反射出周围环境和玻璃球；玻璃球里看到倒置折射的背景；玻璃球下方地面有聚焦的亮斑（焦散）和软阴影。</p><ul><li>金属球镜面反射</li><li>玻璃球折射倒像</li><li>地面焦散亮斑</li><li>软阴影与镜头环绕</li></ul><p class="src">inspired by a Bilibili model review (karminski)</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: 拉远相机使两球完整入画、加深棋盘格颜色避免过曝、加大并提亮地面焦散亮斑、收紧聚光灯使软阴影更明显、移除多余的漂浮亮板
+round 3: 大幅压暗环境/面光强度以保持地面明暗对比与清晰软阴影，抬高并收窄镜头轨道使后半程不再被洗白，焦散亮斑保持最亮，金属反射与玻璃倒像维持。
+round 4: 大幅降低曝光与光强避免后半程洗白、缩小并聚焦地面焦散亮斑使其成为最亮点、缩小软光箱让玻璃球折射倒像与金属反射更清晰、镜头轨道改为真正半圈环绕、压暗地面以让软阴影显现。
+round 5: 进一步压暗整体曝光与房间/环境亮度以消除后半程洗白，删除地面假环(RingGeometry)让焦散更自然，降低聚光灯与环境光并收紧地面明暗对比，保证焦散为画面最亮点。
+round 6: 增亮房间背景与彩色面板使玻璃折射倒像可见，增大焦散亮斑并调整位置使其全程可见，去除玻璃球receiveShadow避免变暗，调整曝光与灯光平衡保证后半程不洗白"><div class="vid" data-src="videos/agent/sensenova-c2v/D2_raytrace_spheres.mp4"><img src="videos/agent/sensenova-c2v/D2_raytrace_spheres.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>6 rounds · hit 15 min · 2832s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修复两个球的屏幕位置/半径计算（之前球体被投到错误角落，导致玻璃球误用了金属球的反射、且焦散/倒像叠加完全错位）。现在用 world→NDC→uv 直接投影得到每个球的真实屏幕坐标，玻璃球折射倒像与地面焦散亮斑正确落在各自位置。
+round 3: 把玻璃球折射倒像的 uv 采样范围收紧并加入球面透镜畸变（中心放大、边缘拉伸+色散），让球内呈现清晰的&quot;倒置放大棋盘&quot;；焦散亮斑改成跟随玻璃球、并叠一层环状花纹，让聚焦亮斑明显。
+round 4: 修复相机环绕角度（之前 θ=-π/2→π/2 使相机穿入场景导致第6帧穿模/模糊），改用 +π/2→+3π/2 完整安全弧；同时给金属球加菲涅尔边缘光、玻璃球加折射菲涅尔、地面加暗角+镜面反射，增强焦散与反射观感。
+round 5: 玻璃球折射倒像改为直接采样离屏主纹理（不再用 vUv 作 base，避免黑块），并加强焦散亮斑与菲涅尔/环境光，让玻璃球内可见清晰倒置棋盘、地面出现明显焦散。
+round 6: 大幅收紧相机环绕半径与视角、抬高球体避免穿入、改用真实 MeshPhysicalMaterial 玻璃折射（移除有伪影的屏幕空间合成层），并把焦散亮斑做成跟随光线的聚焦光带+软阴影。
+round 7: 玻璃球改用自定义 shader 做真实折射（采样世界环境+棋盘），焦散亮斑改回跟随玻璃球的固定地面光带。
+round 8: 修复玻璃球自定义 shader 导致的环境采样错乱（球体呈现全黑/条纹伪影）——移除自定义 shader 玻璃，改用 MeshPhysicalMaterial（transmission/ior/thickness）做真实折射，保留焦散光带+菲涅尔，并把面光源改小更亮、加第二盏点光源增强金属反射对比。"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/D2_raytrace_spheres.mp4"><img src="videos/agent/qwen3.8-27b-nothink/D2_raytrace_spheres.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>8 rounds · hit 8 rounds · 972s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 改用真实前向光线追踪离线生成焦散贴图（含三通道色散），提升玻璃球折射对比度、让金属球反射出玻璃球，并改用解析半影软阴影。
+round 3: 把面光源缩小以让焦散真正聚焦，重写焦散前向追踪参数（更高分辨率+色散），地面改为单次解析软阴影（去噪）、加接触AO与微弱地面反射，玻璃球加吸收色散与更清晰的倒像，两球靠近让金属球反射出玻璃球的面积更大。
+round 4: gateway timeout (HTTP 504, the gateway cuts requests at ~5 min)"><div class="vid" data-src="videos/agent/deepseek-v4.1-flash-1017/D2_raytrace_spheres.mp4"><img src="videos/agent/deepseek-v4.1-flash-1017/D2_raytrace_spheres.jpg" loading="lazy" alt=""></div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b><span>4 rounds · request failed · 1273s · $0.08</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/D2_raytrace_spheres.mp4"><img src="videos/agent/gpt-6.2-sol/D2_raytrace_spheres.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>3 rounds · said DONE · 96s · $0.11</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/D2_raytrace_spheres.mp4"><img src="videos/agent/gpt-6-astra/D2_raytrace_spheres.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>3 rounds · said DONE · 62s · $0.23</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 拉近镜头并加大焦距，让两球更大；把光源移到侧上方并扩大面积，同时压低环境光，使软阴影更明显；加强并放大玻璃球下的焦散亮斑，使它在深色格子上也清楚可见。
+round 3: 镜头拉远、抬高并略加焦距，避免两球被画面边缘裁切、减轻转到同一直线时的互相遮挡；红、蓝小球外移；压低环境光，让软阴影更明显；焦散改得更集中、更亮。
+round 4: 抬高镜头并略缩焦距，减轻两球排成一线时的遮挡；红、蓝小球移到画面内侧，不再被边缘裁切；加强直射光并压低环境光，让软阴影更清楚。
+round 5: 抬高镜头并略收半径，减轻两球排成一线时的遮挡；加强面光源亮度、压低环境光，让软阴影对比更明显；同时加大玻璃球下焦散亮斑的强度。
+round 6: 降低并略拉远镜头，让玻璃球透出倒置的地平线和彩色背景；透过玻璃看到的地面减轻阴影遮蔽，倒像更清楚；软阴影和焦散加强。
+round 7: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/D2_raytrace_spheres.mp4"><img src="videos/agent/claude-opus-5-5/D2_raytrace_spheres.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>7 rounds · said DONE · 282s · $0.90</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 调整环绕起止角度（70°→-110°）并在两球连线附近抬高镜头，减少玻璃球对金属球的遮挡；金属球改为暖色铬以便与玻璃球区分；压低环境光让软阴影更清晰。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/D2_raytrace_spheres.mp4"><img src="videos/agent/claude-fable-5-2/D2_raytrace_spheres.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>3 rounds · said DONE · 94s · $0.76</span></div></div></div></section><section class="row" data-axis="D" id="D3_moon_phase"><div class="task"><div class="tag">12 · Optics & rendering</div><h2>Moon phases</h2><p class="zh">月相 · <span>月亮不变，变的是我们看它的角度</span></p><details><summary>prompt & checks</summary><p>左半屏俯视：太阳光从左侧照来，月球绕地球转一圈，始终一半被照亮。右半屏是从地球看到的月亮，实时显示对应月相：新月、上弦、满月、下弦。两边同步，月相名称随之更新。</p><ul><li>俯视图中月球总是向阳面亮</li><li>右侧月相与位置对应正确</li><li>新月/满月位置正确</li><li>两画面同步</li></ul><p class="src">original</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>SenseNova-6.8-Code2Video</b></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 整体重构——左侧画纯 2D 俯视示意图（太阳固定左侧发光、地球居中、月球沿圆轨道旋转且永远向阳半边亮、带月相标记与太阳光箭头），右侧画实时计算的月相盘（按弦线+半椭圆正确渲染 8 相并标注名称/亮面%），两者用同一角度参数严格同步；移除 three.js 与 OrbitControls，消除遮挡与裁
+round 3: 修复 `rr` 未定义导致整段脚本抛错的致命 bug（函数声明未提升到 IIFE 作用域），把 `rr` 改成具名 function declaration 并统一调用，确保页面就绪。
+round 4: 修复新月/满月位置错误——把月球角从「上方(顶)=新月」改为「左侧(近太阳)=新月、右侧(远太阳)=满月」，使新月/满月落在正确位置，并同步修正俯视月相盘的明暗方向（始终向阳面亮）、上弦/下弦的月相盘朝向与相位索引/亮面百分比，使左右两图相位严格对应。
+round 5: 按截图诊断修复三处问题——(1) 月球在轨道两端(新月/满月)时会被地球与轨道 marker 标签遮挡，缩小轨道半径 R、地球半径，并把月球与四个相点 marker 的标签统一改为朝外偏移，避免互相压盖；(2) 右侧主月相盘因 rR=210 过大导致「亮面%」文字被月盘裁切，把月盘缩到 190 并下
+round 6: 修正右侧月相盘的朝向逻辑——把弦线/半椭圆改成以「明暗分界垂直、亮面随相位从右(盈)到左(亏)移动」的方式绘制（此前按水平半圆绘制导致上弦/下弦左右颠倒），使右侧月相与左侧轨道位置严格对应。
+round 7: 修复月相盘亮面方向与相位对应关系——上弦月亮右半、下弦月亮左半，使右侧月相与左侧轨道位置严格对应。"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/D3_moon_phase.mp4"><img src="videos/agent/qwen3.8-27b-nothink/D3_moon_phase.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>7 rounds · hit 15 min · 1020s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 加大俯视图轨道并加入「地球→月球」视线虚线、暗面地球照与底部月相时间轴，强化两画面同步的读图关系。
+round 3: 给俯视图加上「太阳/地球」标签与轨道四分点刻度，底部时间轴加四个月相小图标，并强化暗面地球照与「渐盈/渐亏·照亮%」信息，让左右两屏的对应关系一眼可读。
+round 4: 给右侧月面加&quot;地球照&quot;暗面轮廓与亮面辉光（让新月也读得出是一个球），俯视图补上跟随月球的「月球」标签与轨道公转方向箭头，并加强俯视月球的暗面亮度。
+round 5: 加大俯视图轨道与月球、给俯视地球加向阳/背阳明暗面以统一光照方向，并给俯视月球亮面补细节纹理。
+round 6: 
+round 7: 修掉月球标签与轨道四分点标签重叠的问题（靠近四分点时标签淡出、四分点高亮），并给右侧月面加上月海纹理与更真实的明暗过渡。
+round 8: "><div class="vid" data-src="videos/agent/deepseek-v4.1-flash-1017/D3_moon_phase.mp4"><img src="videos/agent/deepseek-v4.1-flash-1017/D3_moon_phase.jpg" loading="lazy" alt=""></div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b><span>8 rounds · hit 8 rounds · 884s · $0.20</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/D3_moon_phase.mp4"><img src="videos/agent/gpt-6.2-sol/D3_moon_phase.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>3 rounds · said DONE · 79s · $0.09</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/D3_moon_phase.mp4"><img src="videos/agent/gpt-6-astra/D3_moon_phase.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>2 rounds · said DONE · 19s · $0.05</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修正右侧亏月（满月之后）亮区计算错误，使满月→下弦→残月显示正确；调整俯视图轨道与标签位置，避免「新月/满月」标签被裁切或越过分隔线，并把「月球」标签移到轨道内侧，不再与位置标签重叠。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/D3_moon_phase.mp4"><img src="videos/agent/claude-opus-5-5/D3_moon_phase.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>3 rounds · said DONE · 80s · $0.25</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 太阳光晕改为上下羽化的柔和椭圆（去掉生硬矩形边）；俯视图轨道与月球放大；四个关键位置标签错开视线虚线避免被压住；新月时地照略提亮，让“月亮本身不变”更可见。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/D3_moon_phase.mp4"><img src="videos/agent/claude-fable-5-2/D3_moon_phase.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>3 rounds · said DONE · 109s · $0.89</span></div></div></div></section><section class="row" data-axis="E" id="E1_crank_slider"><div class="task"><div class="tag">13 · 3D mechanisms</div><h2>Crank-slider mechanism</h2><p class="zh">曲柄连杆 · <span>飞轮转一圈，滑块往返一次</span></p><details><summary>prompt & checks</summary><p>3D 金属材质的曲柄滑块机构：红褐色飞轮带一根曲柄，连杆连接竖直导轨里的滑块。飞轮匀速转动，滑块上下往复。连杆长度必须保持不变，铰接点不能脱开。浅色背景、柔和阴影。</p><ul><li>飞轮、连杆、滑块、导轨齐全</li><li>连杆长度恒定铰接不脱开</li><li>转一圈滑块往返一次</li><li>金属材质与阴影</li></ul><p class="src">inspired by a Xiaohongshu community demo</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: 提升连杆和曲柄的视觉可见度（加粗连杆、增加曲柄厚度），改善材质对比度，微调相机角度让机构更清晰展示。
+round 3: 优化相机角度增强3D纵深感、增加地面反射提升金属质感、微调阴影柔和度、增强飞轮轮毂和曲柄的层次细节
+round 4: 优化环境贴图提升金属反射质感、调整相机角度和位置让机构构图更紧凑、增强地面阴影可见度、增加飞轮细节层次感
+round 5: 重新设计飞轮为可见辐条结构（环形+辐条+轮毂）、调整相机角度增强3D纵深感、提升地面阴影可见度、优化构图使机构居中更紧凑
+round 6: 增强地面阴影可见度（增加不透明度并添加淡色地面）、微调金属反射效果、优化整体画面层次感
+round 7: 增强地面阴影对比度（提高ShadowMaterial不透明度、微调地面颜色），加强主光强度使阴影更清晰可见，微调环境光照平衡提升金属反射层次感。"><div class="vid" data-src="videos/agent/sensenova-c2v/E1_crank_slider.mp4"><img src="videos/agent/sensenova-c2v/E1_crank_slider.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>7 rounds · hit 15 min · 1080s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修正运动学几何（导轨改为竖直 x=CX，滑块沿 Y 往复），重新定位场景使飞轮、连杆、滑块、导轨完整入画，缩小尺寸并拉近相机。
+round 3: 修复两处几何错误——飞轮底座圆柱/导轨立柱的轴向（改为沿 Y 轴竖立），把连杆长度 L 缩短到 1.7 使铰接点 B 始终位于导轨高度范围内，从而滑块可见并在竖直导轨里上下往复。
+round 4: 修正连杆长度公式（dy=+L 取代 sqrt(L²−dx²)），使滑块严格在导轨内上下往复且铰接不脱开；相机/灯/底座微调让飞轮、导轨、连杆、滑块完整入画并强化金属质感。
+round 5: 修正滑块铰接点公式（by = ay + sqrt(L²−dx²)），使滑块始终位于导轨内并严格往复；同步调整曲柄半径/导轨尺寸/相机/灯光/底座位置，确保飞轮、连杆、滑块、导轨完整入画、金属质感与柔和阴影俱佳。
+round 6: 把滑块改为真正在竖直导轨内上下往复（去掉遮挡运动的实心导轨盒、改用开放式两侧夹爪导轨并加内衬滑道，滑块尺寸改为宽于高使其在框内上下运动可见），曲柄半径缩小到 0.45、连杆 1.5、导轨加高到 2.0 以消除滑块冲出导轨的裁切，飞轮加厚加金属感并整体下移居中、相机拉近，确保 8 秒内飞轮转一圈、滑块
+round 7: 修正运动学符号错误——曲柄端点 ay 与滑块 by 都应取“减号”（ay=CY−R·sinθ, by=ay−sqrt(L²−dx²)），使滑块严格在导轨框内沿竖直方向上下往复（范围 0.55–1.45）而不是冲到导轨上方悬空；同时把飞轮/导轨整体下移、相机稍拉远，确保飞轮、连杆、滑块、导轨完整入画且"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/E1_crank_slider.mp4"><img src="videos/agent/qwen3.8-27b-nothink/E1_crank_slider.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>7 rounds · hit 15 min · 982s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 
+round 3: 
+round 4: "><div class="vid" data-src="videos/agent/deepseek-v4.1-flash-1017/E1_crank_slider.mp4"><img src="videos/agent/deepseek-v4.1-flash-1017/E1_crank_slider.jpg" loading="lazy" alt=""></div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b><span>4 rounds · hit 15 min · 978s · $0.10</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/E1_crank_slider.mp4"><img src="videos/agent/gpt-6.2-sol/E1_crank_slider.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>3 rounds · said DONE · 83s · $0.09</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/E1_crank_slider.mp4"><img src="videos/agent/gpt-6-astra/E1_crank_slider.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>2 rounds · said DONE · 20s · $0.06</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 拉远并重新对准相机，让机构整体移到副标题下方，不再遮挡文字；加长连杆、抬高导轨，消除导轨与飞轮轮缘的穿模；把飞轮颜色调成更偏红褐的金属色。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/E1_crank_slider.mp4"><img src="videos/agent/claude-opus-5-5/E1_crank_slider.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>3 rounds · said DONE · 66s · $0.20</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 把主光移到左上方并压低角度、减弱环境补光，让机构在背墙上投出的柔和阴影落在相机可见的右下侧，阴影更明显；其余机构与运动学保持不变。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/E1_crank_slider.mp4"><img src="videos/agent/claude-fable-5-2/E1_crank_slider.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>3 rounds · said DONE · 70s · $0.54</span></div></div></div></section><section class="row" data-axis="E" id="E2_four_stroke"><div class="task"><div class="tag">14 · 3D mechanisms</div><h2>Four-stroke engine</h2><p class="zh">四冲程 · <span>一个活塞，曲轴转两圈</span></p><details><summary>prompt & checks</summary><p>单缸发动机 3D 剖视图：活塞、连杆、曲轴、进气门、排气门、火花塞。依次演示进气（进气门开、蓝色混合气进入）、压缩（两门关）、做功（火花塞闪光、橙色燃烧）、排气（排气门开、灰色废气排出）。屏幕显示当前冲程名称和曲轴转角 0–720°。</p><ul><li>剖视结构完整</li><li>气门开闭时序正确</li><li>做功时火花与燃烧</li><li>曲轴转角到 720°</li></ul><p class="src">adapted from VibeVideoBench W0048</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell fail" title="round 1: 快速档原样结果
+round 2: 修复UI文字不可见问题（添加z-index），改善排气粒子颜色为灰色，调整相机使发动机更大更清晰，优化燃烧效果和视觉层次。
+round 3: 调整相机距离和角度使完整发动机（含缸头、气门、火花塞）可见，增强光照、粒子尺寸和燃烧效果可见度
+round 4: 大幅增强进气（蓝色）和排气（灰色）粒子可见度，加大粒子尺寸和亮度，增强火花塞闪光效果，提升整体画面质量。"><div class="empty">render failed: pageerror: TypeError: Failed to execute &#x27;appendChild&#x27; on &#x27;Node&#x27;: parameter 1 is not of type &#x27;Node&#x27;.; not ready: TimeoutError: page.waitForFu</div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>4 rounds · hit 15 min · 2656s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修复进气/排气粒子 path 里对数组字面量取解构的语法错误（`const l=[...]` 会被当成解构导致 SyntaxError），改用 `[x,y,z]` 形式并显式返回 Vector3。
+round 3: 修复 lerpVec 索引越界问题（当 f=1 时 seg 取到 arr.length-0.001 导致 arr[i+1] 为 undefined），改为 clamp local 到 [0,0.999] 后再计算段。
+round 4: 移除旋转环绕相机改为固定正交式正面剖视（避免火焰锥把画面糊成一团），重构燃烧/闪光体积与粒子路径使其落在缸盖燃烧室内，强化剖视（气缸两侧开口 + 曲轴箱体切面），并优化镜头/目标让结构完整、不被火焰遮挡。
+round 5: 把进气/压缩阶段的淡黄色火焰球改成「压缩气体」，使其透明度与颜色随活塞高度变化（不再在进气/压缩阶段把画面糊成一团白黄），并加强剖视结构与火花-燃烧的清晰度。"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/E2_four_stroke.mp4"><img src="videos/agent/qwen3.8-27b-nothink/E2_four_stroke.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>5 rounds · hit 15 min · 1069s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 重做了剖视结构（缸壁/缸盖真正的半剖实体+剖面+缸盖气道），放大取景避开标题与 HUD，压低气体透明度避免糊成一片，并补上气流粒子、气门状态标识与四段式冲程时间轴。
+round 3: hit max_tokens"><div class="vid" data-src="videos/agent/deepseek-v4.1-flash-1017/E2_four_stroke.mp4"><img src="videos/agent/deepseek-v4.1-flash-1017/E2_four_stroke.jpg" loading="lazy" alt=""></div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b><span>3 rounds · request failed · 658s · $0.04</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/E2_four_stroke.mp4"><img src="videos/agent/gpt-6.2-sol/E2_four_stroke.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>3 rounds · said DONE · 118s · $0.14</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/E2_four_stroke.mp4"><img src="videos/agent/gpt-6-astra/E2_four_stroke.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>3 rounds · said DONE · 79s · $0.31</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修正冷却片与曲轴箱外壳的剖切方向，让散热片只保留后半圈、曲轴箱改为后半下壳；同时拉远并上移镜头，消除发动机与底部信息面板、副标题的重叠。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/E2_four_stroke.mp4"><img src="videos/agent/claude-opus-5-5/E2_four_stroke.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>3 rounds · said DONE · 106s · $0.35</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 把气门正时收紧到冲程边界（进气门仅在约 0–185° 开、排气门仅在约 535–720° 开，压缩与做功全程两门关），废气粒子改为排气门开启后才外流，并把火花闪光延长到 354–394°。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/E2_four_stroke.mp4"><img src="videos/agent/claude-fable-5-2/E2_four_stroke.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>3 rounds · said DONE · 129s · $1.14</span></div></div></div></section><section class="row" data-axis="E" id="E3_hdd_exploded"><div class="task"><div class="tag">15 · 3D mechanisms</div><h2>Hard drive exploded view</h2><p class="zh">爆炸视图 · <span>机械硬盘的每一层</span></p><details><summary>prompt & checks</summary><p>一台 3.5 英寸机械硬盘 3D 模型。先完整展示，然后沿竖直方向爆炸分离：顶盖、盘片（2 张）、主轴电机、磁头臂与音圈电机、底座、电路板，每层旁边出现细线标注名称；最后各层严丝合缝地合回去。</p><ul><li>至少 6 个零件层</li><li>分离方向一致无穿模</li><li>每层有名称标注</li><li>能准确合回原位</li></ul><p class="src">inspired by a Bilibili model review (karminski)</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: 修复了相机视角无法容纳爆炸视图的问题（爆炸时拉远相机并调整观看目标），减小爆炸间距，修正标签不显示的问题（改用元素直接动画），提升光照使零件更清晰可见。
+round 3: 统一标签出现时间（不再错开），增大标签字体，略微增大爆炸间距以增强分离感，调整相机距离使爆炸视图更充实
+round 4: 添加盘片旋转动画增加动态感，调整相机距离使模型在画面中更突出，优化标签位置和大小确保不超出画面边界。"><div class="vid" data-src="videos/agent/sensenova-c2v/E3_hdd_exploded.mp4"><img src="videos/agent/sensenova-c2v/E3_hdd_exploded.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>4 rounds · hit 15 min · 2631s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 重写几何布局——把 6 层改成严格沿竖直方向堆叠（顶盖/盘片/主轴/磁头臂/底座/PCB），按层序号统一竖直偏移量使分离方向一致、无穿模；标注改为锚定到各层实际分离后的位置并配细引线；修复合回逻辑保证严丝合缝回到原位。
+round 3: 修复标签遮挡/裁切（标签锚定右侧、引线从右缘到标签），修正盘片/主轴电机层位置使 6 层严格竖直堆叠无重叠穿模，放大镜头取景并下移相机让爆炸全展开时整列入画，标注只在完全展开时淡入、合回时同步淡出保证严丝合缝。
+round 4: 解决爆炸全展开时顶盖被标题栏遮挡/裁切——把各层竖直间距收小、镜头拉近、把 PCB 抬高、缩小 HUD 文字并上移，使顶盖与标题之间留出空隙，保证 6 层全展开整列入画。
+round 5: 加大各层竖直间距并下移相机/抬高根组，让 6 层爆炸全展开时顶盖不再被标题遮挡、底部电路板不裁切；同步修正引线/标签位置。
+round 6: 把顶盖移到爆炸列最顶端、盘片次之，并将 6 层的分离间距拉大且按高矮均匀铺开，让顶盖不再被标题遮挡、底部电路板不再贴边，全展开时六层整列完整入画且竖直方向间距充足无穿模。"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/E3_hdd_exploded.mp4"><img src="videos/agent/qwen3.8-27b-nothink/E3_hdd_exploded.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>6 rounds · hit 15 min · 970s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/E3_hdd_exploded.mp4"><img src="videos/agent/gpt-6.2-sol/E3_hdd_exploded.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>3 rounds · said DONE · 118s · $0.13</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 降低分解态的观察俯角并重新分配七层间距，让磁头臂、双盘片和主轴电机更易辨认，同时保留同轴精确复位。
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/E3_hdd_exploded.mp4"><img src="videos/agent/gpt-6-astra/E3_hdd_exploded.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>3 rounds · said DONE · 76s · $0.29</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/E3_hdd_exploded.mp4"><img src="videos/agent/claude-opus-5-5/E3_hdd_exploded.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>2 rounds · said DONE · 26s · $0.09</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 加大磁头臂组件与底座之间的分离距离（原先磁头臂看起来仍留在底座里），重排各层爆炸偏移并拉远相机；加深底座与顶盖色调以拉开层次，放大英文标注字号。
+round 3: 降低爆炸状态下的相机仰角并重排各层偏移，使顶盖、两张盘片、主轴电机之间的间隙更均匀，磁头臂组件与底座分得更开；同时加深底座色调、放大英文标注字号。
+round 4: 拉大盘片 2 与主轴电机之间的爆炸间距（原先两者的标注几乎叠在一起、主轴看起来贴着盘片），上面四层的偏移整体上移，相机相应拉远并重新取景，英文标注字号略放大。
+round 5: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/E3_hdd_exploded.mp4"><img src="videos/agent/claude-fable-5-2/E3_hdd_exploded.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>5 rounds · said DONE · 274s · $2.08</span></div></div></div></section><section class="row" data-axis="F" id="F1_volcano"><div class="task"><div class="tag">16 · 3D scenes</div><h2>Volcano eruption</h2><p class="zh">火山喷发 · <span>岩浆、火山灰与烟雾</span></p><details><summary>prompt & checks</summary><p>黄昏下的 3D 火山，火山口发出橙色辉光，开始喷发：发光的岩浆粒子抛射后受重力落下，火山灰形成翻滚上升的体积烟柱，烟柱底部被岩浆照亮成橙色。镜头缓慢推近。</p><ul><li>3D 火山地形</li><li>岩浆粒子抛射下落</li><li>体积烟柱翻滚上升</li><li>烟雾被岩浆照亮</li></ul><p class="src">inspired by a Bilibili model review (karminski)</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: 大幅增加岩浆粒子和烟雾粒子的渲染尺寸和透明度，修复粒子因尺寸过小导致不可见的问题，增强火山喷发的视觉效果
+round 3: 大幅修复视觉效果——加大岩浆粒子尺寸和亮度、让烟柱更浓密且底部明确被岩浆照亮、调整摄像机角度看向上方以展示喷发柱、移除丑陋的地面岩浆条纹、加强火山口发光
+round 4: 修复了 GLSL smoothstep 中 edge0 &gt; edge1 的未定义行为（这导致所有粒子 alpha=0 完全不可见），同时重新调整摄像机角度使其从下方仰视喷发柱，加大粒子尺寸和亮度，确保火山喷发效果清晰可见。"><div class="vid" data-src="videos/agent/sensenova-c2v/F1_volcano.mp4"><img src="videos/agent/sensenova-c2v/F1_volcano.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>4 rounds · hit 15 min · 2854s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修复 `ppy`/`ppz` 重复声明导致的 SyntaxError，删除无用的死函数，并把 boot 改为幂等可重入。
+round 3: `makeTerrain` 里 `base.copy(rock)` 之前 `base` 尚未初始化导致 `undefined.copy` 抛错；改成 `base.copy(rockDark).lerp(rock, clamp((h-2.4)/4,0,1))`（同时修正了原来颜色随高度反向的 bug）
+round 4: 大幅削弱辉光/泛光/大气叠加强度并把发光贴图尺寸缩小，让画面回到黄昏基调、露出火山地形与烟柱结构；提高烟柱灰度透明度让翻滚体积清晰，同时保留底部岩浆照亮；把火山口位置下移并加大，使喷发中心位于画面中部而非顶部边缘。"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/F1_volcano.mp4"><img src="videos/agent/qwen3.8-27b-nothink/F1_volcano.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>4 rounds · hit 15 min · 941s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 
+round 3: 重做烟雾的体积与受光（只在柱底呈橙色、整体保持灰烬剪影），缩短岩浆拖尾避免&quot;放射光条&quot;，削弱山坡上的发光条纹，加强黄昏天空层次与镜头推近。
+round 4: 重做烟柱密度与受光（更高更实的灰烬柱、柱底橙光），把岩浆粒子加大加亮并抬高发射初速使其真正飞出火山口，收窄火山口辉光条纹，调整构图与镜头推近。
+round 5: 重做光照与天空（去掉巨大的橙色光斑）、让岩浆粒子真正飞出火山口并清晰可见、把烟柱做成更厚实的受光体积柱、提亮火山地形以显出三维体积。"><div class="vid" data-src="videos/agent/deepseek-v4.1-flash-1017/F1_volcano.mp4"><img src="videos/agent/deepseek-v4.1-flash-1017/F1_volcano.jpg" loading="lazy" alt=""></div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b><span>5 rounds · hit 15 min · 916s · $0.14</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/F1_volcano.mp4"><img src="videos/agent/gpt-6.2-sol/F1_volcano.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>2 rounds · said DONE · 12s · $0.02</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/F1_volcano.mp4"><img src="videos/agent/gpt-6-astra/F1_volcano.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>2 rounds · said DONE · 20s · $0.06</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 重做烟柱（数量更多、尺寸更大、不透明度更高、上升更高，底部被岩浆照亮成橙色更明显），并压低岩浆粒子的数量、亮度和抛射高度，避免整屏过曝发白、遮挡标题。
+round 3: 烟柱改成更暗、更浓的团块，边缘更清晰，翻滚感更强；加大烟团尺寸和扩散半径，增强并延长底部的橙色岩浆照明，让烟柱在粉色天空前更有体积感。
+round 4: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/F1_volcano.mp4"><img src="videos/agent/claude-opus-5-5/F1_volcano.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>4 rounds · said DONE · 178s · $0.63</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修复天空云带的 atan 接缝方块；岩浆粒子放大、加速、加长拖尾并减慢冷却，让抛射下落的弧线清晰可见；镜头推得更近、压低视点让火山体更大；提亮地形受光以突出 3D 山体；加强烟柱翻滚明暗对比。
+round 3: 修复岩浆粒子完全不可见的问题（拖尾公告板的顶点绕序被翻转导致背面剔除，现改正绕序并设为双面渲染），并略微调整粒子尺寸与亮度，让抛射下落的弧线清晰而不过曝；烟柱略收窄以保持柱状。本轮改动尚未经渲染验证。
+round 4: 烟柱加密加浓（粒子 900→1300、不透明度提高、消散更晚、体积更大）使其成为清晰的翻滚体积烟柱，并加强底部被岩浆照亮的橙色范围；岩浆粒子数量减少、尺寸略减，中心不再过曝遮住烟柱，抛射下落弧线更清楚。本轮改动尚未经渲染验证。
+round 5: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/F1_volcano.mp4"><img src="videos/agent/claude-fable-5-2/F1_volcano.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>5 rounds · said DONE · 346s · $2.67</span></div></div></div></section><section class="row" data-axis="F" id="F2_block_tower"><div class="task"><div class="tag">17 · 3D scenes</div><h2>Block tower collapse</h2><p class="zh">积木倒塌 · <span>一颗发光球撞倒整座塔</span></p><details><summary>prompt & checks</summary><p>黑白棋盘格地面上一座由几十块黑白木块搭成的塔，一颗发光的白球滚来撞上塔底，木块按刚体物理倒塌散落。发光球照亮周围木块，每块都有正确的投影。</p><ul><li>木块塔结构</li><li>刚体碰撞倒塌合理</li><li>发光球是光源照亮周围</li><li>阴影正确</li></ul><p class="src">inspired by a Bilibili model review (karminski)</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: client timeout"><div class="vid" data-src="videos/agent/sensenova-c2v/F2_block_tower.mp4"><img src="videos/agent/sensenova-c2v/F2_block_tower.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>2 rounds · request failed · 7252s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 移除不可用的 rapier CDN（404 导致卡死），改用内联自写的固定步长确定性刚体物理（重力+球块/块块分离+角动量翻滚），从 0 积分到 t 保证可重复，并同步球光/光晕/阴影，确保 READY 能置位。
+round 3: 重写刚体物理为「接触堆叠 + 球扫掠推挤」的确定性积分（碰撞前保持塔稳定，球撞入后从底层逐层触发倒塌，倒塌后自由落体），并增强发光球照明（光强/光晕/自发光）与地面阴影可见度，修正球撞塔后继续前进。
+round 4: 重写为「球扫掠推挤 + 堆叠稳定」的确定性刚体物理，塔保持竖直堆叠直到球撞入后自底向上逐层倒塌、自由落体散落；修正球撞塔后继续前进（不再后退穿模），增强发光球照明（光强/光晕/自发光随撞击增长）与地面/木块投影，移除未固定种子的随机。
+round 5: 把球轨迹对准塔、降低球速使其在约1.8s撞到底层并触发整塔自底向上逐层刚体倒塌散落（原球速12.5在0.67s就穿过塔导致塔永不倒），加宽塔列间距避免初始重叠、加强地面阴影对比与光照、并提高阴影贴图分辨率。
+round 6: 把整段模拟重写为「稳定堆叠 + 球撞底层后逐层刚体倒塌、真实自由落体与滚动」，修正球撞塔后继续前进不再后退穿模，并加强发光球照明（强度/范围/光晕/自发光随撞击增长）与地面及木块投影对比，塔结构/刚体倒塌/球光源/阴影全部对齐。
+round 7: 给倒塌的木块加入地面摩擦力、碰撞能量衰减与自旋衰减并提高沉降阈值，使木块在 t≈4s 后彻底静止不再漂移/滚动/弹跳（修复 t=6、7.33 帧与 t=4.67 几乎完全相同的冻结画面问题）。"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/F2_block_tower.mp4"><img src="videos/agent/qwen3.8-27b-nothink/F2_block_tower.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>7 rounds · hit 15 min · 1002s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: gateway timeout (HTTP 504, the gateway cuts requests at ~5 min)"><div class="vid" data-src="videos/agent/deepseek-v4.1-flash-1017/F2_block_tower.mp4"><img src="videos/agent/deepseek-v4.1-flash-1017/F2_block_tower.jpg" loading="lazy" alt=""></div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b><span>2 rounds · request failed · 615s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 重做塔脚与滚撞仿真，让白球实际撞散底层并带动整塔倒塌，同时为散落过程重新取景，保留移动球光和逐块投影。
+round 3: 
+round 4: 
+round 5: 
+round 6: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/F2_block_tower.mp4"><img src="videos/agent/gpt-6.2-sol/F2_block_tower.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>6 rounds · said DONE · 390s · $0.35</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 将难以撞散的密实塔改为交错架空木塔，使偏心撞击抽走底层支撑，并按散落范围调整镜头，保留球光照明与动态投影。
+round 3: 改用四柱架空塔基，让滚动白球逐根撞开同侧支柱，失去支撑的上层在重力下倾覆散落。 
+round 4: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/F2_block_tower.mp4"><img src="videos/agent/gpt-6-astra/F2_block_tower.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>4 rounds · said DONE · 137s · $0.44</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 重构积木塔并加大撞击动量，修正画面构图与光照。
+round 3: 发光球改为按速度曲线驱动的运动学刚体，确保撞穿塔底；塔改为 14 层×3 块共 42 块的叠叠乐结构，镜头拉远以完整呈现倒塌与散落。
+round 4: 发光球撞塔后减速停在残骸中（不再滚出画面），全程照亮周围木块并投下阴影；加强黑白木块对比，镜头拉远、居中并逐渐下压，完整收住散落范围。
+round 5: 提高主光与环境光，让黑白木块对比更清楚；减弱泛光过曝；开场镜头拉近，让塔更大更清晰，倒塌后再拉远收住散落。
+round 6: 调整镜头运动，倒塌前提前横移并拉远，最终距离更大，避免倒塌瞬间和散落残骸被画面右侧裁切。
+round 7: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/F2_block_tower.mp4"><img src="videos/agent/claude-opus-5-5/F2_block_tower.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>7 rounds · said DONE · 276s · $0.77</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 上一版球只把底层中间一块像抽积木一样顶出去、塔没倒；这轮把球加大加重加速，让它撞在整层侧面上，把塔真正撞塌，同时把机位换到被球照亮的一侧并提高补光，让黑白木块分得清。
+round 3: 上一版木块用 sleep/wakeUp 冻结后实际没被唤醒，球被弹回、塔纹丝不动；这轮改为撞击前手动复位木块，并加了自检：塔没塌就加大球速和质量重算，但没有重新渲染验证。
+round 4: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/F2_block_tower.mp4"><img src="videos/agent/claude-fable-5-2/F2_block_tower.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>4 rounds · said DONE · 181s · $1.05</span></div></div></div></section><section class="row" data-axis="F" id="F3_voxel_cabin"><div class="task"><div class="tag">18 · 3D scenes</div><h2>Voxel cabin build</h2><p class="zh">体素小屋 · <span>一块一块，搭出一个家</span></p><details><summary>prompt & checks</summary><p>雪地针叶林中，体素方块逐层搭出一座八边形小木屋：地基一圈 → 浅色木墙逐层升高（留出门窗洞）→ 深色木屋顶逐层内收封顶 → 门口两盏暖色灯亮起，窗户透出暖光。镜头绕小屋缓慢旋转。</p><ul><li>八边形平面</li><li>墙体逐层升高留门窗</li><li>屋顶逐层内收</li><li>暖灯亮起</li></ul><p class="src">adapted from VibeVideoBench D0013</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: 修复相机穿树问题（增大相机半径和树木最小距离）、增大灯笼尺寸使其更醒目、优化门洞可见度、调整相机高度和角度让整体构图更好
+round 3: 调整相机起始角度正对门的方向使门和灯笼可见；增大灯笼尺寸和亮度；增强窗户暖光和点光源强度；添加内部暖光灯使整体氛围更好；确保八边形轮廓更清晰。
+round 4: 增大相机距离（半径25、高度10）改善构图；重新设计灯笼为更精致的壁灯（背板+玻璃+顶帽+底座）；缩短方块下落动画（2.5而非3.4）减少屋顶层分离感。
+round 5: 调整相机起始角度更正面朝向门（π/2+0.25）、降低旋转速度使门正面展示更久；增大灯笼尺寸和发光强度；增强窗户暖光亮度；微调相机高度改善构图。"><div class="vid" data-src="videos/agent/sensenova-c2v/F3_voxel_cabin.mp4"><img src="videos/agent/sensenova-c2v/F3_voxel_cabin.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>5 rounds · hit 15 min · 1017s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 重写几何系统——用真正的八边形墙环逐层堆叠、留出门口/窗户洞、深色屋顶逐层内收成尖顶；把小屋抬高并放大，固定种子布置针叶林、抬高并增大雪花粒子、压低 bloom 与点光强度避免爆光，并调整镜头环绕角度让小屋正面始终可见。
+round 3: 修复 visAt 崩溃（mesh 没有回存到单位对象导致 u.c 为 undefined）、把雪地小屋场景整体抬到画面中心、让镜头从正前方缓绕并聚焦到屋身、屋顶逐层内收成八角锥、门口两盏暖灯加发光灯笼与暖光点亮。
+round 4: 把墙体改成沿八边形轮廓的实心填充墙（带门/窗洞），让八边形平面可读；屋顶改用逐层收缩的实心圆盘（保留深色逐层内收尖顶）；镜头拉远并降低目标高度，避免屋身顶到标题并让完整小屋入镜。
+round 5: 将镜头拉近并降低目标高度，让八边形小屋完整居中、暖灯点光源不再爆白、正面门窗洞清晰可见。
+round 6: 把镜头拉远并抬高、收窄视场角，让八边形屋顶整体入镜、地面可见、小屋居中留白，不再被标题遮挡或贴底，暖灯改为暖橙点光不再爆白。"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/F3_voxel_cabin.mp4"><img src="videos/agent/qwen3.8-27b-nothink/F3_voxel_cabin.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>6 rounds · hit 15 min · 900s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/F3_voxel_cabin.mp4"><img src="videos/agent/gpt-6.2-sol/F3_voxel_cabin.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>3 rounds · said DONE · 101s · $0.11</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/F3_voxel_cabin.mp4"><img src="videos/agent/gpt-6-astra/F3_voxel_cabin.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>2 rounds · said DONE · 19s · $0.06</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 拉远并抬高镜头，让小屋完整入画、八边形平面看得清；同时调低暖灯和室内光强度，消除末帧墙面过曝，让窗洞透光清晰可辨。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/F3_voxel_cabin.mp4"><img src="videos/agent/claude-opus-5-5/F3_voxel_cabin.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>3 rounds · said DONE · 80s · $0.25</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 镜头拉近并随搭建上移视线，终点机位转到斜前方让门与侧窗暖光同时可见；斜面加窗；降低灯光过曝，保留木墙质感。
+round 3: 修正镜头构图——拉远并降低机位、压低注视点，使小屋底部与两盏门灯不再被画面下缘裁切，屋顶尖不顶到副标题；终点机位更正对门口，让双灯、门、侧窗、斜面窗同时入镜；略降灯光强度避免墙面过曝。
+round 4: 清空镜头环绕路径所在扇区内（半径 42 以内）的针叶树，消除第 2、5、6 帧里近景树和雪块对小屋的遮挡；其他不变。改后未重新渲染，效果待下一轮截图确认。
+round 5: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/F3_voxel_cabin.mp4"><img src="videos/agent/claude-fable-5-2/F3_voxel_cabin.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>5 rounds · said DONE · 266s · $1.91</span></div></div></div></section><section class="row" data-axis="G" id="G1_fish_school"><div class="task"><div class="tag">19 · Crowds & particles</div><h2>Fish schooling</h2><p class="zh">鱼群涌现 · <span>没有领头鱼，也能一起转向</span></p><details><summary>prompt & checks</summary><p>深青色海水，至少 300 条鱼组成的 boids 鱼群（分离、对齐、聚合三条规则），中途遇到一块黑色礁石，鱼群分流绕开后重新聚拢转向。有水下光线和焦散斑纹。</p><ul><li>≥300 条鱼</li><li>群体整体转向</li><li>绕开礁石后汇合</li><li>水下光影</li></ul><p class="src">inspired by a Xiaohongshu community demo</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: 增大了鱼的尺寸和细节（添加眼睛、背鳍），美化礁石外观（添加珊瑚纹理），增强水下焦散和光线效果，加入悬浮微粒提升水下氛围。
+round 3: 增加鱼数至400条、增强礁石黑色对比度、强化水下焦散和光线效果、添加水面光带和暗角提升水下氛围。
+round 4: DONE"><div class="vid" data-src="videos/agent/sensenova-c2v/G1_fish_school.mp4"><img src="videos/agent/sensenova-c2v/G1_fish_school.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>4 rounds · said DONE · 416s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 彻底移除错误的 OcclusionEffect 依赖（那是报错原因），god rays 改用纯几何光柱；修复 InstancedMesh 不能挂 Group 的问题，改为合并单 Mesh；重写 boids 为真正的群体领航者模型（无头鱼跟随领航鱼、领航鱼绕礁石），使鱼群整体转向并汇合；重构积分缓存保
+round 3: 修复 `initPosBase`/`initVelBase` 未在 initSim 后赋值导致 seek 崩溃（所有帧空白）；改为在 initSim 里直接保存基线并在 init 末尾预积分全部缓存，使 seek 直接取缓存帧，彻底消除重复积分与 undefined 问题；同时把礁石避让改为绕礁石上
+round 4: 重写仿真为确定性双通道绕行路径（领航鱼带偏置通道，鱼群分两股绕礁石上下再汇合），把礁石移到画面正中、加大礁石与鱼群规模与颜色、把 god rays 改为从画面上方斜射的明亮光柱并加入鱼群发光，修复之前鱼群太小且几乎不可见、礁石居中不明显、汇合/绕避不清晰的问题。"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/G1_fish_school.mp4"><img src="videos/agent/qwen3.8-27b-nothink/G1_fish_school.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>4 rounds · hit 15 min · 964s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/G1_fish_school.mp4"><img src="videos/agent/gpt-6.2-sol/G1_fish_school.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>3 rounds · said DONE · 87s · $0.10</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/G1_fish_school.mp4"><img src="videos/agent/gpt-6-astra/G1_fish_school.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>2 rounds · said DONE · 19s · $0.06</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 后段目标点改到礁石正后方，让两股鱼流在石后自然汇合，再整体转向；同时调低焦散的强度和线宽，放大鱼体并提高对比度，避免鱼群贴着右墙。
+round 3: 加入随时间增强的全局质心吸引和平均速度对齐，让分流后的两股鱼在石后完全并成一群，再一起转向；同时把汇合点前移、缩小绕行半径，避免后段留下掉队的小股鱼群。
+round 4: 把鱼群改为自上而下游向礁石，用随时间平滑旋转的航向代替固定目标点；在礁石下方加入横向汇合拉力，两股鱼流在石后并成一股，再整体右转、向上，最后转向左上，解决上一版汇合后原地打转、队形散乱和掉队的问题。
+round 5: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/G1_fish_school.mp4"><img src="videos/agent/claude-opus-5-5/G1_fish_school.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>5 rounds · said DONE · 218s · $0.69</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修正绕礁后两股鱼流飞散、不汇合且冲进标题区的问题——减弱礁石斥力范围、让共享漂移力随距离增强、礁石与路径整体下移并加强上/下边界，使鱼群分流后在礁石上方明确汇合，再整体右转掉头；另加底部小字说明。本版未经渲染验证，需看下一轮截图确认。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/G1_fish_school.mp4"><img src="videos/agent/claude-fable-5-2/G1_fish_school.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>3 rounds · said DONE · 114s · $0.86</span></div></div></div></section><section class="row" data-axis="G" id="G2_elephant_toothpaste"><div class="task"><div class="tag">20 · Crowds & particles</div><h2>Elephant toothpaste</h2><p class="zh">大象牙膏 · <span>催化分解，泡沫喷涌</span></p><details><summary>prompt & checks</summary><p>粉紫渐变背景前放一个锥形瓶，瓶里粉色液体，滴入催化剂后，粉色泡沫粒子从瓶口高速喷出形成泡沫柱，然后受重力下落在瓶周围堆积。泡沫有光泽和体积感。</p><ul><li>锥形瓶与液体</li><li>泡沫从瓶口喷出成柱</li><li>下落堆积</li><li>泡沫有光影</li></ul><p class="src">inspired by a Bilibili model review (karminski)</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: 修复泡沫粒子完全不显示的问题（增大粒子尺寸、调整材质透明度、修正模拟逻辑），修复锥形瓶和液体不可见的问题（移除transmission改用可见玻璃材质），移除深色地板改为半透明地板，加强光照和粒子效果使画面完整呈现大象牙膏实验过程。
+round 3: 完全重写泡沫粒子系统，移除透明度、禁用视锥剔除、简化模拟逻辑、增大粒子尺寸，确保泡沫从瓶口喷出并堆积；优化锥形瓶材质和光影效果。"><div class="vid" data-src="videos/agent/sensenova-c2v/G2_elephant_toothpaste.mp4"><img src="videos/agent/sensenova-c2v/G2_elephant_toothpaste.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>3 rounds · hit 15 min · 2391s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修复 computeParticle 里把 const vx/vz 重新赋值导致的常量赋值报错，并把泡沫喷涌、堆积、光影调得更醒目。
+round 3: 把喷发主体从不可见的小粒子改成一条粗大的粉色泡沫柱（沿瓶口竖直堆叠的大气泡实例）+ 四周溅落雾团 + 落地堆积的泡沫堆与泡沫地面，强化体积、光影与堆积效果，让「喷涌成柱 → 回落堆积」清晰可见。
+round 4: 大幅削弱泛光与发光自发光、把泡沫做成带阴影的高光泽浅粉色（不再过曝成全白），并修正堆积高度公式让泡沫在瓶周围成堆堆积，使「喷涌成柱→下落堆积」更清晰。
+round 5: 把泡沫柱从“竖直上升后回落”改成“喷涌高度随时间封顶→回落”并让柱身横向变粗，配合更靠后的堆积生长与顶部泡沫尖峰，使喷涌成柱→下落堆积更清晰、泡沫体积感更强。"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/G2_elephant_toothpaste.mp4"><img src="videos/agent/qwen3.8-27b-nothink/G2_elephant_toothpaste.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>5 rounds · hit 15 min · 926s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修复脚本与浏览器全局 `location` 的命名冲突，并加强瓶口泡沫柱的连续性、回落层次和堆积阴影。
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/G2_elephant_toothpaste.mp4"><img src="videos/agent/gpt-6.2-sol/G2_elephant_toothpaste.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>3 rounds · said DONE · 126s · $0.10</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/G2_elephant_toothpaste.mp4"><img src="videos/agent/gpt-6-astra/G2_elephant_toothpaste.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>2 rounds · said DONE · 18s · $0.06</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 泡沫上升段收窄成真正的柱体，到顶点后才向两侧翻落；落到瓶肩的泡沫会顺坡滑到桌面，在瓶周堆成山；泡沫按深度排序并加了接触阴影，体积感更强；喷发时间也拉长了。
+round 3: 重写泡沫堆积，改用按安息角松弛的高度场，消除瓶颈两侧的竖直“塔柱”。泡沫会从玻璃斜面滑到桌面，堆成平滑的山，瓶身和泡沫柱不再被完全盖住。
+round 4: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/G2_elephant_toothpaste.mp4"><img src="videos/agent/claude-opus-5-5/G2_elephant_toothpaste.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>4 rounds · said DONE · 189s · $0.56</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修掉背景在 y=300 处的暗角硬边（暗角改为全画布），加大泡沫横向飞散并降低堆积休止角，让泡沫更多落到瓶子周围的桌面上堆开，同时略加密泡沫柱。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/G2_elephant_toothpaste.mp4"><img src="videos/agent/claude-fable-5-2/G2_elephant_toothpaste.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>3 rounds · said DONE · 93s · $0.82</span></div></div></div></section><section class="row" data-axis="G" id="G3_fireworks"><div class="task"><div class="tag">21 · Crowds & particles</div><h2>Fireworks</h2><p class="zh">烟花 · <span>升空、炸开、坠落、熄灭</span></p><details><summary>prompt & checks</summary><p>夜空城市天际线上方，多发烟花依次升空（带尾迹），在高处炸成球形、垂柳形、环形三种花型，火花受重力下坠并逐渐变暗熄灭，炸开瞬间照亮天际线。</p><ul><li>上升尾迹</li><li>至少三种花型</li><li>火花受重力下坠并衰减</li><li>炸开照亮环境</li></ul><p class="src">original</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: 大幅增强烟花效果——增大爆炸半径和粒子数量、增强上升尾迹可见度、加强炸开瞬间对天际线的照亮效果、让三种花型更加清晰可辨
+round 3: 大幅增强所有烟花效果——爆炸半径翻倍、粒子数量增加3倍、环形花型用明显圆环排列、垂柳用长垂线模拟、球状更饱满、城市照亮效果加强到明显可见、上升尾迹更亮更密
+round 4: 增强炸开时城市天际线照亮效果（建筑墙体大面积被染成烟花颜色）、垂柳花型增加更长的垂线和更多火花、球状炸开增加二次火花效果、环形增加内部辉光和粒子拖尾长度
+round 5: DONE"><div class="vid" data-src="videos/agent/sensenova-c2v/G3_fireworks.mp4"><img src="videos/agent/sensenova-c2v/G3_fireworks.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>5 rounds · said DONE · 560s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 整体重写为自洽的确定性粒子系统——粒子状态全部存于 step 返回的 state 对象（修复了原代码把粒子写进全局数组、导致 state.particles 为 undefined 而崩掉的问题），爆炸花型（球/垂柳/环）、火花带尾迹、受重力下坠并逐渐变暗熄灭、炸开时照亮天际线全部在单一 state
+round 3: 修正粒子物理（原 DAMP 当 dt 用导致一步移动 115px 且重力方向写反，火花瞬间飞离/消失、爆炸不可见），改为真实固定步长积分（重力下坠、阻力），提高爆炸速度与火花尺寸让球形/垂柳形/环形清晰可见，并增强爆炸照亮天际线效果。
+round 4: 把烟花全部上移炸开（提高爆炸高度、降低上升初速、增大火花尺寸/亮度与尾迹、增强照亮效果），并给垂柳和环形花型加上上升阶段（先升后炸、垂柳先升后垂），修正尾迹绘制方向。
+round 5: 修复火箭尾迹方向错误（vy 为负向上时旧 -vy*3 会向下导致火箭不可见，现改为沿速度方向绘制）；整体重排 5 发烟花到高空（burst 高度约 220–330px），让球形/垂柳/环形三种花型在夜空清晰呈现；增强爆炸照亮天际线与火花亮度衰减。
+round 6: 让三种花型清晰可辨并上移炸开——球形增大为饱满圆球、环形改为近水平大圆环、垂柳改为金色长下垂柳条，整体把发射/炸开高度上移避免火花落到天际线下，并增强爆炸瞬间照亮天际线的效果。"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/G3_fireworks.mp4"><img src="videos/agent/qwen3.8-27b-nothink/G3_fireworks.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>6 rounds · hit 15 min · 1041s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 加大并提亮花火（改用发光贴图+拖尾线）、让三种花型更易区分（球形/垂柳/环）、把炸开的“照亮”改成更集中不灰蒙的天际线提亮，并加上连续上升尾迹。
+round 3: 把「球形」改成真正填满的实心球（三维各向同性初速 + 速度分布），与环形（倾斜椭圆环）和垂柳（低阻力高重力）明显区分；炸开闪光由「白色大圆斑」改成短促的锐利核心加柔和光晕；天际线照亮改为先照亮天空、再给楼体染色与楼顶受光边，避免整屏发灰。
+round 4: 
+round 5: 垂柳改为低阻力高重力、长寿命拖尾，让火丝明显下垂；环形增加倾角/旋转变体；炸开光照更亮更持久并加入全天空染色，强化「照亮环境」。
+round 6: 开头加了一发青色烟花填补 0.83s 帧的空白，垂柳改为渐变拖尾（头部亮、尾部淡）并加大阻力让它更明显下垂，火花拖尾统一改用渐变描边，避免「雨丝」感和发白。
+round 7: 强化「炸开照亮环境」（加入短促 punch 冲击光，让楼体染色/楼顶受光边/窗灯在炸开瞬间明显跃亮），并加密球形花型粒子让球体更饱满、调亮首帧青色烟花。
+round 8: 提亮并抬高开头那发青色烟花（填补 0.83s 帧偏暗偏小的问题），环形花型加密加亮，垂柳重力再加大让火丝下垂更明显，同时压低地平线灰雾让夜空更干净、对比更强。"><div class="vid" data-src="videos/agent/deepseek-v4.1-flash-1017/G3_fireworks.mp4"><img src="videos/agent/deepseek-v4.1-flash-1017/G3_fireworks.jpg" loading="lazy" alt=""></div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b><span>8 rounds · hit 8 rounds · 620s · $0.16</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/G3_fireworks.mp4"><img src="videos/agent/gpt-6.2-sol/G3_fireworks.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>3 rounds · said DONE · 75s · $0.09</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 加长升空金尾与垂柳的弧形光迹，放大三种花型，并让爆闪的颜色同步映上楼顶、外墙和江面。 
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/G3_fireworks.mp4"><img src="videos/agent/gpt-6-astra/G3_fireworks.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>3 rounds · said DONE · 52s · $0.22</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/G3_fireworks.mp4"><img src="videos/agent/claude-opus-5-5/G3_fireworks.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>2 rounds · said DONE · 15s · $0.06</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 补上收尾两发烟花（垂柳 + 球形），避免 8.7 秒后画面空场；略微降低建筑受光强度，防止整栋楼被染成纯色块。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/G3_fireworks.mp4"><img src="videos/agent/claude-fable-5-2/G3_fireworks.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>3 rounds · said DONE · 90s · $0.81</span></div></div></div></section><section class="row" data-axis="H" id="H1_solar_system"><div class="task"><div class="tag">22 · Typography & characters</div><h2>Solar system</h2><p class="zh">太阳系 · <span>1 秒 = 36.5 天</span></p><details><summary>prompt & checks</summary><p>俯视略倾斜的太阳系，太阳和八大行星沿椭圆近似圆轨道公转，公转周期比例真实（10 秒内地球正好转一圈，水星转约 4 圈）。每颗行星有标签，左上角日期计数器从第 0 天走到第 365 天。</p><ul><li>八大行星和标签</li><li>地球 10 秒一圈</li><li>内快外慢周期比例正确</li><li>日期计数器</li></ul><p class="src">inspired by KCORES LLM Arena</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: 放大行星和轨道线、增大标签字体、优化布局居中、增强日期计数器可见度
+round 3: DONE"><div class="vid" data-src="videos/agent/sensenova-c2v/H1_solar_system.mp4"><img src="videos/agent/sensenova-c2v/H1_solar_system.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>3 rounds · said DONE · 154s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 把木星/土星/天王星/海王星轨道半径大幅内缩以适配竖屏视野、太阳辉光缩小、相机稍拉远，使外圈行星不再跑出画面或压到木星标签，同时微调行星起始角避免标签互相重叠。
+round 3: 土星轨道半径加大并重新错开各行星起始角，让内圈四行星与土星在多个时刻不再挤成一团或遮挡太阳；轨道环改为分段弧线并加淡填充，提升轨道可读性。
+round 4: 修复外圈行星（土星/天王星/海王星）被裁切——相机后拉并降低俯视倾斜度，使全部八条轨道与标签完整落在 3:4 竖屏内；同时把太阳辉光再缩小，避免压住金星/水星/地球标签。
+round 5: DONE"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/H1_solar_system.mp4"><img src="videos/agent/qwen3.8-27b-nothink/H1_solar_system.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>5 rounds · said DONE · 416s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 
+round 3: 
+round 4: 修复行星标签因取用不存在的 `it.s` 而全部渲染为 NaN、导致八颗行星标签完全不显示的问题，并重做标签为带描边的胶囊样式＋引线，加大防重叠迭代与安全区限制。
+round 5: 放大标签与行星、给地球加进度弧与脉冲环、优化标签防重叠与安全区，提升整体可读性与画面层次。
+round 6: 整体放大星系（倾斜比 0.70、行星加大），重排标题与计数器版面，标签加大并新增&quot;避让行星/太阳&quot;碰撞消解，底部加公转圈数注释。
+round 7: 整体略微加大轨道纵向压扁比（FLAT 0.70→0.75）并微调星系中心高度，让太阳系更饱满地填充画面中部，减少上下空白；同步放宽标签安全区。
+round 8: DONE"><div class="vid" data-src="videos/agent/deepseek-v4.1-flash-1017/H1_solar_system.mp4"><img src="videos/agent/deepseek-v4.1-flash-1017/H1_solar_system.jpg" loading="lazy" alt=""></div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b><span>8 rounds · said DONE · 432s · $0.11</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/H1_solar_system.mp4"><img src="videos/agent/gpt-6.2-sol/H1_solar_system.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>2 rounds · said DONE · 9s · $0.02</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/H1_solar_system.mp4"><img src="videos/agent/gpt-6-astra/H1_solar_system.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>2 rounds · said DONE · 10s · $0.06</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 拉大内轨间距并加大倾角，填满画面；标签改为最后统一绘制并自动避让，解决内行星标签与太阳的重叠；底部新增八大行星真实公转周期表。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/H1_solar_system.mp4"><img src="videos/agent/claude-opus-5-5/H1_solar_system.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>3 rounds · said DONE · 67s · $0.23</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 放大内行星轨道与整体倾角以填满画面，内行星标签改为沿太阳径向外侧并带平滑避让，太阳标签移入日面，消除标签与太阳、行星互相重叠的问题。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/H1_solar_system.mp4"><img src="videos/agent/claude-fable-5-2/H1_solar_system.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>3 rounds · said DONE · 95s · $0.72</span></div></div></div></section><section class="row" data-axis="H" id="H2_kinetic_type"><div class="task"><div class="tag">23 · Typography & characters</div><h2>Kinetic typography</h2><p class="zh">SIGNAL · <span>故障风片头</span></p><details><summary>prompt & checks</summary><p>黑底，巨大的白色英文字「SIGNAL」以故障（glitch）效果出现：RGB 通道错位、扫描线、横向切片抖动，伴随噪点转场；中段文字稳定并出现一行小字「code is the camera」，结尾所有效果收束定格。</p><ul><li>SIGNAL 清晰可读</li><li>RGB 错位与切片抖动</li><li>中段副标题出现</li><li>结尾干净定格</li></ul><p class="src">inspired by a Xiaohongshu community demo</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: 修复了 RGB 分层垂直堆叠问题（改为绝对定位重叠）、大幅降低噪点强度使其不再覆盖文字、调整时间线让文字全程可见、确保结尾干净定格
+round 3: 修复切片抖动效果不可见的问题（z-index 低于文字层导致被遮挡），给切片条加黑色背景正确遮盖底层文字，修正 span 定位使其与主文字对齐，并提高切片出现频率使其更明显。
+round 4: 加速结尾收束时间线（第二波故障从6.3开始衰减，7.0秒完全归零），确保最后一秒画面干净定格，同时微调噪点收尾节奏。
+round 5: DONE"><div class="vid" data-src="videos/agent/sensenova-c2v/H2_kinetic_type.mp4"><img src="videos/agent/sensenova-c2v/H2_kinetic_type.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>5 rounds · said DONE · 650s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 重做时间线，让开场就有强 RGB 错位与切片抖动、中段稳定并露出小字、结尾干净定格；修复 wordwrap 尺寸/定位与切片源区，并加细扫描线、噪点转场。
+round 3: 把巨型 SIGNAL 重新定位到画面中央（y≈720），修复与左上角标题重叠、字被切边的问题，并让结尾定格同时保留居中的大字与小字副标题，整体更干净清晰。
+round 4: 大幅增强 RGB 错位（最大 ±45px 且中段不消失）、加强切片抖动的频率/覆盖与 RGB 色带、提亮扫描线，并在结尾保留极淡 RGB 残影让「收束定格」更有故障味。
+round 5: 结尾改成真正干净定格——去掉第6.85s的残余故障/噪点/扫描线/闪光/RGB残影，让 6.0–8.0s 画面完全稳定（SIGNAL 白字 + 小字副标题 + 极淡暗角），并给 tagline 加 letter-spacing，同时把中段 2.9s 的故障转场与切片抖动做得更明显，保证“故障→稳定→
+round 6: 修复结尾定格时大字的透明度（让 SIGNAL 在定格时是清晰的白色，而不是淡灰色），并在结尾保留极淡 RGB 残影以体现故障味。
+round 7: 结尾改为完全干净定格（去掉 RGB 残影），中段 2.9s 加更强的噪点转场与 RGB 色带闪烁、切片抖动。"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/H2_kinetic_type.mp4"><img src="videos/agent/qwen3.8-27b-nothink/H2_kinetic_type.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>7 rounds · hit 15 min · 985s</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 重排版面并补齐底部视觉（REC/时间码页脚、细分割线），把切片撕裂限制在标题区以保护左上角小字与页脚，加大标题尺寸、加强噪点转场爆发与整体平衡。
+round 3: 为版面加上细线外框与四角取景标记，切片撕裂在副标题/小字带内限幅以保证中段可读，清理副标题附近的白色杂块，并让结尾噪点进一步收敛、定格更干净。
+round 4: 降低中段（3.2s）噪点爆发强度并提高副标题闪烁的最低透明度，避免中段副标题被白色碎片干扰；同时略微收敛全局噪点强度，让结尾定格更干净。
+round 5: 给切片撕裂在标题带内加限幅，保证开场 SIGNAL 仍然可读；整体噪点收敛（开场不再发灰、结尾更干净）；提亮「code is the camera」小字。
+round 6: 在标题与页脚之间的空白区加入细刻度时间轴进度条（结尾走满后静止），收敛滚动亮带强度，收窄标题带切片位移上限、提亮「code is the camera」，让开场更可读、收尾更干净。
+round 7: 右上角加入技术标记平衡版面、收敛噪点转场让黑底更纯、提亮进度条与页脚信息避免关键信息过暗。
+round 8: 把切片撕裂的下边界收窄到进度条之上，并在标题/副标题/小字带内改为「薄切片+位移限幅」，让开场 SIGNAL 更完整可读、页脚与进度条永不被撕裂，同时提亮进度条标签与页脚信息。"><div class="vid" data-src="videos/agent/deepseek-v4.1-flash-1017/H2_kinetic_type.mp4"><img src="videos/agent/deepseek-v4.1-flash-1017/H2_kinetic_type.jpg" loading="lazy" alt=""></div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b><span>8 rounds · hit 8 rounds · 424s · $0.11</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/H2_kinetic_type.mp4"><img src="videos/agent/gpt-6.2-sol/H2_kinetic_type.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>2 rounds · said DONE · 8s · $0.01</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/H2_kinetic_type.mp4"><img src="videos/agent/gpt-6-astra/H2_kinetic_type.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>2 rounds · said DONE · 9s · $0.04</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修复副标题「code is the camera」过宽、贴边甚至被裁切的问题：去掉等宽字体下被放大的细空格，改用适度字距，并同步修正光标位置。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/H2_kinetic_type.mp4"><img src="videos/agent/claude-opus-5-5/H2_kinetic_type.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>3 rounds · said DONE · 51s · $0.17</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/H2_kinetic_type.mp4"><img src="videos/agent/claude-fable-5-2/H2_kinetic_type.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>2 rounds · said DONE · 16s · $0.16</span></div></div></div></section><section class="row" data-axis="H" id="H3_pixel_wizard"><div class="task"><div class="tag">24 · Typography & characters</div><h2>Pixel-art wizard</h2><p class="zh">像素巫师 · <span>蓄力、施法、回收</span></p><details><summary>prompt & checks</summary><p>像素风横版场景，一个像素小巫师完整演示一次施法循环：举杖蓄力（法杖顶端光球逐渐变大、粒子向内收拢）→ 释放（光球飞出击中右侧木桩，爆出像素火花）→ 收杖回到待机呼吸动作。像素颗粒要统一，不出现平滑抗锯齿边缘。</p><ul><li>像素风统一无抗锯齿</li><li>蓄力光球变大</li><li>光球飞出命中木桩</li><li>回到待机动作</li></ul><p class="src">adapted from VibeVideoBench W0042</p></details><button class="play">play row in sync</button></div><div class="grid"><div class="cell" title="round 1: 快速档原样结果
+round 2: 大幅提升场景亮度与可视性——亮色地面、可见木桩、更大的蓄力光球和粒子、更醒目的飞行轨迹和碰撞火花，让施法循环完整可读。
+round 3: 强化蓄力光球尺寸与粒子亮度、放大木桩与命中爆炸火花效果、修复 drawOrb 中的 Date.now() 违规、增强飞行拖尾和整体可读性。
+round 4: 重新调整时间轴使光球命中(5.5s)后在截帧6.0s时火花仍然可见，增大冲击闪光持续时间，加强屏幕震动效果，加大木桩尺寸，增加飞行光球半径，修正CSS拼写错误。"><div class="vid" data-src="videos/agent/sensenova-c2v/H3_pixel_wizard.mp4"><img src="videos/agent/sensenova-c2v/H3_pixel_wizard.jpg" loading="lazy" alt=""></div><div class="cap"><b>SenseNova-6.8-Code2Video</b><span>4 rounds · hit 15 min · 1068s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>Qwen3.8-27B (thinking)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 修复木桩绘制（加圆头端面、横纹树皮、撞击时裂纹/晃动、命中后焦黑灼孔）、蓄力光球显著变大+向内粒子收拢+地面聚光、修复光球飞行轨迹使其真正命中木桩顶端、命中时爆出更多像素火花、回到待机呼吸动作，并保证全程无平滑抗锯齿边缘。
+round 3: 修复「月亮」误用椭圆平滑绘制导致的抗锯齿灰团——用块状像素椭圆重写月亮；重写光球（分层像素环+像素十字光晕）去掉方块感；木桩命中后改为焦黑灼孔+裂纹+火星，命中瞬间加闪光/冲击环/更多火花；蓄力粒子更明显向内收拢；地面聚光改块状；统一所有椭圆为像素绘制，全程无抗锯齿。
+round 4: 修复月亮仍呈平滑大圆（重写为纯方块像素月）、移除全部 beginPath/arc 抗锯齿矢量（山丘、阴影、光晕、冲击环全部改为像素矩形/像素椭圆）、蓄力期增强法杖聚光与地面光柱让「光球变大」更明显，命中期保留焦黑灼孔+像素火花。
+round 5: 修复光球飞行轨迹（去掉大幅抛物线改为贴近法杖方向的直线，保证命中木桩顶部）；蓄力期增强光球与向内粒子，释放后立刻收杖回到待机呼吸；整体保持像素颗粒无抗锯齿。"><div class="vid" data-src="videos/agent/qwen3.8-27b-nothink/H3_pixel_wizard.mp4"><img src="videos/agent/qwen3.8-27b-nothink/H3_pixel_wizard.jpg" loading="lazy" alt=""></div><div class="cap"><b>Qwen3.8-27B (no thinking)</b><span>5 rounds · hit 15 min · 951s</span></div></div><div class="cell fail"><div class="empty">not run</div><div class="cap"><b>DeepSeek V4.1 Flash (1017)</b></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 
+round 3: DONE"><div class="vid" data-src="videos/agent/gpt-6.2-sol/H3_pixel_wizard.mp4"><img src="videos/agent/gpt-6.2-sol/H3_pixel_wizard.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6.2 Sol</b><span>3 rounds · said DONE · 117s · $0.14</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/gpt-6-astra/H3_pixel_wizard.mp4"><img src="videos/agent/gpt-6-astra/H3_pixel_wizard.jpg" loading="lazy" alt=""></div><div class="cap"><b>GPT-6 Astra</b><span>2 rounds · said DONE · 12s · $0.06</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: 把像素画布从 180×176 放大取景为 135×132，即每个像素放大到 8 倍，并平移视窗聚焦巫师与木桩；角色从此更大更清晰，月亮和 MP 条重新定位到可见区域。
+round 3: DONE"><div class="vid" data-src="videos/agent/claude-opus-5-5/H3_pixel_wizard.mp4"><img src="videos/agent/claude-opus-5-5/H3_pixel_wizard.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Opus 5.5</b><span>3 rounds · said DONE · 87s · $0.31</span></div></div><div class="cell" title="round 1: 快速档原样结果
+round 2: DONE"><div class="vid" data-src="videos/agent/claude-fable-5-2/H3_pixel_wizard.mp4"><img src="videos/agent/claude-fable-5-2/H3_pixel_wizard.jpg" loading="lazy" alt=""></div><div class="cap"><b>Claude Fable 5.2</b><span>2 rounds · said DONE · 19s · $0.28</span></div></div></div></section></main><div id="zoom"><video controls loop muted playsinline></video></div>
+<script>
+document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.bar button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('.row').forEach(r=>r.style.display=!b.dataset.a||r.dataset.axis===b.dataset.a?'':'none')});
+// Chrome allows ~75 media players per page: show posters, create <video> on hover, destroy on leave
+function mk(c){let v=c.querySelector('video');if(!v){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.src=c.dataset.src;c.appendChild(v)}return v}
+function rm(c){const v=c.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load();v.remove()}}
+let playing=[];
+document.querySelectorAll('.vid').forEach(c=>{c.onmouseenter=()=>mk(c).play();c.onmouseleave=()=>{if(!playing.includes(c))rm(c)};
+ c.onclick=()=>{const z=document.getElementById('zoom'),zv=z.querySelector('video');zv.src=c.dataset.src;z.style.display='flex';zv.play()}});
+document.getElementById('zoom').onclick=e=>{if(e.target.id==='zoom'){e.currentTarget.style.display='none';e.currentTarget.querySelector('video').pause()}};
+document.querySelectorAll('.play').forEach(b=>b.onclick=()=>{playing.forEach(rm);playing=[...b.closest('.row').querySelectorAll('.vid')];
+ playing.forEach(c=>{const v=mk(c);v.currentTime=0;v.play()})});
+</script></body></html>

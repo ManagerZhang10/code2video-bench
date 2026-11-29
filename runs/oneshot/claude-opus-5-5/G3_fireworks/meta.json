@@ -1,0 +1,12 @@
+{
+ "model": "claude-opus-5-5",
+ "task": "G3_fireworks",
+ "ok": true,
+ "usage": {
+  "input_tokens": 937,
+  "output_tokens": 9480,
+  "secs": 88.4
+ },
+ "html_chars": 11465,
+ "wall_s": 88.4
+}

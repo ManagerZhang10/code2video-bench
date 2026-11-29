@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "G3_fireworks",
+ "ok": true,
+ "usage": {
+  "input_tokens": 649,
+  "output_tokens": 8471,
+  "reasoning_tokens": 3582,
+  "secs": 424.5
+ },
+ "html_chars": 11749,
+ "wall_s": 424.5
+}

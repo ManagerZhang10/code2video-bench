@@ -1,0 +1,12 @@
+{
+ "model": "deepseek-v4.1-flash-1017",
+ "task": "A3_binary_search",
+ "ok": true,
+ "usage": {
+  "input_tokens": 642,
+  "output_tokens": 5266,
+  "secs": 29.5
+ },
+ "html_chars": 13709,
+ "wall_s": 29.5
+}

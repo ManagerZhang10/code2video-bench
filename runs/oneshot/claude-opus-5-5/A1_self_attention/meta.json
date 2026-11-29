@@ -1,0 +1,12 @@
+{
+ "model": "claude-opus-5-5",
+ "task": "A1_self_attention",
+ "ok": true,
+ "usage": {
+  "input_tokens": 1011,
+  "output_tokens": 14108,
+  "secs": 132.2
+ },
+ "html_chars": 14766,
+ "wall_s": 132.2
+}

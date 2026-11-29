@@ -1,0 +1,272 @@
+```html
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>06 正方体的截面</title>
+<style>
+  html,body{margin:0;padding:0;overflow:hidden;background:#f4f1ea;}
+  body{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;}
+  canvas{display:block;width:100vw;height:100vh;object-fit:contain;}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1440"></canvas>
+<script>
+(function(){
+  window.DUR = 10;
+  const W = 1080, H = 1440;
+  const cv = document.getElementById('c');
+  const ctx = cv.getContext('2d');
+  const FONT = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif';
+  const RED = '#e03a2f', INK = '#1d1f24', MUTED = '#6b6a66';
+
+  // cube
+  const V = [];
+  for (let i=0;i<8;i++) V.push([(i&1)?1:-1,(i&2)?1:-1,(i&4)?1:-1]);
+  const E = [];
+  for (let i=0;i<8;i++) for (let j=i+1;j<8;j++){
+    const d=(i^j); if (d===1||d===2||d===4) E.push([i,j]);
+  }
+  const S3 = Math.sqrt(3);
+  const N = [1/S3,1/S3,1/S3];
+  const U = [1/Math.SQRT2,-1/Math.SQRT2,0];
+  const Vb = [1/Math.sqrt(6),1/Math.sqrt(6),-2/Math.sqrt(6)];
+
+  const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+  const mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+
+  const ease = x => x<0?0:x>1?1:(x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
+  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+
+  function dOf(t){
+    if (t<0.6) return -3;
+    if (t<4.2) return -3+3*ease((t-0.6)/3.6);
+    if (t<5.4) return 0;
+    if (t<9.0) return 3*ease((t-5.4)/3.6);
+    return 3;
+  }
+
+  function section(d){
+    const pts=[];
+    const f = p => p[0]+p[1]+p[2]-d;
+    const push = p => { for (const q of pts){ const r=sub(p,q); if (dot(r,r)<1e-10) return; } pts.push(p); };
+    for (const [i,j] of E){
+      const a=V[i], b=V[j], fa=f(a), fb=f(b);
+      if (Math.abs(fa)<1e-9) push(a);
+      if (Math.abs(fb)<1e-9) push(b);
+      if (fa*fb<0 && Math.abs(fa)>1e-9 && Math.abs(fb)>1e-9) push(add(a,mul(sub(b,a),fa/(fa-fb))));
+    }
+    if (pts.length<3) return pts;
+    let c=[0,0,0]; pts.forEach(p=>c=add(c,p)); c=mul(c,1/pts.length);
+    pts.sort((p,q)=>{
+      const rp=sub(p,c), rq=sub(q,c);
+      return Math.atan2(dot(rp,Vb),dot(rp,U))-Math.atan2(dot(rq,Vb),dot(rq,U));
+    });
+    return pts;
+  }
+
+  // camera
+  let R;
+  function setRot(t){
+    const ay = 0.55 + t*0.22, ax = -0.42;
+    const cy=Math.cos(ay), sy=Math.sin(ay), cx=Math.cos(ax), sx=Math.sin(ax);
+    // R = Rx * Ry
+    R = [
+      [cy,0,sy],
+      [sx*sy,cx,-sx*cy],
+      [-cx*sy,sx,cx*cy]
+    ];
+  }
+  const CX=540, CY=830, D=7, F=1750;
+  function cam(p){ return [dot(R[0],p),dot(R[1],p),dot(R[2],p)]; }
+  function proj(p){
+    const q=cam(p); const s=F/(D-q[2]);
+    return [CX+q[0]*s, CY-q[1]*s, q[2]];
+  }
+
+  function poly(pts){
+    ctx.beginPath();
+    pts.forEach((p,i)=>{ i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]); });
+    ctx.closePath();
+  }
+  function rrect(x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+  }
+
+  function header(){
+    ctx.textBaseline='alphabetic';
+    ctx.fillStyle=MUTED;
+    ctx.font='500 30px '+FONT;
+    ctx.fillText('06 — 测试 · 数学概念',72,96);
+    ctx.fillStyle=INK;
+    ctx.font='800 92px '+FONT;
+    ctx.fillText('正方体的截面',68,212);
+    ctx.font='500 44px '+FONT;
+    const a='一刀切下去，最多是', b='六边形';
+    ctx.fillStyle='#3a3b40'; ctx.fillText(a,72,288);
+    const w=ctx.measureText(a).width;
+    ctx.fillStyle=RED; ctx.font='800 44px '+FONT; ctx.fillText(b,72+w,288);
+    ctx.fillStyle='#d9d4c8'; ctx.fillRect(72,326,936,3);
+  }
+
+  function draw(t){
+    t = clamp(t,0,window.DUR);
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#f4f1ea'; ctx.fillRect(0,0,W,H);
+    header();
+    setRot(t);
+    const d = dOf(t);
+    const intro = clamp(t/0.6,0,1);
+
+    const P = V.map(proj);
+    // farthest vertex -> hidden edges
+    let far=0; for (let i=1;i<8;i++) if (P[i][2]<P[far][2]) far=i;
+
+    // body diagonal
+    const A=proj([-1,-1,-1]), B=proj([1,1,1]);
+    ctx.save();
+    ctx.setLineDash([10,10]); ctx.lineWidth=3; ctx.strokeStyle='rgba(224,58,47,0.55)';
+    ctx.beginPath(); ctx.moveTo(A[0],A[1]); ctx.lineTo(B[0],B[1]); ctx.stroke();
+    ctx.restore();
+
+    // cube faint faces
+    ctx.lineCap='round';
+    for (const [i,j] of E){
+      const hidden = (i===far||j===far);
+      ctx.save();
+      if (hidden){ ctx.setLineDash([12,12]); ctx.strokeStyle='rgba(40,44,52,0.35)'; ctx.lineWidth=3; }
+      else { ctx.strokeStyle='rgba(40,44,52,0.55)'; ctx.lineWidth=4; }
+      ctx.beginPath(); ctx.moveTo(P[i][0],P[i][1]); ctx.lineTo(P[j][0],P[j][1]); ctx.stroke();
+      ctx.restore();
+    }
+
+    // plane
+    const p0 = mul(N, d/S3*S3/S3*S3); // = N*d/sqrt3 *... keep exact below
+    const c0 = mul([1,1,1], d/3);
+    const hs = 1.75;
+    const quad = [
+      add(add(c0,mul(U,hs)),mul(Vb,hs)),
+      add(add(c0,mul(U,-hs)),mul(Vb,hs)),
+      add(add(c0,mul(U,-hs)),mul(Vb,-hs)),
+      add(add(c0,mul(U,hs)),mul(Vb,-hs))
+    ].map(proj);
+    ctx.save();
+    ctx.globalAlpha = intro;
+    poly(quad);
+    ctx.fillStyle='rgba(70,130,210,0.16)'; ctx.fill();
+    ctx.lineWidth=2.5; ctx.strokeStyle='rgba(50,105,190,0.55)'; ctx.stroke();
+    ctx.restore();
+
+    // section
+    const sec = section(d);
+    const n = sec.length>=3 ? sec.length : 0;
+    const regular = n===6 && Math.abs(d)<0.02;
+    const SP = sec.map(proj);
+    if (n>=3){
+      const isHex = n===6;
+      poly(SP);
+      ctx.fillStyle = isHex ? 'rgba(224,58,47,0.42)' : 'rgba(40,110,220,0.45)';
+      ctx.fill();
+      ctx.lineWidth=6; ctx.lineJoin='round';
+      ctx.strokeStyle = isHex ? RED : '#1f5fc4';
+      ctx.stroke();
+      // perimeter on screen
+      let per=0;
+      for (let i=0;i<n;i++){ const a=SP[i], b=SP[(i+1)%n]; per+=Math.hypot(b[0]-a[0],b[1]-a[1]); }
+      // vertices
+      for (const p of SP){
+        ctx.beginPath(); ctx.arc(p[0],p[1],8,0,Math.PI*2);
+        ctx.fillStyle='#fff'; ctx.fill(); ctx.lineWidth=4; ctx.stroke();
+      }
+      let cx=0,cy=0; SP.forEach(p=>{cx+=p[0];cy+=p[1];}); cx/=n; cy/=n;
+      // edge numbers
+      if (per>220){
+        ctx.font='700 26px '+FONT; ctx.textAlign='center'; ctx.textBaseline='middle';
+        for (let i=0;i<n;i++){
+          const a=SP[i], b=SP[(i+1)%n];
+          let mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2;
+          let ox=mx-cx, oy=my-cy; const L=Math.hypot(ox,oy)||1;
+          mx+=ox/L*30; my+=oy/L*30;
+          ctx.beginPath(); ctx.arc(mx,my,19,0,Math.PI*2);
+          ctx.fillStyle = isHex?RED:'#1f5fc4'; ctx.fill();
+          ctx.fillStyle='#fff'; ctx.fillText(String(i+1),mx,my+1);
+          if (regular){
+            // equal-length tick
+            const ex=(a[0]+b[0])/2, ey=(a[1]+b[1])/2;
+            const tx=b[0]-a[0], ty=b[1]-a[1], tl=Math.hypot(tx,ty);
+            const nx=-ty/tl*12, ny=tx/tl*12;
+            ctx.strokeStyle='#fff'; ctx.lineWidth=4;
+            ctx.beginPath(); ctx.moveTo(ex-nx,ey-ny); ctx.lineTo(ex+nx,ey+ny); ctx.stroke();
+          }
+        }
+      }
+      // count badge
+      const label = n+' 边';
+      ctx.font='800 50px '+FONT; ctx.textAlign='center'; ctx.textBaseline='middle';
+      const bw = ctx.measureText(label).width+44, bh=74;
+      let bx=cx, by=cy;
+      if (per<=220){ by = cy-90; 
+        ctx.strokeStyle=isHex?RED:'#1f5fc4'; ctx.lineWidth=3;
+        ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(bx,by+bh/2); ctx.stroke(); }
+      rrect(bx-bw/2,by-bh/2,bw,bh,16);
+      ctx.fillStyle='rgba(255,255,255,0.93)'; ctx.fill();
+      ctx.lineWidth=4; ctx.strokeStyle=isHex?RED:'#1f5fc4'; ctx.stroke();
+      ctx.fillStyle=isHex?RED:'#1f5fc4'; ctx.fillText(label,bx,by+2);
+      ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+    }
+
+    // crossing point on diagonal
+    if (Math.abs(d)<=3){
+      const q = proj(c0);
+      ctx.beginPath(); ctx.arc(q[0],q[1],9,0,Math.PI*2);
+      ctx.fillStyle=RED; ctx.globalAlpha=intro; ctx.fill(); ctx.globalAlpha=1;
+    }
+
+    // front edges re-stroke (crisp over plane)
+    for (const [i,j] of E){
+      if (i===far||j===far) continue;
+      const mz=(P[i][2]+P[j][2])/2;
+      if (mz<0.3) continue;
+      ctx.strokeStyle='rgba(30,33,40,0.75)'; ctx.lineWidth=4;
+      ctx.beginPath(); ctx.moveTo(P[i][0],P[i][1]); ctx.lineTo(P[j][0],P[j][1]); ctx.stroke();
+    }
+
+    // bottom info panel
+    const name = n===0 ? '无截面（只碰到顶点）' : n===3 ? '三角形' : (regular ? '正六边形' : '六边形');
+    const col = n===6 ? RED : (n===3 ? '#1f5fc4' : MUTED);
+    rrect(72,1210,936,170,24);
+    ctx.fillStyle='rgba(255,255,255,0.75)'; ctx.fill();
+    ctx.lineWidth=2; ctx.strokeStyle='#ddd6c8'; ctx.stroke();
+    ctx.font='500 30px '+FONT; ctx.fillStyle=MUTED;
+    ctx.fillText('截面形状',110,1262);
+    ctx.font='800 58px '+FONT; ctx.fillStyle=col;
+    ctx.fillText(name,110,1336);
+    ctx.font='500 30px '+FONT; ctx.fillStyle=MUTED; ctx.textAlign='right';
+    ctx.fillText('平面 x+y+z = '+(d>=0?'+':'−')+Math.abs(d).toFixed(2),970,1262);
+    // progress along diagonal
+    const px0=640, px1=970, py=1322;
+    ctx.strokeStyle='#cfc8b8'; ctx.lineWidth=6; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(px0,py); ctx.lineTo(px1,py); ctx.stroke();
+    const mark = x=>{ ctx.fillStyle='#b5ad9c'; ctx.beginPath(); ctx.arc(px0+(x+3)/6*(px1-px0),py,6,0,7); ctx.fill(); };
+    [-3,-1,0,1,3].forEach(mark);
+    const kx = px0+(d+3)/6*(px1-px0);
+    ctx.fillStyle=RED; ctx.beginPath(); ctx.arc(kx,py,12,0,7); ctx.fill();
+    ctx.font='500 22px '+FONT; ctx.fillStyle=MUTED; ctx.textAlign='center';
+    ctx.fillText('顶点',px0,py+38); ctx.fillText('中点',(px0+px1)/2,py+38); ctx.fillText('对角顶点',px1,py+38);
+    ctx.textAlign='left';
+  }
+
+  window.seek = async (t) => { draw(t); };
+  draw(0);
+  const done = () => { draw(0); window.READY = true; };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(done); else done();
+})();
+</script>
+</body>
+</html>
+```

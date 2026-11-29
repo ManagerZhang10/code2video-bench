@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "G2_elephant_toothpaste",
+ "ok": true,
+ "usage": {
+  "input_tokens": 657,
+  "output_tokens": 5829,
+  "reasoning_tokens": 653,
+  "secs": 67.5
+ },
+ "html_chars": 12891,
+ "wall_s": 67.5
+}

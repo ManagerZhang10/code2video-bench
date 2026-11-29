@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "C3_galton_board",
+ "ok": true,
+ "usage": {
+  "input_tokens": 664,
+  "output_tokens": 2890,
+  "reasoning_tokens": 351,
+  "secs": 53.8
+ },
+ "html_chars": 6085,
+ "wall_s": 53.8
+}

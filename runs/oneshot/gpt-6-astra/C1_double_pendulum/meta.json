@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "C1_double_pendulum",
+ "ok": true,
+ "usage": {
+  "input_tokens": 664,
+  "output_tokens": 2686,
+  "reasoning_tokens": 73,
+  "secs": 41.4
+ },
+ "html_chars": 6755,
+ "wall_s": 41.4
+}

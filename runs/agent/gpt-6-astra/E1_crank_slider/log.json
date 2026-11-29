@@ -1,0 +1,22 @@
+{
+ "task": "E1_crank_slider",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "DONE",
+   "usd": 0.058752
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r1",
+ "wall_s": 19.8,
+ "usd": 0.0588,
+ "finished": true,
+ "model": "gpt-6-astra"
+}

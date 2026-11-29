@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "A1_self_attention",
+ "ok": true,
+ "usage": {
+  "input_tokens": 706,
+  "output_tokens": 14485,
+  "reasoning_tokens": 10042,
+  "secs": 2282.7
+ },
+ "html_chars": 11194,
+ "wall_s": 2282.7
+}

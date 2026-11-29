@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b-nothink",
+ "task": "E3_hdd_exploded",
+ "ok": true,
+ "usage": {
+  "input_tokens": 635,
+  "output_tokens": 5640,
+  "reasoning_tokens": 0,
+  "secs": 176.0
+ },
+ "html_chars": 13079,
+ "wall_s": 176.0
+}

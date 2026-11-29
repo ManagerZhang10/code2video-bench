@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "B1_fourier_cat",
+ "ok": true,
+ "usage": {
+  "input_tokens": 672,
+  "output_tokens": 5859,
+  "reasoning_tokens": 1416,
+  "secs": 69.3
+ },
+ "html_chars": 12120,
+ "wall_s": 69.3
+}

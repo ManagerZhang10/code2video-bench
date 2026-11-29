@@ -1,0 +1,29 @@
+{
+ "task": "B2_mobius",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "把背面到达与最终复位留作清晰停帧，用虚线透视标出被带面挡住的光点，并增加同步的局部朝向示意。  ",
+   "usd": 0.159088,
+   "out": 3002,
+   "secs": 43.2
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.053928000000000004
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 57.0,
+ "usd": 0.213,
+ "finished": true,
+ "model": "gpt-6-astra"
+}

@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "G1_fish_school",
+ "ok": true,
+ "usage": {
+  "input_tokens": 653,
+  "output_tokens": 9206,
+  "reasoning_tokens": 4963,
+  "secs": 3854.1
+ },
+ "html_chars": 11201,
+ "wall_s": 3854.1
+}

@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "B2_mobius",
+ "ok": true,
+ "usage": {
+  "input_tokens": 669,
+  "output_tokens": 2834,
+  "reasoning_tokens": 165,
+  "secs": 49.0
+ },
+ "html_chars": 7375,
+ "wall_s": 49.0
+}

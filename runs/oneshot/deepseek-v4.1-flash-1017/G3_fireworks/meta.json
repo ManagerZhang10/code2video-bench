@@ -1,0 +1,12 @@
+{
+ "model": "deepseek-v4.1-flash-1017",
+ "task": "G3_fireworks",
+ "ok": true,
+ "usage": {
+  "input_tokens": 624,
+  "output_tokens": 28586,
+  "secs": 172.8
+ },
+ "html_chars": 13411,
+ "wall_s": 172.9
+}

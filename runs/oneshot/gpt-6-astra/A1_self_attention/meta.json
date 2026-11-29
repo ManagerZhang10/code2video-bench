@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "A1_self_attention",
+ "ok": true,
+ "usage": {
+  "input_tokens": 704,
+  "output_tokens": 3395,
+  "reasoning_tokens": 67,
+  "secs": 59.2
+ },
+ "html_chars": 8554,
+ "wall_s": 59.2
+}

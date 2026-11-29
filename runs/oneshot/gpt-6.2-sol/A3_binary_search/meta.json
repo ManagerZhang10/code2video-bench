@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "A3_binary_search",
+ "ok": true,
+ "usage": {
+  "input_tokens": 652,
+  "output_tokens": 3214,
+  "reasoning_tokens": 858,
+  "secs": 38.3
+ },
+ "html_chars": 6107,
+ "wall_s": 38.3
+}

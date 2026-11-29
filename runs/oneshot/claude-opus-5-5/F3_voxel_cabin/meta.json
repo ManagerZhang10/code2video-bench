@@ -1,0 +1,12 @@
+{
+ "model": "claude-opus-5-5",
+ "task": "F3_voxel_cabin",
+ "ok": true,
+ "usage": {
+  "input_tokens": 967,
+  "output_tokens": 11002,
+  "secs": 102.1
+ },
+ "html_chars": 11761,
+ "wall_s": 102.1
+}

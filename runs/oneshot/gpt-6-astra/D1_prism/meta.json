@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "D1_prism",
+ "ok": true,
+ "usage": {
+  "input_tokens": 660,
+  "output_tokens": 3264,
+  "reasoning_tokens": 489,
+  "secs": 63.7
+ },
+ "html_chars": 6737,
+ "wall_s": 63.7
+}

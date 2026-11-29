@@ -1,0 +1,38 @@
+{
+ "task": "E1_crank_slider",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "",
+   "usd": 0.031791264,
+   "out": 26440,
+   "secs": 458.9
+  },
+  {
+   "k": 3,
+   "note": "",
+   "usd": 0.03644712,
+   "out": 30325,
+   "secs": 348.2
+  },
+  {
+   "k": 4,
+   "note": "",
+   "usd": 0.035943024000000004,
+   "out": 28611,
+   "secs": 161.5
+  }
+ ],
+ "stop": "time limit",
+ "final": "r4",
+ "wall_s": 978.5,
+ "usd": 0.1042,
+ "finished": true,
+ "model": "deepseek-v4.1-flash-1017"
+}

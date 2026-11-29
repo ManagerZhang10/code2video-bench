@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "G1_fish_school",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 13589,
+  "secs": 136.0
+ },
+ "html_chars": 15691,
+ "wall_s": 136.0
+}

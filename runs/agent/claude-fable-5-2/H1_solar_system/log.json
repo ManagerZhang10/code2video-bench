@@ -1,0 +1,29 @@
+{
+ "task": "H1_solar_system",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "放大内行星轨道与整体倾角以填满画面，内行星标签改为沿太阳径向外侧并带平滑避让，太阳标签移入日面，消除标签与太阳、行星互相重叠的问题。",
+   "usd": 0.5320824000000001,
+   "out": 9414,
+   "secs": 78.6
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.19147599999999998
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 94.9,
+ "usd": 0.7236,
+ "finished": true,
+ "model": "claude-fable-5-2"
+}

@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b-nothink",
+ "task": "B3_cube_section",
+ "ok": true,
+ "usage": {
+  "input_tokens": 625,
+  "output_tokens": 7604,
+  "reasoning_tokens": 0,
+  "secs": 234.6
+ },
+ "html_chars": 18500,
+ "wall_s": 234.6
+}

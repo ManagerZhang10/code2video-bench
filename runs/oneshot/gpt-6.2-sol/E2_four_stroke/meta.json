@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "E2_four_stroke",
+ "ok": true,
+ "usage": {
+  "input_tokens": 688,
+  "output_tokens": 9327,
+  "reasoning_tokens": 1118,
+  "secs": 106.3
+ },
+ "html_chars": 21263,
+ "wall_s": 106.3
+}

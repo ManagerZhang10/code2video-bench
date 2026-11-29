@@ -1,0 +1,29 @@
+{
+ "task": "H3_pixel_wizard",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "",
+   "usd": 0.11601800000000001,
+   "out": 9283,
+   "secs": 106.9
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.02626
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 116.7,
+ "usd": 0.1423,
+ "finished": true,
+ "model": "gpt-6.2-sol"
+}

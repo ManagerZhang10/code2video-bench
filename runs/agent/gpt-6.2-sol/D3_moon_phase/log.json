@@ -1,0 +1,29 @@
+{
+ "task": "D3_moon_phase",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "",
+   "usd": 0.073202,
+   "out": 5843,
+   "secs": 68.3
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.019046
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 78.9,
+ "usd": 0.0922,
+ "finished": true,
+ "model": "gpt-6.2-sol"
+}

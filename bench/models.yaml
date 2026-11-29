@@ -1,0 +1,49 @@
+# Models evaluated in the published runs. Override any field in bench/models.local.yaml (git-ignored).
+# Reasoning settings were left at each provider's default unless noted; see docs/method.md.
+models:
+  sensenova-c2v:
+    label: SenseNova-6.8-Code2Video
+    provider: openai          # self-hosted with vLLM, see infra/vllm.yaml
+    model: sensenova-code2video
+    base_url_env: SENSENOVA_BASE_URL
+    api_key_env: VLLM_API_KEY
+    hf: sensenova/SenseNova-6.8-Code2Video
+  qwen3.8-27b:
+    label: Qwen3.8-27B (thinking)
+    provider: openai          # self-hosted with vLLM, same flags as SenseNova (its base model)
+    model: qwen3.8-27b
+    base_url_env: QWEN_BASE_URL
+    api_key_env: VLLM_API_KEY
+    max_tokens: 81920         # Qwen's recommended budget for hard tasks; at 32768 it never reached the answer
+    hf: Qwen/Qwen3.8-27B
+  qwen3.8-27b-nothink:
+    label: Qwen3.8-27B (no thinking)
+    provider: openai
+    model: qwen3.8-27b
+    base_url_env: QWEN_BASE_URL
+    api_key_env: VLLM_API_KEY
+    extra: {chat_template_kwargs: {enable_thinking: false}}
+  deepseek-v4.1-flash-1017:
+    label: DeepSeek V4.1 Flash (1017)
+    provider: openai          # we used the Cloudflare Workers AI deployment
+    model: "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+    base_url_env: DEEPSEEK_BASE_URL
+    api_key_env: DEEPSEEK_API_KEY
+  gpt-6.2-sol:
+    label: GPT-6.2 Sol
+    provider: openai
+    model: gpt-6.2-sol
+    max_tokens_field: max_completion_tokens
+  gpt-6-astra:
+    label: GPT-6 Astra
+    provider: openai
+    model: gpt-6-astra
+    max_tokens_field: max_completion_tokens
+  claude-opus-5-5:
+    label: Claude Opus 5.5
+    provider: anthropic       # no extended thinking
+    model: claude-opus-5-5
+  claude-fable-5-2:
+    label: Claude Fable 5.2
+    provider: claude-cli      # Claude Code print mode with its default settings; no output cap
+    model: claude-fable-5-2

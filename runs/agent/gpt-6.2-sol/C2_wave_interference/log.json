@@ -1,0 +1,29 @@
+{
+ "task": "C2_wave_interference",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "",
+   "usd": 0.07659400000000001,
+   "out": 6262,
+   "secs": 72.7
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.01918
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 85.9,
+ "usd": 0.0958,
+ "finished": true,
+ "model": "gpt-6.2-sol"
+}

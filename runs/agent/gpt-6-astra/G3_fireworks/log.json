@@ -1,0 +1,29 @@
+{
+ "task": "G3_fireworks",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "加长升空金尾与垂柳的弧形光迹，放大三种花型，并让爆闪的颜色同步映上楼顶、外墙和江面。 ",
+   "usd": 0.16870400000000002,
+   "out": 3152,
+   "secs": 39.9
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.056144
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 51.8,
+ "usd": 0.2248,
+ "finished": true,
+ "model": "gpt-6-astra"
+}

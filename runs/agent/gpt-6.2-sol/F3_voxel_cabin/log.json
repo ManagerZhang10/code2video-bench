@@ -1,0 +1,29 @@
+{
+ "task": "F3_voxel_cabin",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "",
+   "usd": 0.092986,
+   "out": 7777,
+   "secs": 89.5
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.021078
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 101.1,
+ "usd": 0.1141,
+ "finished": true,
+ "model": "gpt-6.2-sol"
+}

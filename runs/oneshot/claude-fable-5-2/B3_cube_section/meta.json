@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "B3_cube_section",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 11708,
+  "secs": 125.7
+ },
+ "html_chars": 12221,
+ "wall_s": 125.7
+}

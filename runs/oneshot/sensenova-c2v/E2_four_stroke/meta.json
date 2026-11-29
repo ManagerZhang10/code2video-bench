@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "E2_four_stroke",
+ "ok": true,
+ "usage": {
+  "input_tokens": 686,
+  "output_tokens": 14539,
+  "reasoning_tokens": 5271,
+  "secs": 3997.6
+ },
+ "html_chars": 24660,
+ "wall_s": 3997.6
+}

@@ -1,0 +1,22 @@
+{
+ "task": "G3_fireworks",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "DONE",
+   "usd": 0.056672
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r1",
+ "wall_s": 14.9,
+ "usd": 0.0567,
+ "finished": true,
+ "model": "claude-opus-5-5"
+}

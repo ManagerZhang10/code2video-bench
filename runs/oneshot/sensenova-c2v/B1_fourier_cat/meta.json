@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "B1_fourier_cat",
+ "ok": true,
+ "usage": {
+  "input_tokens": 679,
+  "output_tokens": 13092,
+  "reasoning_tokens": 9614,
+  "secs": 282.8
+ },
+ "html_chars": 8436,
+ "wall_s": 282.8
+}

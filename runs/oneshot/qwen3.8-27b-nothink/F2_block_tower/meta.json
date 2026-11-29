@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b-nothink",
+ "task": "F2_block_tower",
+ "ok": true,
+ "usage": {
+  "input_tokens": 609,
+  "output_tokens": 4243,
+  "reasoning_tokens": 0,
+  "secs": 130.3
+ },
+ "html_chars": 11890,
+ "wall_s": 130.3
+}

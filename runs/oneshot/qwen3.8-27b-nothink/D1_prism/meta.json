@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b-nothink",
+ "task": "D1_prism",
+ "ok": true,
+ "usage": {
+  "input_tokens": 625,
+  "output_tokens": 6222,
+  "reasoning_tokens": 0,
+  "secs": 193.4
+ },
+ "html_chars": 14958,
+ "wall_s": 193.4
+}

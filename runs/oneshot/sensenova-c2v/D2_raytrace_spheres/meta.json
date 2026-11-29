@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "D2_raytrace_spheres",
+ "ok": true,
+ "usage": {
+  "input_tokens": 661,
+  "output_tokens": 15174,
+  "reasoning_tokens": 11943,
+  "secs": 346.9
+ },
+ "html_chars": 8818,
+ "wall_s": 346.9
+}

@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "G1_fish_school",
+ "ok": true,
+ "usage": {
+  "input_tokens": 646,
+  "output_tokens": 7198,
+  "reasoning_tokens": 981,
+  "secs": 82.9
+ },
+ "html_chars": 15316,
+ "wall_s": 82.9
+}

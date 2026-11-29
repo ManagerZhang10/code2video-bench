@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b-nothink",
+ "task": "H1_solar_system",
+ "ok": true,
+ "usage": {
+  "input_tokens": 635,
+  "output_tokens": 3883,
+  "reasoning_tokens": 0,
+  "secs": 118.9
+ },
+ "html_chars": 10101,
+ "wall_s": 118.9
+}

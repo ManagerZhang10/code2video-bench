@@ -1,0 +1,28 @@
+{
+ "task": "E2_four_stroke",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "重做了剖视结构（缸壁/缸盖真正的半剖实体+剖面+缸盖气道），放大取景避开标题与 HUD，压低气体透明度避免糊成一片，并补上气流粒子、气门状态标识与四段式冲程时间轴。",
+   "usd": 0.034954056000000004,
+   "out": 27391,
+   "secs": 161.8
+  },
+  {
+   "k": 3,
+   "error": "hit max_tokens"
+  }
+ ],
+ "stop": "request failed",
+ "final": "r2",
+ "wall_s": 657.6,
+ "usd": 0.035,
+ "finished": true,
+ "model": "deepseek-v4.1-flash-1017"
+}

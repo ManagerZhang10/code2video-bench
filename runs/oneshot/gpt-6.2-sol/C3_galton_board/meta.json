@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "C3_galton_board",
+ "ok": true,
+ "usage": {
+  "input_tokens": 664,
+  "output_tokens": 5332,
+  "reasoning_tokens": 1833,
+  "secs": 67.9
+ },
+ "html_chars": 8733,
+ "wall_s": 67.9
+}

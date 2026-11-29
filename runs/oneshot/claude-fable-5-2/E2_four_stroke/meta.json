@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "E2_four_stroke",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 42076,
+  "secs": 448.9
+ },
+ "html_chars": 23064,
+ "wall_s": 448.9
+}

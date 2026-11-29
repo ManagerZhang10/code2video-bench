@@ -1,0 +1,29 @@
+{
+ "task": "A1_self_attention",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "",
+   "usd": 0.06531200000000001,
+   "out": 5194,
+   "secs": 60.9
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.01883
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 70.9,
+ "usd": 0.0841,
+ "finished": true,
+ "model": "gpt-6.2-sol"
+}

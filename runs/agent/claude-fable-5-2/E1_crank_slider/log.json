@@ -1,0 +1,29 @@
+{
+ "task": "E1_crank_slider",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "把主光移到左上方并压低角度、减弱环境补光，让机构在背墙上投出的柔和阴影落在相机可见的右下侧，阴影更明显；其余机构与运动学保持不变。",
+   "usd": 0.3814004,
+   "out": 6412,
+   "secs": 53.5
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.1604386
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 70.4,
+ "usd": 0.5418,
+ "finished": true,
+ "model": "claude-fable-5-2"
+}

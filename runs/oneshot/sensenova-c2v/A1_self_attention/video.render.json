@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "errors": [
+  "seek(8.53): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26",
+  "seek(8.57): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26",
+  "seek(8.60): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26",
+  "seek(8.63): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26",
+  "seek(8.67): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26",
+  "seek(8.70): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26",
+  "seek(8.73): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26",
+  "seek(8.77): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26",
+  "seek(8.80): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26",
+  "seek(8.83): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26",
+  "seek(8.87): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26",
+  "seek(8.90): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26",
+  "seek(8.93): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26",
+  "seek(8.97): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26",
+  "seek(9.00): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26",
+  "seek(9.03): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26",
+  "seek(9.07): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26",
+  "seek(9.10): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26",
+  "seek(9.13): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26",
+  "seek(9.17): Error: page.evaluate: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite.\n    at drawScene (http://127.0.0.1:49969/index.html:26"
+ ],
+ "frames": 300,
+ "dur": 10,
+ "ms_per_frame": 33
+}

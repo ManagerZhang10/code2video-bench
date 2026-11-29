@@ -1,0 +1,29 @@
+{
+ "task": "D2_raytrace_spheres",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "",
+   "usd": 0.090338,
+   "out": 7405,
+   "secs": 85.4
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.021008
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 96.3,
+ "usd": 0.1113,
+ "finished": true,
+ "model": "gpt-6.2-sol"
+}

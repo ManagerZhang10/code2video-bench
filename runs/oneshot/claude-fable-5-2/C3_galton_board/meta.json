@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "C3_galton_board",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 11553,
+  "secs": 127.4
+ },
+ "html_chars": 10297,
+ "wall_s": 127.4
+}

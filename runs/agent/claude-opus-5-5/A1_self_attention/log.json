@@ -1,0 +1,29 @@
+{
+ "task": "A1_self_attention",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "加强 Value 汇入过程：粒子更大、更多、带拖尾，粒子到达时「it」出现脉冲光环，「it」上方标注 Σ wᵢ·vᵢ，让加权汇入清晰可见。",
+   "usd": 0.24413200000000002,
+   "out": 9943,
+   "secs": 72.1
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.075964
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 92.5,
+ "usd": 0.3201,
+ "finished": true,
+ "model": "claude-opus-5-5"
+}

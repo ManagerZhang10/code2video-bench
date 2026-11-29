@@ -1,0 +1,12 @@
+{
+ "model": "claude-opus-5-5",
+ "task": "H2_kinetic_type",
+ "ok": true,
+ "usage": {
+  "input_tokens": 948,
+  "output_tokens": 6588,
+  "secs": 60.4
+ },
+ "html_chars": 8054,
+ "wall_s": 60.4
+}

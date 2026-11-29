@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "A3_binary_search",
+ "ok": true,
+ "usage": {
+  "input_tokens": 673,
+  "output_tokens": 6456,
+  "reasoning_tokens": 879,
+  "secs": 145.2
+ },
+ "html_chars": 15433,
+ "wall_s": 145.2
+}

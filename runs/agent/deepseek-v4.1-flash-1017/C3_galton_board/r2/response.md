@@ -1,0 +1,379 @@
+改动：修正正态曲线振幅（此前比实际堆积高约 5 倍），加大球数与球径让堆积更饱满成钟形，重排版式并给计数加胶囊底，补漏斗与底部说明。
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>09 高尔顿板</title>
+<style>
+  html,body{margin:0;padding:0;width:1080px;height:1440px;overflow:hidden;background:#05070d;}
+  canvas{display:block;width:1080px;height:1440px;}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1440"></canvas>
+<script>
+(function(){
+"use strict";
+
+const cv  = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const W = 1080, H = 1440;
+
+/* ---------------- 常量 ---------------- */
+const CX         = 540;
+const NROWS      = 12;
+const DX         = 66;
+const DY         = 46;
+const Y0         = 400;
+const SLOT_TOP   = Y0 + (NROWS - 1) * DY;      // 906
+const SLOT_FLOOR = 1342;
+const BALL_R     = 6;
+const PITCH      = 12.5;                        // 槽内球心间距
+const PILE_ROW_H = PITCH * 0.8660254;           // 10.825
+const PER_ROW    = 4.5;                         // 每排平均球数 (5/4 交替)
+const START_Y    = 300;
+const T_TOP      = 0.20;
+const T_ROW      = 0.072;
+const G          = 2600;
+
+const FF = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif';
+
+/* ---------------- 确定性随机 ---------------- */
+function mulberry32(a){
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const rng = mulberry32(90210);
+
+/* ---------------- 槽内堆叠位置 ---------------- */
+function pilePos(slot, n){
+  const cxp = CX + (slot - 6) * DX;
+  let row = 0, rem = n;
+  for(;;){
+    const cnt = (row % 2 === 0) ? 5 : 4;
+    if (rem < cnt) break;
+    rem -= cnt; row++;
+  }
+  const ox = (row % 2 === 0) ? (rem - 2) * PITCH : (rem - 1.5) * PITCH;
+  return { x: cxp + ox, y: SLOT_FLOOR - BALL_R - row * PILE_ROW_H };
+}
+
+/* ---------------- 预生成轨迹 ---------------- */
+const balls = [];
+const slotCounts = new Array(13).fill(0);
+
+const T_START = 0.10, T_END = 8.20, INTERVAL = 0.02;
+
+for (let ts = T_START; ts <= T_END + 1e-9; ts += INTERVAL){
+  const pts = [];
+  pts.push({ x: CX + (rng() - 0.5) * 16, y: START_Y, t: ts });
+
+  let j = 0, tcur = ts + T_TOP;
+  for (let r = 0; r < NROWS; r++){
+    pts.push({ x: CX + (j - r / 2) * DX, y: Y0 + r * DY, t: tcur });
+    if (rng() < 0.5) j += 1;
+    tcur += T_ROW;
+  }
+
+  const slot = j;
+  const n    = slotCounts[slot]++;
+  const pos  = pilePos(slot, n);
+
+  const last = pts[pts.length - 1];
+  const h    = Math.max(pos.y - last.y, 24);
+  const landT = last.t + Math.sqrt(2 * h / G);
+
+  pts.push({ x: pos.x, y: pos.y, t: landT });
+
+  balls.push({ t0: ts, landT: landT, pts: pts, restX: pos.x, restY: pos.y });
+}
+
+/* ---------------- 背景 ---------------- */
+function drawBG(){
+  const g = ctx.createRadialGradient(CX, 760, 60, CX, 760, 1000);
+  g.addColorStop(0.00, '#18233f');
+  g.addColorStop(0.55, '#0d1424');
+  g.addColorStop(1.00, '#05070d');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.save();
+  ctx.globalAlpha = 0.045;
+  ctx.strokeStyle = '#6fa0ff';
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= W; x += 60){
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* ---------------- 圆角矩形 ---------------- */
+function roundRect(x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+/* ---------------- 顶部文字 ---------------- */
+function drawHeader(settled){
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+
+  ctx.font = '500 24px ' + FF;
+  ctx.fillStyle = 'rgba(140,165,205,0.85)';
+  ctx.fillText('09 — 测试 · 物理仿真', 60, 66);
+
+  ctx.font = '800 76px ' + FF;
+  ctx.fillStyle = '#eaf1ff';
+  ctx.fillText('高尔顿板', 60, 158);
+
+  const s1 = '一颗颗随机，一堆就是';
+  ctx.font = '400 33px ' + FF;
+  ctx.fillStyle = '#9db0d0';
+  ctx.fillText(s1, 60, 220);
+  const w1 = ctx.measureText(s1).width;
+  ctx.font = '700 33px ' + FF;
+  ctx.fillStyle = '#ff3b5c';
+  ctx.fillText('正态', 60 + w1 + 2, 220);
+
+  /* 计数胶囊 */
+  const numStr = String(settled);
+  ctx.font = '400 24px ' + FF; const wA = ctx.measureText('已落下').width;
+  ctx.font = '700 34px ' + FF; const wB = ctx.measureText(numStr).width;
+  ctx.font = '400 24px ' + FF; const wC = ctx.measureText('颗').width;
+  const gap = 10, padX = 26, pillH = 60;
+  const pillW = wA + gap + wB + gap + wC + padX * 2;
+  const pillX = 1020 - pillW, pillY = 42;
+
+  roundRect(pillX, pillY, pillW, pillH, 30);
+  ctx.fillStyle = 'rgba(255,178,60,0.10)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,178,60,0.34)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  let px = pillX + padX;
+  const by = pillY + pillH / 2 + 9;
+  ctx.font = '400 24px ' + FF; ctx.fillStyle = '#9db0d0';
+  ctx.fillText('已落下', px, by); px += wA + gap;
+  ctx.font = '700 34px ' + FF; ctx.fillStyle = '#ffc247';
+  ctx.fillText(numStr, px, by); px += wB + gap;
+  ctx.font = '400 24px ' + FF; ctx.fillStyle = '#9db0d0';
+  ctx.fillText('颗', px, by);
+}
+
+/* ---------------- 漏斗 ---------------- */
+function drawHopper(){
+  ctx.beginPath();
+  ctx.moveTo(496, 250);
+  ctx.lineTo(584, 250);
+  ctx.lineTo(556, 314);
+  ctx.lineTo(524, 314);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(110,145,205,0.10)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(130,165,225,0.42)';
+  ctx.lineWidth = 2.5;
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+}
+
+/* ---------------- 钉板 ---------------- */
+function drawBoard(){
+  const xL = CX - 6.5 * DX;
+  const xR = CX + 6.5 * DX;
+
+  /* 槽壁 */
+  for (let k = 0; k <= 13; k++){
+    const x = CX + (k - 6.5) * DX;
+    const g = ctx.createLinearGradient(0, SLOT_TOP, 0, SLOT_FLOOR);
+    g.addColorStop(0, 'rgba(122,158,218,0.46)');
+    g.addColorStop(1, 'rgba(60,92,148,0.14)');
+    ctx.strokeStyle = g;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(x, SLOT_TOP);
+    ctx.lineTo(x, SLOT_FLOOR);
+    ctx.stroke();
+  }
+
+  /* 槽底 */
+  ctx.strokeStyle = 'rgba(122,158,218,0.50)';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(xL, SLOT_FLOOR);
+  ctx.lineTo(xR, SLOT_FLOOR);
+  ctx.stroke();
+
+  /* 钉子 */
+  for (let r = 0; r < NROWS; r++){
+    const y = Y0 + r * DY;
+    for (let j = 0; j <= r; j++){
+      const x = CX + (j - r / 2) * DX;
+
+      ctx.beginPath();
+      ctx.arc(x, y, 8, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(88,124,182,0.20)';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(x, y, 5.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#a8c4f2';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(x - 1.6, y - 1.8, 1.9, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(240,248,255,0.95)';
+      ctx.fill();
+    }
+  }
+}
+
+/* ---------------- 小球 ---------------- */
+function drawBalls(t){
+  const n = balls.length;
+  for (let i = 0; i < n; i++){
+    const b = balls[i];
+    if (t < b.t0) continue;
+
+    let x, y;
+    if (t >= b.landT){
+      x = b.restX; y = b.restY;
+    } else {
+      const pts = b.pts;
+      let k = 0;
+      while (k < pts.length - 2 && t >= pts[k + 1].t) k++;
+      const p0 = pts[k], p1 = pts[k + 1];
+      const dt = p1.t - p0.t;
+      let s = dt > 0 ? (t - p0.t) / dt : 1;
+      if (s < 0) s = 0; else if (s > 1) s = 1;
+      const isFall = (k === pts.length - 2);
+      const se = isFall ? (s * s) : (0.45 * s + 0.55 * s * s);
+      x = p0.x + (p1.x - p0.x) * s;
+      y = p0.y + (p1.y - p0.y) * se;
+    }
+
+    ctx.beginPath();
+    ctx.arc(x, y, BALL_R, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffb43c';
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(x - 2, y - 2.1, 2.1, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,246,210,0.90)';
+    ctx.fill();
+  }
+}
+
+/* ---------------- 正态曲线 ---------------- */
+function buildCurve(settled){
+  if (settled < 5) return null;
+
+  const sigmaX = Math.sqrt(NROWS * 0.25) * DX;      // 114.3 px
+  const expected = settled * DX / (sigmaX * Math.sqrt(2 * Math.PI));
+  let amp = expected * (PILE_ROW_H / PER_ROW);
+  const maxAmp = (SLOT_FLOOR - SLOT_TOP) - 30;
+  if (amp > maxAmp) amp = maxAmp;
+
+  const xL = CX - 6.5 * DX;
+  const xR = CX + 6.5 * DX;
+
+  const p = new Path2D();
+  let first = true;
+  for (let x = xL; x <= xR; x += 2){
+    const d = (x - CX) / sigmaX;
+    const y = SLOT_FLOOR - amp * Math.exp(-0.5 * d * d);
+    if (first){ p.moveTo(x, y); first = false; }
+    else p.lineTo(x, y);
+  }
+
+  const f = new Path2D(p);
+  f.lineTo(xR, SLOT_FLOOR);
+  f.lineTo(xL, SLOT_FLOOR);
+  f.closePath();
+
+  return { stroke: p, fill: f, amp: amp };
+}
+
+/* ---------------- 底部说明 ---------------- */
+function drawCaption(){
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  ctx.font = '400 22px ' + FF;
+  ctx.fillStyle = 'rgba(128,152,196,0.55)';
+  ctx.fillText('每颗球经过 12 次左右随机 · 落点服从二项分布', CX, 1408);
+  ctx.textAlign = 'left';
+}
+
+/* ---------------- 主渲染 ---------------- */
+function render(t){
+  ctx.clearRect(0, 0, W, H);
+
+  drawBG();
+
+  let settled = 0;
+  for (let i = 0; i < balls.length; i++){
+    if (t >= balls[i].landT) settled++;
+  }
+
+  drawHeader(settled);
+  drawHopper();
+  drawBoard();
+
+  const c = buildCurve(settled);
+  if (c){
+    const g = ctx.createLinearGradient(0, SLOT_FLOOR - c.amp, 0, SLOT_FLOOR);
+    g.addColorStop(0, 'rgba(255,59,92,0.20)');
+    g.addColorStop(1, 'rgba(255,59,92,0.02)');
+    ctx.fillStyle = g;
+    ctx.fill(c.fill);
+  }
+
+  drawBalls(t);
+
+  if (c){
+    ctx.save();
+    ctx.strokeStyle = '#ff3b5c';
+    ctx.lineWidth = 3.5;
+    ctx.lineJoin = 'round';
+    ctx.shadowColor = 'rgba(255,59,92,0.85)';
+    ctx.shadowBlur = 16;
+    ctx.stroke(c.stroke);
+    ctx.restore();
+  }
+
+  drawCaption();
+}
+
+/* ---------------- 对外接口 ---------------- */
+window.DUR = 10;
+
+window.seek = async function(t){
+  if (typeof t !== 'number' || !isFinite(t)) t = 0;
+  if (t < 0) t = 0;
+  if (t > window.DUR) t = window.DUR;
+  render(t);
+};
+
+render(0);
+window.READY = true;
+
+})();
+</script>
+</body>
+</html>
+```

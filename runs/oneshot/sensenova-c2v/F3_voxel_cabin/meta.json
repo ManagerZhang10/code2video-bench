@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "F3_voxel_cabin",
+ "ok": true,
+ "usage": {
+  "input_tokens": 662,
+  "output_tokens": 13472,
+  "reasoning_tokens": 9759,
+  "secs": 2249.1
+ },
+ "html_chars": 9245,
+ "wall_s": 2249.1
+}

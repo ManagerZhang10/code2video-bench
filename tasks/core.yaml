@@ -1,0 +1,220 @@
+# Code2Video Bench — core tasks (license: CC BY 4.0, see tasks/LICENSE.md)
+# Every task is a single shot of at most 10 seconds that explains one idea. Prompts are in Chinese.
+# axis:
+#   A  Structure diagrams
+#   B  Math concepts
+#   C  Physics simulation
+#   D  Optics & rendering
+#   E  3D mechanisms
+#   F  3D scenes
+#   G  Crowds & particles
+#   H  Typography & characters
+tasks:
+- id: B1_fourier_cat
+  axis: B
+  title: 傅里叶级数
+  title_en: Fourier series (epicycle cat)
+  subtitle: 圆越多，画得越像
+  dur: 10
+  source: inspired by a Xiaohongshu community demo
+  prompt: 用首尾相接、各自旋转的圆（本轮 epicycles）画一只猫的轮廓线。依次用 2、16、128 个圆各画一遍，圆的数量在画面下方显示。2 个圆时只是椭圆，128 个圆时猫的耳朵和尾巴清晰闭合。
+  checks:
+  - 旋转圆链可见
+  - 圆数 2→16→128 递增且有数字
+  - 圆越多轮廓越像猫
+  - 最终轮廓闭合
+- id: B2_mobius
+  axis: B
+  title: 莫比乌斯带
+  title_en: Möbius strip
+  subtitle: 只有一个面，走两圈才回到原处
+  dur: 10
+  source: inspired by a Xiaohongshu community demo
+  prompt: 一条三维莫比乌斯带缓慢旋转，柔和的淡紫色光照。一个发光小点沿带子中线前进，留下橙色轨迹；走完第一圈时它来到了出发点的「背面」，第二圈结束才回到起点，此时出现「2 圈」字样。
+  checks:
+  - 莫比乌斯带几何正确（只有一个面）
+  - 小点沿中线移动留下轨迹
+  - 第一圈结束在背面
+  - 两圈后回到起点
+- id: C1_double_pendulum
+  axis: C
+  title: 混沌双摆
+  title_en: Chaotic double pendulum
+  subtitle: 起点只差 0.34°，轨迹很快分开
+  dur: 10
+  source: inspired by a Xiaohongshu community demo
+  prompt: 两套双摆共用同一个悬挂点，初始角度只差 0.34°，分别用橙色和青色，末端拖着彩色尾迹。前 3 秒几乎完全重合，之后迅速分叉成完全不同的轨迹。用真实的数值积分（RK4）。
+  checks:
+  - 两套双摆同屏同悬点
+  - 开头重合
+  - 数秒后明显分叉
+  - 运动符合重力摆动
+- id: C2_wave_interference
+  axis: C
+  title: 双波源干涉
+  title_en: Two-source interference
+  subtitle: 峰峰相遇加强，峰谷相遇抵消
+  dur: 10
+  source: inspired by a Xiaohongshu community demo
+  prompt: 3D 水面（着色器渲染，有高光和反射），两个点波源先后开始振动，圆形波纹扩散相遇后形成稳定的干涉条纹：加强带波峰更高，抵消带几乎平静。镜头略俯视。
+  checks:
+  - 两个波源
+  - 圆形波纹扩散
+  - 稳定的加强/抵消条纹
+  - 水面有光照质感
+- id: D1_prism
+  axis: D
+  title: 棱镜色散
+  title_en: Prism dispersion
+  subtitle: 每种颜色偏折不同，白光被拆开
+  dur: 8
+  source: inspired by a Xiaohongshu community demo
+  prompt: 深紫色背景，一束白光从左上射入一个玻璃三棱镜，在棱镜内折射，出射时散开成彩虹光带。颜色顺序必须物理正确：红光偏折最小、紫光偏折最大。棱镜有玻璃质感和内部反光。
+  checks:
+  - 白光入射
+  - 出射光散开成光谱
+  - 红光偏折最小紫光最大
+  - 棱镜有玻璃质感
+- id: D2_raytrace_spheres
+  axis: D
+  title: 光线追踪
+  title_en: Ray-traced spheres
+  subtitle: 反射、折射与焦散
+  dur: 10
+  source: inspired by a Bilibili model review (karminski)
+  prompt: 棋盘格地面上放一个玻璃球和一个镜面金属球，一盏面光源。镜头环绕两球缓慢转半圈。要看得出：金属球反射出周围环境和玻璃球；玻璃球里看到倒置折射的背景；玻璃球下方地面有聚焦的亮斑（焦散）和软阴影。
+  checks:
+  - 金属球镜面反射
+  - 玻璃球折射倒像
+  - 地面焦散亮斑
+  - 软阴影与镜头环绕
+- id: D3_moon_phase
+  axis: D
+  title: 月相
+  title_en: Moon phases
+  subtitle: 月亮不变，变的是我们看它的角度
+  dur: 10
+  source: original
+  prompt: 左半屏俯视：太阳光从左侧照来，月球绕地球转一圈，始终一半被照亮。右半屏是从地球看到的月亮，实时显示对应月相：新月、上弦、满月、下弦。两边同步，月相名称随之更新。
+  checks:
+  - 俯视图中月球总是向阳面亮
+  - 右侧月相与位置对应正确
+  - 新月/满月位置正确
+  - 两画面同步
+- id: E1_crank_slider
+  axis: E
+  title: 曲柄连杆
+  title_en: Crank-slider mechanism
+  subtitle: 飞轮转一圈，滑块往返一次
+  dur: 8
+  source: inspired by a Xiaohongshu community demo
+  prompt: 3D 金属材质的曲柄滑块机构：红褐色飞轮带一根曲柄，连杆连接竖直导轨里的滑块。飞轮匀速转动，滑块上下往复。连杆长度必须保持不变，铰接点不能脱开。浅色背景、柔和阴影。
+  checks:
+  - 飞轮、连杆、滑块、导轨齐全
+  - 连杆长度恒定铰接不脱开
+  - 转一圈滑块往返一次
+  - 金属材质与阴影
+- id: E3_hdd_exploded
+  axis: E
+  title: 爆炸视图
+  title_en: Hard drive exploded view
+  subtitle: 机械硬盘的每一层
+  dur: 10
+  source: inspired by a Bilibili model review (karminski)
+  prompt: 一台 3.5 英寸机械硬盘 3D 模型。先完整展示，然后沿竖直方向爆炸分离：顶盖、盘片（2 张）、主轴电机、磁头臂与音圈电机、底座、电路板，每层旁边出现细线标注名称；最后各层严丝合缝地合回去。
+  checks:
+  - 至少 6 个零件层
+  - 分离方向一致无穿模
+  - 每层有名称标注
+  - 能准确合回原位
+- id: F1_volcano
+  axis: F
+  title: 火山喷发
+  title_en: Volcano eruption
+  subtitle: 岩浆、火山灰与烟雾
+  dur: 10
+  source: inspired by a Bilibili model review (karminski)
+  prompt: 黄昏下的 3D 火山，火山口发出橙色辉光，开始喷发：发光的岩浆粒子抛射后受重力落下，火山灰形成翻滚上升的体积烟柱，烟柱底部被岩浆照亮成橙色。镜头缓慢推近。
+  checks:
+  - 3D 火山地形
+  - 岩浆粒子抛射下落
+  - 体积烟柱翻滚上升
+  - 烟雾被岩浆照亮
+- id: F2_block_tower
+  axis: F
+  title: 积木倒塌
+  title_en: Block tower collapse
+  subtitle: 一颗发光球撞倒整座塔
+  dur: 8
+  source: inspired by a Bilibili model review (karminski)
+  prompt: 黑白棋盘格地面上一座由几十块黑白木块搭成的塔，一颗发光的白球滚来撞上塔底，木块按刚体物理倒塌散落。发光球照亮周围木块，每块都有正确的投影。
+  checks:
+  - 木块塔结构
+  - 刚体碰撞倒塌合理
+  - 发光球是光源照亮周围
+  - 阴影正确
+- id: G1_fish_school
+  axis: G
+  title: 鱼群涌现
+  title_en: Fish schooling
+  subtitle: 没有领头鱼，也能一起转向
+  dur: 10
+  source: inspired by a Xiaohongshu community demo
+  prompt: 深青色海水，至少 300 条鱼组成的 boids 鱼群（分离、对齐、聚合三条规则），中途遇到一块黑色礁石，鱼群分流绕开后重新聚拢转向。有水下光线和焦散斑纹。
+  checks:
+  - ≥300 条鱼
+  - 群体整体转向
+  - 绕开礁石后汇合
+  - 水下光影
+- id: G2_elephant_toothpaste
+  axis: G
+  title: 大象牙膏
+  title_en: Elephant toothpaste
+  subtitle: 催化分解，泡沫喷涌
+  dur: 8
+  source: inspired by a Bilibili model review (karminski)
+  prompt: 粉紫渐变背景前放一个锥形瓶，瓶里粉色液体，滴入催化剂后，粉色泡沫粒子从瓶口高速喷出形成泡沫柱，然后受重力下落在瓶周围堆积。泡沫有光泽和体积感。
+  checks:
+  - 锥形瓶与液体
+  - 泡沫从瓶口喷出成柱
+  - 下落堆积
+  - 泡沫有光影
+- id: G3_fireworks
+  axis: G
+  title: 烟花
+  title_en: Fireworks
+  subtitle: 升空、炸开、坠落、熄灭
+  dur: 10
+  source: original
+  prompt: 夜空城市天际线上方，多发烟花依次升空（带尾迹），在高处炸成球形、垂柳形、环形三种花型，火花受重力下坠并逐渐变暗熄灭，炸开瞬间照亮天际线。
+  checks:
+  - 上升尾迹
+  - 至少三种花型
+  - 火花受重力下坠并衰减
+  - 炸开照亮环境
+- id: H1_solar_system
+  axis: H
+  title: 太阳系
+  title_en: Solar system
+  subtitle: 1 秒 = 36.5 天
+  dur: 10
+  source: inspired by KCORES LLM Arena
+  prompt: 俯视略倾斜的太阳系，太阳和八大行星沿椭圆近似圆轨道公转，公转周期比例真实（10 秒内地球正好转一圈，水星转约 4 圈）。每颗行星有标签，左上角日期计数器从第 0 天走到第 365 天。
+  checks:
+  - 八大行星和标签
+  - 地球 10 秒一圈
+  - 内快外慢周期比例正确
+  - 日期计数器
+- id: H2_kinetic_type
+  axis: H
+  title: SIGNAL
+  title_en: Kinetic typography
+  subtitle: 故障风片头
+  dur: 8
+  source: inspired by a Xiaohongshu community demo
+  prompt: 黑底，巨大的白色英文字「SIGNAL」以故障（glitch）效果出现：RGB 通道错位、扫描线、横向切片抖动，伴随噪点转场；中段文字稳定并出现一行小字「code is the camera」，结尾所有效果收束定格。
+  checks:
+  - SIGNAL 清晰可读
+  - RGB 错位与切片抖动
+  - 中段副标题出现
+  - 结尾干净定格

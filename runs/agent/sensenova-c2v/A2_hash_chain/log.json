@@ -1,0 +1,22 @@
+{
+ "task": "A2_hash_chain",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r1",
+ "wall_s": 55.2,
+ "usd": 0,
+ "finished": true,
+ "model": "sensenova-c2v"
+}

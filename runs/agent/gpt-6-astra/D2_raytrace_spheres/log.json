@@ -1,0 +1,29 @@
+{
+ "task": "D2_raytrace_spheres",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "",
+   "usd": 0.170568,
+   "out": 3216,
+   "secs": 40.0
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.057816
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 61.7,
+ "usd": 0.2284,
+ "finished": true,
+ "model": "gpt-6-astra"
+}

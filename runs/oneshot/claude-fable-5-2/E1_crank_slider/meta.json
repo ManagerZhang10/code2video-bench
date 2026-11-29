@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "E1_crank_slider",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 9761,
+  "secs": 107.0
+ },
+ "html_chars": 9235,
+ "wall_s": 107.0
+}

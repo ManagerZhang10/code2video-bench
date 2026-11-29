@@ -1,0 +1,29 @@
+{
+ "task": "D2_raytrace_spheres",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "调整环绕起止角度（70°→-110°）并在两球连线附近抬高镜头，减少玻璃球对金属球的遮挡；金属球改为暖色铬以便与玻璃球区分；压低环境光让软阴影更清晰。",
+   "usd": 0.5544785999999999,
+   "out": 9656,
+   "secs": 79.4
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.2023556
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 93.9,
+ "usd": 0.7568,
+ "finished": true,
+ "model": "claude-fable-5-2"
+}

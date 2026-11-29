@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "A1_self_attention",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 17610,
+  "secs": 194.6
+ },
+ "html_chars": 14968,
+ "wall_s": 194.6
+}

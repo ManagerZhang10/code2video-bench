@@ -1,0 +1,12 @@
+{
+ "model": "claude-opus-5-5",
+ "task": "F2_block_tower",
+ "ok": true,
+ "usage": {
+  "input_tokens": 939,
+  "output_tokens": 7930,
+  "secs": 72.6
+ },
+ "html_chars": 8697,
+ "wall_s": 72.6
+}

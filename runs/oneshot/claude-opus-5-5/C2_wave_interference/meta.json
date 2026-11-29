@@ -1,0 +1,12 @@
+{
+ "model": "claude-opus-5-5",
+ "task": "C2_wave_interference",
+ "ok": true,
+ "usage": {
+  "input_tokens": 946,
+  "output_tokens": 6258,
+  "secs": 58.3
+ },
+ "html_chars": 7879,
+ "wall_s": 58.3
+}

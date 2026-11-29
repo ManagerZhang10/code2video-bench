@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "H2_kinetic_type",
+ "ok": true,
+ "usage": {
+  "input_tokens": 647,
+  "output_tokens": 3179,
+  "reasoning_tokens": 389,
+  "secs": 38.4
+ },
+ "html_chars": 7328,
+ "wall_s": 38.4
+}

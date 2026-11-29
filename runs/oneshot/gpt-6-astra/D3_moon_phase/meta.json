@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "D3_moon_phase",
+ "ok": true,
+ "usage": {
+  "input_tokens": 665,
+  "output_tokens": 2792,
+  "reasoning_tokens": 70,
+  "secs": 48.0
+ },
+ "html_chars": 6539,
+ "wall_s": 48.0
+}

@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "A3_binary_search",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 10263,
+  "secs": 99.8
+ },
+ "html_chars": 12824,
+ "wall_s": 99.8
+}

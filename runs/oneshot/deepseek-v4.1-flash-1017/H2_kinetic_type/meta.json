@@ -1,0 +1,12 @@
+{
+ "model": "deepseek-v4.1-flash-1017",
+ "task": "H2_kinetic_type",
+ "ok": true,
+ "usage": {
+  "input_tokens": 635,
+  "output_tokens": 26538,
+  "secs": 155.7
+ },
+ "html_chars": 12461,
+ "wall_s": 155.7
+}

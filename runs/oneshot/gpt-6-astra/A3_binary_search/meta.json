@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "A3_binary_search",
+ "ok": true,
+ "usage": {
+  "input_tokens": 652,
+  "output_tokens": 2518,
+  "reasoning_tokens": 126,
+  "secs": 39.7
+ },
+ "html_chars": 6842,
+ "wall_s": 39.7
+}

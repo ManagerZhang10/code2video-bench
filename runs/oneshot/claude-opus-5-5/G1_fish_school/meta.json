@@ -1,0 +1,12 @@
+{
+ "model": "claude-opus-5-5",
+ "task": "G1_fish_school",
+ "ok": true,
+ "usage": {
+  "input_tokens": 941,
+  "output_tokens": 9459,
+  "secs": 86.9
+ },
+ "html_chars": 11740,
+ "wall_s": 86.9
+}

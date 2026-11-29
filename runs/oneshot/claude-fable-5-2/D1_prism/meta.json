@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "D1_prism",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 21568,
+  "secs": 231.9
+ },
+ "html_chars": 17189,
+ "wall_s": 231.9
+}

@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "B2_mobius",
+ "ok": true,
+ "usage": {
+  "input_tokens": 672,
+  "output_tokens": 12602,
+  "reasoning_tokens": 9384,
+  "secs": 3947.3
+ },
+ "html_chars": 8829,
+ "wall_s": 3947.4
+}

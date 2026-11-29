@@ -1,0 +1,12 @@
+{
+ "model": "deepseek-v4.1-flash-1017",
+ "task": "D2_raytrace_spheres",
+ "ok": true,
+ "usage": {
+  "input_tokens": 638,
+  "output_tokens": 31550,
+  "secs": 174.8
+ },
+ "html_chars": 11682,
+ "wall_s": 174.8
+}

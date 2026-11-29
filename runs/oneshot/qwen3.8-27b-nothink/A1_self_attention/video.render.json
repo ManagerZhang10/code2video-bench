@@ -1,0 +1,9 @@
+{
+ "ok": false,
+ "errors": [
+  "pageerror: ReferenceError: q is not defined",
+  "not ready: TimeoutError: page.waitForFunction: Timeout 60000ms exceeded."
+ ],
+ "frames": 0,
+ "stage": "ready"
+}

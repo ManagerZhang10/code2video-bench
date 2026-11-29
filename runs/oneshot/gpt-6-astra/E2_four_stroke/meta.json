@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "E2_four_stroke",
+ "ok": true,
+ "usage": {
+  "input_tokens": 688,
+  "output_tokens": 4472,
+  "reasoning_tokens": 170,
+  "secs": 74.5
+ },
+ "html_chars": 11095,
+ "wall_s": 74.5
+}

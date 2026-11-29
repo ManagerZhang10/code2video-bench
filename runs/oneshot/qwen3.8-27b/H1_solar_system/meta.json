@@ -1,0 +1,9 @@
+{
+ "model": "qwen3.8-27b",
+ "task": "H1_solar_system",
+ "ok": false,
+ "usage": {},
+ "html_chars": null,
+ "wall_s": 7200.1,
+ "error": "client timeout after 7200s"
+}

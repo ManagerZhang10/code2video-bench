@@ -1,0 +1,29 @@
+{
+ "task": "G3_fireworks",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "补上收尾两发烟花（垂柳 + 球形），避免 8.7 秒后画面空场；略微降低建筑受光强度，防止整栋楼被染成纯色块。",
+   "usd": 0.5836153999999999,
+   "out": 9866,
+   "secs": 72.7
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.22398079999999998
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 90.3,
+ "usd": 0.8076,
+ "finished": true,
+ "model": "claude-fable-5-2"
+}

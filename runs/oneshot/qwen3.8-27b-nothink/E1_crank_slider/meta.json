@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b-nothink",
+ "task": "E1_crank_slider",
+ "ok": true,
+ "usage": {
+  "input_tokens": 626,
+  "output_tokens": 5062,
+  "reasoning_tokens": 0,
+  "secs": 156.8
+ },
+ "html_chars": 13573,
+ "wall_s": 156.8
+}

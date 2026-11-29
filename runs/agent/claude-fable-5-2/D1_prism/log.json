@@ -1,0 +1,29 @@
+{
+ "task": "D1_prism",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "把「白光／所有颜色叠在一起」标注下移，避免被入射白光束穿过遮挡，其余保持不变。",
+   "usd": 0.6088852,
+   "out": 10341,
+   "secs": 77.0
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.2262516
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 91.3,
+ "usd": 0.8351,
+ "finished": true,
+ "model": "claude-fable-5-2"
+}

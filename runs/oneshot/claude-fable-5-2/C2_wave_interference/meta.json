@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "C2_wave_interference",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 12627,
+  "secs": 134.0
+ },
+ "html_chars": 12414,
+ "wall_s": 134.0
+}

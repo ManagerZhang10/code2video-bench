@@ -1,0 +1,12 @@
+{
+ "model": "deepseek-v4.1-flash-1017",
+ "task": "B2_mobius",
+ "ok": true,
+ "usage": {
+  "input_tokens": 646,
+  "output_tokens": 25903,
+  "secs": 468.4
+ },
+ "html_chars": 8950,
+ "wall_s": 468.5
+}

@@ -1,0 +1,13 @@
+{
+ "model": "sensenova-c2v",
+ "task": "C2_wave_interference",
+ "ok": true,
+ "usage": {
+  "input_tokens": 645,
+  "output_tokens": 8335,
+  "reasoning_tokens": 4588,
+  "secs": 3834.2
+ },
+ "html_chars": 9055,
+ "wall_s": 3834.2
+}

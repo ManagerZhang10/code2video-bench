@@ -1,0 +1,29 @@
+{
+ "task": "A3_binary_search",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "",
+   "usd": 0.03917,
+   "out": 3009,
+   "secs": 36.1
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.013146
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 44.1,
+ "usd": 0.0523,
+ "finished": true,
+ "model": "gpt-6.2-sol"
+}

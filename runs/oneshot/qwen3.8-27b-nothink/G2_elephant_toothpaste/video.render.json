@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "errors": [
+  "seek(3.77): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window",
+  "seek(3.80): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window",
+  "seek(3.83): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window",
+  "seek(3.87): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window",
+  "seek(3.90): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window",
+  "seek(3.93): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window",
+  "seek(3.97): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window",
+  "seek(4.00): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window",
+  "seek(4.03): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window",
+  "seek(4.07): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window",
+  "seek(4.10): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window",
+  "seek(4.13): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window",
+  "seek(4.17): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window",
+  "seek(4.20): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window",
+  "seek(4.23): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window",
+  "seek(4.27): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window",
+  "seek(4.30): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window",
+  "seek(4.33): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window",
+  "seek(4.37): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window",
+  "seek(4.40): Error: page.evaluate: TypeError: Assignment to constant variable.\n    at computeParticle (http://127.0.0.1:53553/index.html:262:13)\n    at seek (http://127.0.0.1:53553/index.html:420:32)\n    at window"
+ ],
+ "frames": 240,
+ "dur": 8,
+ "ms_per_frame": 34
+}

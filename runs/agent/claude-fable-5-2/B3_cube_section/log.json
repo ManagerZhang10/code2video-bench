@@ -1,0 +1,29 @@
+{
+ "task": "B3_cube_section",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "缩小切割平面并把相机拉远、整体下移，避免平面在后段遮挡标题和副标题或贴近左边缘；截面顶点处的小标号在三角形很小时淡出得更干净。",
+   "usd": 0.44351699999999994,
+   "out": 7470,
+   "secs": 60.5
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.1888596
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 81.7,
+ "usd": 0.6324,
+ "finished": true,
+ "model": "claude-fable-5-2"
+}

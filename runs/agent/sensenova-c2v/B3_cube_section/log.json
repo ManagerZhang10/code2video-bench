@@ -1,0 +1,38 @@
+{
+ "task": "B3_cube_section",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "修复了多个严重视觉问题——将相机后移以避免物体撑满画面，修复切割平面位置计算错误（d/3 vs d/sqrt(3)），大幅缩小截面顶点标记点尺寸，缩小切割平面尺寸并降低不透明度，调整整体布局使各元素比例合理。",
+   "usd": 0.0,
+   "out": 15335,
+   "secs": 464.2
+  },
+  {
+   "k": 3,
+   "note": "修复了 PointsMaterial 使用世界单位导致顶点标记变成巨大黄色方块的问题（改为 sizeAttenuation:false 像素模式），增强切割平面可见度，优化截面填充和边框的渲染层次。",
+   "usd": 0.0,
+   "out": 4588,
+   "secs": 134.7
+  },
+  {
+   "k": 4,
+   "note": "修复截面与切割平面的z-fighting问题（添加polygonOffset），区分正六边形（仅中点）与一般六边形的标注，正六边形时高亮金色描边并添加光效，增强整体视觉效果。",
+   "usd": 0.0,
+   "out": 10633,
+   "secs": 2041.4
+  }
+ ],
+ "stop": "time limit",
+ "final": "r4",
+ "wall_s": 2650.7,
+ "usd": 0,
+ "finished": true,
+ "model": "sensenova-c2v"
+}

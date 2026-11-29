@@ -1,0 +1,12 @@
+{
+ "model": "deepseek-v4.1-flash-1017",
+ "task": "B1_fourier_cat",
+ "ok": true,
+ "usage": {
+  "input_tokens": 648,
+  "output_tokens": 29632,
+  "secs": 172.1
+ },
+ "html_chars": 10997,
+ "wall_s": 172.1
+}

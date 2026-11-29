@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "F2_block_tower",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 10764,
+  "secs": 112.8
+ },
+ "html_chars": 9505,
+ "wall_s": 112.8
+}

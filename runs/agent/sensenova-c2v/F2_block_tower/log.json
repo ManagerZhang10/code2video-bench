@@ -1,0 +1,21 @@
+{
+ "task": "F2_block_tower",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "error": "client timeout"
+  }
+ ],
+ "stop": "request failed",
+ "final": "r1",
+ "wall_s": 7252.1,
+ "usd": 0,
+ "finished": true,
+ "model": "sensenova-c2v"
+}

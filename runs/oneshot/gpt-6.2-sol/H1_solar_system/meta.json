@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6.2-sol",
+ "task": "H1_solar_system",
+ "ok": true,
+ "usage": {
+  "input_tokens": 655,
+  "output_tokens": 6303,
+  "reasoning_tokens": 721,
+  "secs": 74.0
+ },
+ "html_chars": 14680,
+ "wall_s": 74.0
+}

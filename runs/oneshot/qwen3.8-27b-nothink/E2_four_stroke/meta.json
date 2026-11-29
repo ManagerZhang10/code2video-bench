@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.8-27b-nothink",
+ "task": "E2_four_stroke",
+ "ok": true,
+ "usage": {
+  "input_tokens": 650,
+  "output_tokens": 7503,
+  "reasoning_tokens": 0,
+  "secs": 231.6
+ },
+ "html_chars": 19182,
+ "wall_s": 231.6
+}

@@ -1,0 +1,29 @@
+{
+ "task": "D1_prism",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "保留按斯涅尔定律计算的光路，让光谱在画框内渐隐，并加强棱镜的透明边缘和内部反光。",
+   "usd": 0.078338,
+   "out": 6232,
+   "secs": 72.4
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.021816
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 86.3,
+ "usd": 0.1002,
+ "finished": true,
+ "model": "gpt-6.2-sol"
+}

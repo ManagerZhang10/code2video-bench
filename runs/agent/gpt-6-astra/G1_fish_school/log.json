@@ -1,0 +1,22 @@
+{
+ "task": "G1_fish_school",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "DONE",
+   "usd": 0.059711999999999994
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r1",
+ "wall_s": 19.1,
+ "usd": 0.0597,
+ "finished": true,
+ "model": "gpt-6-astra"
+}

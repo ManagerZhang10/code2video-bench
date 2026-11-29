@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "A2_hash_chain",
+ "ok": true,
+ "usage": {
+  "input_tokens": 668,
+  "output_tokens": 2625,
+  "reasoning_tokens": 107,
+  "secs": 44.5
+ },
+ "html_chars": 5604,
+ "wall_s": 44.5
+}

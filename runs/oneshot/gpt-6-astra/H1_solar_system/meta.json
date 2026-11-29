@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "H1_solar_system",
+ "ok": true,
+ "usage": {
+  "input_tokens": 655,
+  "output_tokens": 3246,
+  "reasoning_tokens": 80,
+  "secs": 52.0
+ },
+ "html_chars": 8159,
+ "wall_s": 52.0
+}

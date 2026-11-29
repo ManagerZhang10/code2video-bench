@@ -1,0 +1,9 @@
+{
+ "model": "sensenova-c2v",
+ "task": "D1_prism",
+ "ok": false,
+ "usage": {},
+ "html_chars": null,
+ "wall_s": 3599.9,
+ "error": "client timeout after 3600s"
+}

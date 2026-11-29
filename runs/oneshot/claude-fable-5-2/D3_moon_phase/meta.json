@@ -1,0 +1,12 @@
+{
+ "model": "claude-fable-5-2",
+ "task": "D3_moon_phase",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 13898,
+  "secs": 141.3
+ },
+ "html_chars": 16194,
+ "wall_s": 141.3
+}

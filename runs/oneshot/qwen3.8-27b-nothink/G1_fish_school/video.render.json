@@ -1,0 +1,9 @@
+{
+ "ok": false,
+ "errors": [
+  "pageerror: TypeError: Cannot set properties of undefined (setting 'glowMesh')",
+  "not ready: TimeoutError: page.waitForFunction: Timeout 60000ms exceeded."
+ ],
+ "frames": 0,
+ "stage": "ready"
+}

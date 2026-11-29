@@ -1,0 +1,38 @@
+{
+ "task": "G1_fish_school",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "彻底移除错误的 OcclusionEffect 依赖（那是报错原因），god rays 改用纯几何光柱；修复 InstancedMesh 不能挂 Group 的问题，改为合并单 Mesh；重写 boids 为真正的群体领航者模型（无头鱼跟随领航鱼、领航鱼绕礁石），使鱼群整体转向并汇合；重构积分缓存保",
+   "usd": 0.0,
+   "out": 13546,
+   "secs": 452.9
+  },
+  {
+   "k": 3,
+   "note": "修复 `initPosBase`/`initVelBase` 未在 initSim 后赋值导致 seek 崩溃（所有帧空白）；改为在 initSim 里直接保存基线并在 init 末尾预积分全部缓存，使 seek 直接取缓存帧，彻底消除重复积分与 undefined 问题；同时把礁石避让改为绕礁石上",
+   "usd": 0.0,
+   "out": 6674,
+   "secs": 228.9
+  },
+  {
+   "k": 4,
+   "note": "重写仿真为确定性双通道绕行路径（领航鱼带偏置通道，鱼群分两股绕礁石上下再汇合），把礁石移到画面正中、加大礁石与鱼群规模与颜色、把 god rays 改为从画面上方斜射的明亮光柱并加入鱼群发光，修复之前鱼群太小且几乎不可见、礁石居中不明显、汇合/绕避不清晰的问题。",
+   "usd": 0.0,
+   "out": 6778,
+   "secs": 222.7
+  }
+ ],
+ "stop": "time limit",
+ "final": "r4",
+ "wall_s": 963.7,
+ "usd": 0,
+ "finished": true,
+ "model": "qwen3.8-27b-nothink"
+}

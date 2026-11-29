@@ -1,0 +1,13 @@
+{
+ "model": "gpt-6-astra",
+ "task": "F3_voxel_cabin",
+ "ok": true,
+ "usage": {
+  "input_tokens": 666,
+  "output_tokens": 3624,
+  "reasoning_tokens": 173,
+  "secs": 61.6
+ },
+ "html_chars": 8591,
+ "wall_s": 61.6
+}
