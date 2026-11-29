@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the two comparison pages from runs/: site/index.html (one-shot) and site/agent.html (agentic).
+"""Build the two comparison pages from runs/: docs/index.html (one-shot) and docs/agent.html (agentic).
 
-Videos are the 540x720 previews made by bench/render.sh under site/videos/<tier>/<model>/<task>.{mp4,jpg}.
+Videos are the 540x720 previews made by bench/render.sh under docs/videos/<tier>/<model>/<task>.{mp4,jpg}.
 usage: python3 bench/build_site.py
 """
 import html, json
@@ -9,7 +9,7 @@ import html, json
 import client
 from prompts import ROOT, load_tasks
 
-SITE = ROOT / "site"
+SITE = ROOT / "docs"
 AXIS = {"A": "Structure diagrams", "B": "Math concepts", "C": "Physics simulation", "D": "Optics & rendering",
         "E": "3D mechanisms", "F": "3D scenes", "G": "Crowds & particles", "H": "Typography & characters"}
 STOP = {"model said DONE": "said DONE", "time limit": "hit 15 min", "round limit": "hit 8 rounds",

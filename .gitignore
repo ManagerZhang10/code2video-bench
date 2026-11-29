@@ -10,7 +10,6 @@ bench/models.local.yaml
 runs/**/*.mp4
 runs/**/fb/
 runs/**/render.log
-site/videos/
 node_modules/
 bench/node_modules/
 __pycache__/

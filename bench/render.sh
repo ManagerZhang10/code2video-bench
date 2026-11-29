@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Render every one-shot answer and every agentic final that has no up-to-date render yet,
-# then make 540x720 previews + posters under site/ and rebuild the two pages.
+# then make 540x720 previews + posters under docs/ and rebuild the two pages.
 # usage: bench/render.sh [parallel=4]
 set -u; cd "$(dirname "$0")/.."; J=${1:-4}
 render() {
   d=$1; rel=${d#runs/}; tier=${rel%%/*}; rest=${rel#*/}; m=${rest%%/*}; t=$(echo "$rest" | cut -d/ -f2)
-  out=site/videos/$tier/$m
+  out=docs/videos/$tier/$m
   perl -e 'alarm 300; exec @ARGV' node bench/render.mjs "$d" "$d/video.mp4" > "$d/render.log" 2>&1
   [ -f "$d/video.render.json" ] && [ "$d/video.render.json" -nt "$d/index.html" ] || echo '{"ok": false, "errors": ["render timeout/crash"]}' > "$d/video.render.json"
   mkdir -p "$out"; rm -f "$out/$t.mp4" "$out/$t.jpg"
