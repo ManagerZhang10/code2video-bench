@@ -1,0 +1,28 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "F1_volcano",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "大幅压低泛光与过曝，收束岩浆抛射速度并加入弯曲抛物线尾迹使重力下落弧线清晰可辨，重构不循环上升的深灰黑翻滚花椰菜状 3D 体积烟柱并强化烟柱底部橙色岩浆照亮与上部深色火山灰对比，同时消除地平线断层条纹并避开左上角标题区。",
+   "usd": 0.0,
+   "out": 41289,
+   "secs": 493.0
+  },
+  {
+   "k": 3,
+   "error": "time limit reached during round"
+  }
+ ],
+ "stop": "time limit",
+ "final": "r2",
+ "wall_s": 1302.7,
+ "usd": 0,
+ "finished": true
+}

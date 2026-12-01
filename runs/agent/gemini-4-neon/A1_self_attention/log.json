@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-neon",
+ "task": "A1_self_attention",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "修复 Value 汇入光束穿过 it 下方权重数字与 V 芯片的遮挡问题，改为弧线末端汇聚箭头与底部吸收光晕，并优化底部语义更新总结条的水平排版间距。",
+   "usd": 0.0,
+   "out": 17858,
+   "secs": 164.5
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 192.8,
+ "usd": 0,
+ "finished": true
+}

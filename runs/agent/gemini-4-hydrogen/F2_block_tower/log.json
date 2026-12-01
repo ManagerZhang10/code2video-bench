@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "F2_block_tower",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "大幅提高发光球质量与初速度并降低积木摩擦与弹性，使球体撞穿塔基后整座积木塔按刚体物理真实倒塌散落；同时调整机位与焦距，避免塔顶裁切及与左上角标题重叠，并扩大阴影覆盖范围、增强发光球点光源照明对比。",
+   "usd": 0.0,
+   "out": 8084,
+   "secs": 61.4
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 89.9,
+ "usd": 0,
+ "finished": true
+}

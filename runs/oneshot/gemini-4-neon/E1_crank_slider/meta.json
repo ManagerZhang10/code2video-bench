@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "E1_crank_slider",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15938,
+  "output_tokens": 20146,
+  "reasoning_tokens": 9149,
+  "secs": 172.0
+ },
+ "usd": 0.0,
+ "html_chars": 28059,
+ "wall_s": 172.0
+}

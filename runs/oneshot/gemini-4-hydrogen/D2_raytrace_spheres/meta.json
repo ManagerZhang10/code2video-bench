@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "D2_raytrace_spheres",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16633,
+  "output_tokens": 15204,
+  "reasoning_tokens": 6949,
+  "secs": 99.2
+ },
+ "usd": 0.0,
+ "html_chars": 20583,
+ "wall_s": 99.2
+}

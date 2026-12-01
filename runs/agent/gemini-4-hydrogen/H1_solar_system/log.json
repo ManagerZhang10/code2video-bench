@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "H1_solar_system",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "为八大行星标签增加确定性碰撞避让与自适应引导线，并微调内行星轨道间距，消除第 6 帧内行星靠近时标签挤碰的问题。",
+   "usd": 0.0,
+   "out": 9846,
+   "secs": 71.7
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 91.5,
+ "usd": 0,
+ "finished": true
+}

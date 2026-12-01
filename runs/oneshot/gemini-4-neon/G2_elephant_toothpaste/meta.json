@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "G2_elephant_toothpaste",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15909,
+  "output_tokens": 23453,
+  "reasoning_tokens": 6902,
+  "secs": 192.7
+ },
+ "usd": 0.0,
+ "html_chars": 39104,
+ "wall_s": 192.7
+}

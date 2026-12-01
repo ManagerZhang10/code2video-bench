@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "G2_elephant_toothpaste",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "降低喷射初速并收紧上升柱体、增加顶部伞状外扩与柔和奶油粉高光球体，解决泡沫柱顶部裁切及遮挡左上角标题的问题，同时增强泡沫的体积感与堆积层次。",
+   "usd": 0.0,
+   "out": 12249,
+   "secs": 90.2
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 111.2,
+ "usd": 0,
+ "finished": true
+}

@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "C2_wave_interference",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15905,
+  "output_tokens": 15047,
+  "reasoning_tokens": 7393,
+  "secs": 130.0
+ },
+ "usd": 0.0,
+ "html_chars": 18195,
+ "wall_s": 130.0
+}

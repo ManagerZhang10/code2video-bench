@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "G3_fireworks",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15918,
+  "output_tokens": 21163,
+  "reasoning_tokens": 4787,
+  "secs": 179.3
+ },
+ "usd": 0.0,
+ "html_chars": 41182,
+ "wall_s": 179.3
+}

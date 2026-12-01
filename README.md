@@ -48,6 +48,7 @@ into an MP4, so all models' videos for a task are directly comparable. Two tiers
 | 22 | **Solar system**<br>太阳系 | Eight planets orbit with true period ratios; Earth makes one lap in 10 s while a day counter runs 0–365. 10s | <a href="https://managerzhang10.github.io/code2video-bench/agent.html#H1_solar_system"><img src="docs/strips/H1_solar_system.gif" width="420"></a> |
 | 23 | **Kinetic typography**<br>SIGNAL | "SIGNAL" appears with RGB-split glitch effects, settles, shows "code is the camera", and freezes. 8s | <a href="https://managerzhang10.github.io/code2video-bench/agent.html#H2_kinetic_type"><img src="docs/strips/H2_kinetic_type.gif" width="420"></a> |
 | 24 | **Pixel-art wizard**<br>像素巫师 ᴺᶜ | A pixel-art wizard charges, casts a fireball at a training post, and returns to idle, with no anti-aliased edges. 8s | <a href="https://managerzhang10.github.io/code2video-bench/agent.html#H3_pixel_wizard"><img src="docs/strips/H3_pixel_wizard.gif" width="420"></a> |
+| 25 | **Pelican riding a bicycle**<br>鹈鹕骑自行车 | A pelican with its signature pouch pedals a complete bicycle along a sunny coastal road with parallax scenery. 8s | <a href="https://managerzhang10.github.io/code2video-bench/agent.html#H4_pelican_bicycle">view videos →</a> |
 
 Strip order: SenseNova · Qwen3.8-27B (no thinking) · DeepSeek V4.1 Flash · GPT-6.2 · GPT-6 Astra · Opus 5.5 · Fable 5.2. A grey tile means that model's final page failed to render. Click a strip to open the full-size videos. ᴺᶜ = adapted from VibeVideoBench, CC BY-NC-SA 4.0.
 
@@ -63,6 +64,9 @@ Strip order: SenseNova · Qwen3.8-27B (no thinking) · DeepSeek V4.1 Flash · GP
 | GPT-6 Astra | 24 / 24 | 24 / 24 | 9 | 24 |
 | Claude Opus 5.5 | 24 / 24 | 24 / 24 | 21 | 24 |
 | Claude Fable 5.2 | 24 / 24 | 24 / 24 | 17 | 24 |
+| Gemini 4 Carbon (Medium) | 16 / 25 | 16 / 25 | 15 | 11 |
+| Gemini 4 Neon (Medium) | 25 / 25 | 25 / 25 | 23 | 23 |
+| Gemini 4 Hydrogen (Medium) | 25 / 25 | 25 / 25 | 20 | 25 |
 
 "Renders" means the page loaded, became ready and produced every frame; it is not a quality score yet. A VLM judge
 plus human review against each task's checklist is the next step. Reasoning settings are each provider's default, one

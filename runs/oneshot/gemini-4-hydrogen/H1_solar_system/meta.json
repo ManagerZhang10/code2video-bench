@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "H1_solar_system",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2841,
+  "output_tokens": 10121,
+  "reasoning_tokens": 2887,
+  "secs": 71.9
+ },
+ "usd": 0.0,
+ "html_chars": 17476,
+ "wall_s": 71.9
+}

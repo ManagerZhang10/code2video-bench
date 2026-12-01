@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "A3_binary_search",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16540,
+  "output_tokens": 11258,
+  "reasoning_tokens": 3300,
+  "secs": 84.9
+ },
+ "usd": 0.0,
+ "html_chars": 21408,
+ "wall_s": 84.9
+}

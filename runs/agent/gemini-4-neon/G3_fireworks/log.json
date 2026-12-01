@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-neon",
+ "task": "G3_fireworks",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "大幅增强烟花炸开对城市天际线建筑立面、屋顶轮廓线及水面的动态照亮效果，放大并优化球形/垂柳形/环形三种花型与上升尾迹质感，并改用纯 Path2D 裁剪渲染确保重复 seek 画面完全一致。",
+   "usd": 0.0,
+   "out": 23578,
+   "secs": 225.7
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 259.3,
+ "usd": 0,
+ "finished": true
+}

@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "H2_kinetic_type",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15900,
+  "output_tokens": 12382,
+  "reasoning_tokens": 4479,
+  "secs": 156.8
+ },
+ "usd": 0.0,
+ "html_chars": 19798,
+ "wall_s": 156.8
+}

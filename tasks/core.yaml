@@ -218,3 +218,16 @@ tasks:
   - RGB 错位与切片抖动
   - 中段副标题出现
   - 结尾干净定格
+- id: H4_pelican_bicycle
+  axis: H
+  title: 鹈鹕骑自行车
+  title_en: Pelican riding a bicycle
+  subtitle: 脚蹬踏板，沿路骑行
+  dur: 8
+  source: inspired by Simon Willison's pelican-on-a-bicycle benchmark
+  prompt: 阳光晴朗的滨海公路旁，一只比例自然、带标志性大喉囊的鹈鹕骑着一辆结构完整的自行车（双轮、车架、车把、脚踏链条）向右匀速骑行。它的双脚踩在旋转的踏板上带动后轮转动，车身有轻微颠簸，背景的棕榈树、栏杆和云朵按视差向左平滑滚动，海面波光粼粼。
+  checks:
+  - 鹈鹕特征明确（长喙与大喉囊）
+  - 自行车结构完整（车架/双轮/车把/踏板）
+  - 双脚蹬踏板与车轮同步转动
+  - 背景视差滚动营造前进感

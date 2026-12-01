@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "G3_fireworks",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16625,
+  "output_tokens": 13164,
+  "reasoning_tokens": 2747,
+  "secs": 88.5
+ },
+ "usd": 0.0,
+ "html_chars": 28980,
+ "wall_s": 88.5
+}

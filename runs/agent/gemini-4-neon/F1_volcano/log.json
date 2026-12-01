@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-neon",
+ "task": "F1_volcano",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "大幅压低泛光阈值与强度并收紧火山口光晕，消除喷发后中上部过曝泛白；将烟柱改为高对比深灰火山灰体积云并限制底部橙红岩浆照亮不泛白且略向右飘避开左上角标题；缩小并拉细岩浆粒子、增加抛物线拖尾与更宽的抛射弧线，使重力下落轨迹清晰锐利。",
+   "usd": 0.0,
+   "out": 21481,
+   "secs": 199.3
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 231.4,
+ "usd": 0,
+ "finished": true
+}

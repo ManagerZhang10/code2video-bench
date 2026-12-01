@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "A1_self_attention",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16673,
+  "output_tokens": 15339,
+  "reasoning_tokens": 5322,
+  "secs": 104.7
+ },
+ "usd": 0.0,
+ "html_chars": 24060,
+ "wall_s": 104.7
+}

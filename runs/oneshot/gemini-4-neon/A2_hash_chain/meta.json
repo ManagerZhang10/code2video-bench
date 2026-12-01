@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "A2_hash_chain",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15931,
+  "output_tokens": 21141,
+  "reasoning_tokens": 7117,
+  "secs": 188.5
+ },
+ "usd": 0.0,
+ "html_chars": 36196,
+ "wall_s": 188.5
+}

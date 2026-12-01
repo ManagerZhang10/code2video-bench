@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-neon",
+ "task": "E2_four_stroke",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "拉远镜头并居中构图使发动机完整处于标题与底部仪表之间无遮挡，修正压缩与做功阶段的过曝发白以呈现饱和的蓝色混合气、清晰火花塞电弧与橙红色燃烧火焰，并校准六处机械结构标注引线。",
+   "usd": 0.0,
+   "out": 26725,
+   "secs": 229.2
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 270.0,
+ "usd": 0,
+ "finished": true
+}

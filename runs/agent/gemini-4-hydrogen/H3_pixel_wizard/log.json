@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "H3_pixel_wizard",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "丰富中景城堡剪影与像素云层/火炬等氛围细节，增强施法蓄力光环、命中爆裂火花与木桩受击烟尘及回弹动画，提升整体构图饱满度与动作表现力。",
+   "usd": 0.0,
+   "out": 11756,
+   "secs": 83.0
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 102.2,
+ "usd": 0,
+ "finished": true
+}

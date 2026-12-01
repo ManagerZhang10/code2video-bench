@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "E3_hdd_exploded",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "调整爆炸展开的相机俯角与视点高度以彻底避开左上角标题遮挡，居中并收紧首尾合拢态的构图防止边缘裁切，提亮盘片环境反射并加快标注文案淡入速度与字号清晰度。",
+   "usd": 0.0,
+   "out": 15617,
+   "secs": 114.1
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 142.1,
+ "usd": 0,
+ "finished": true
+}

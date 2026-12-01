@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "B2_mobius",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15836,
+  "output_tokens": 21531,
+  "reasoning_tokens": 10508,
+  "secs": 197.2
+ },
+ "usd": 0.0,
+ "html_chars": 29672,
+ "wall_s": 197.2
+}

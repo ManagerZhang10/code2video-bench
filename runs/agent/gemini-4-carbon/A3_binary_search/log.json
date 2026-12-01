@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "A3_binary_search",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "修复重复 seek 时样式未重置导致的不一致，消除折半记录文字换行与底部指针重叠，并严格同步 4 步中 lo/mid/hi 指针移动与比较状态。",
+   "usd": 0.0,
+   "out": 26825,
+   "secs": 280.6
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 338.6,
+ "usd": 0,
+ "finished": true
+}

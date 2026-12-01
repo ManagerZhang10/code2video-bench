@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "B3_cube_section",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16630,
+  "output_tokens": 12271,
+  "reasoning_tokens": 4654,
+  "secs": 88.9
+ },
+ "usd": 0.0,
+ "html_chars": 19992,
+ "wall_s": 88.9
+}

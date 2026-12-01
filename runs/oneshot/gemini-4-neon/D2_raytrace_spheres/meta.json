@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "D2_raytrace_spheres",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15925,
+  "output_tokens": 23242,
+  "reasoning_tokens": 13554,
+  "secs": 200.9
+ },
+ "usd": 0.0,
+ "html_chars": 23720,
+ "wall_s": 200.9
+}

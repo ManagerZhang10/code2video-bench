@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "A2_hash_chain",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15934,
+  "output_tokens": 30093,
+  "reasoning_tokens": 16796,
+  "secs": 384.6
+ },
+ "usd": 0.0,
+ "html_chars": 33149,
+ "wall_s": 384.6
+}

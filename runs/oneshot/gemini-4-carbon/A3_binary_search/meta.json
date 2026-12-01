@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "A3_binary_search",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15829,
+  "output_tokens": 25654,
+  "reasoning_tokens": 12793,
+  "secs": 304.7
+ },
+ "usd": 0.0,
+ "html_chars": 31978,
+ "wall_s": 304.7
+}

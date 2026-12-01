@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "H3_pixel_wizard",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15942,
+  "output_tokens": 26601,
+  "reasoning_tokens": 7379,
+  "secs": 223.1
+ },
+ "usd": 0.0,
+ "html_chars": 45032,
+ "wall_s": 223.1
+}

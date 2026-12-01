@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "A3_binary_search",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15839,
+  "output_tokens": 18550,
+  "reasoning_tokens": 5212,
+  "secs": 184.1
+ },
+ "usd": 0.0,
+ "html_chars": 33043,
+ "wall_s": 184.1
+}

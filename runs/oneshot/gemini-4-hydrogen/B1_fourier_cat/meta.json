@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "B1_fourier_cat",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16643,
+  "output_tokens": 11159,
+  "reasoning_tokens": 4324,
+  "secs": 73.7
+ },
+ "usd": 0.0,
+ "html_chars": 16011,
+ "wall_s": 73.7
+}

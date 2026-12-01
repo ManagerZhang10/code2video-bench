@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "H2_kinetic_type",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15914,
+  "output_tokens": 13743,
+  "reasoning_tokens": 4176,
+  "secs": 121.5
+ },
+ "usd": 0.0,
+ "html_chars": 24084,
+ "wall_s": 121.5
+}

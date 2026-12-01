@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "B1_fourier_cat",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15935,
+  "output_tokens": 19081,
+  "reasoning_tokens": 10214,
+  "secs": 175.3
+ },
+ "usd": 0.0,
+ "html_chars": 21606,
+ "wall_s": 175.3
+}

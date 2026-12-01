@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "H3_pixel_wizard",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15934,
+  "output_tokens": 34862,
+  "reasoning_tokens": 14999,
+  "secs": 530.3
+ },
+ "usd": 0.0,
+ "html_chars": 47465,
+ "wall_s": 530.3
+}

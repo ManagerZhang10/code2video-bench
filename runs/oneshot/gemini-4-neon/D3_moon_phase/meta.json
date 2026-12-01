@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "D3_moon_phase",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15924,
+  "output_tokens": 21180,
+  "reasoning_tokens": 6171,
+  "secs": 175.6
+ },
+ "usd": 0.0,
+ "html_chars": 36305,
+ "wall_s": 175.6
+}

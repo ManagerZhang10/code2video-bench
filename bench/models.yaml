@@ -47,3 +47,15 @@ models:
     label: Claude Fable 5.2
     provider: claude-cli      # Claude Code print mode with its default settings; no output cap
     model: claude-fable-5-2
+  gemini-4-carbon:
+    label: Gemini 4 Carbon (Medium)
+    provider: agy-cli         # Antigravity CLI print mode, default medium effort
+    model: "Gemini 4 Carbon (Medium)"
+  gemini-4-neon:
+    label: Gemini 4 Neon (Medium)
+    provider: agy-cli
+    model: "Gemini 4 Neon (Medium)"
+  gemini-4-hydrogen:
+    label: Gemini 4 Hydrogen (Medium)
+    provider: agy-cli
+    model: "Gemini 4 Hydrogen (Medium)"

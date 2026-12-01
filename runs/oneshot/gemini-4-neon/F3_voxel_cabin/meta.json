@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "F3_voxel_cabin",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15930,
+  "output_tokens": 19679,
+  "reasoning_tokens": 7562,
+  "secs": 184.2
+ },
+ "usd": 0.0,
+ "html_chars": 27989,
+ "wall_s": 184.2
+}

@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-neon",
+ "task": "D3_moon_phase",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "修复俯视图中「地球」标签与 90° 视线箭头重叠的问题，增强左侧平行太阳光线与四象限标注对比度，并加入地球观测视角锥体和微弱地照光以提升画面清晰度。",
+   "usd": 0.0,
+   "out": 19176,
+   "secs": 417.3
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 453.8,
+ "usd": 0,
+ "finished": true
+}

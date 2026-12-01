@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-neon",
+ "task": "H2_kinetic_type",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "收窄主标题字宽并限制切片与 RGB 最大水平偏移以消除 0.67s 左边缘裁切，同时增强故障段的 CRT 扫描线质感、噪点转场可见度并微调副标题光标间距。",
+   "usd": 0.0,
+   "out": 12310,
+   "secs": 112.9
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 145.3,
+ "usd": 0,
+ "finished": true
+}

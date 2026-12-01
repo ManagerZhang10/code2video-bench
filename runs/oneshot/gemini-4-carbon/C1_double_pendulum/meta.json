@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "C1_double_pendulum",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15820,
+  "output_tokens": 31655,
+  "reasoning_tokens": 18246,
+  "secs": 368.1
+ },
+ "usd": 0.0,
+ "html_chars": 30941,
+ "wall_s": 368.1
+}

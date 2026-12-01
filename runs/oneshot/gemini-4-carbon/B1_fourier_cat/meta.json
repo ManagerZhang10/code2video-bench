@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "B1_fourier_cat",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15934,
+  "output_tokens": 37507,
+  "reasoning_tokens": 26192,
+  "secs": 472.7
+ },
+ "usd": 0.0,
+ "html_chars": 27120,
+ "wall_s": 472.8
+}

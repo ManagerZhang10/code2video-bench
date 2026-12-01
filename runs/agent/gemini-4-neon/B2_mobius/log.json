@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-neon",
+ "task": "B2_mobius",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "调整莫比乌斯带尺寸与三维倾角消除左右裁切并凸显 180° 扭转，将起点移至前景斜切面使正面起点与第一圈背面红橙光点同时清晰可见，同时加入穿面透光层与更饱满的橙色轨迹。",
+   "usd": 0.0,
+   "out": 21316,
+   "secs": 199.2
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 243.0,
+ "usd": 0,
+ "finished": true
+}

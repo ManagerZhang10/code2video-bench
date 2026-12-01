@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "A2_hash_chain",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16646,
+  "output_tokens": 13325,
+  "reasoning_tokens": 3821,
+  "secs": 91.2
+ },
+ "usd": 0.0,
+ "html_chars": 25928,
+ "wall_s": 91.2
+}

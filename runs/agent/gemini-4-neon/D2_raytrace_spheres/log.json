@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-neon",
+ "task": "D2_raytrace_spheres",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "将顶部面光源抬高至画面上方以避免遮挡左上角标题文字，收紧并增强玻璃球下方的焦散亮斑与周围软阴影对比度，并微调镜头距离让双球构图更舒展。",
+   "usd": 0.0,
+   "out": 14844,
+   "secs": 188.1
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 383.2,
+ "usd": 0,
+ "finished": true
+}

@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "G3_fireworks",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "加快烟花炸开初期的膨胀速度并收紧中心闪光衰减，消除炸开瞬间偏糊的光团，同时微调7号烟花轨迹避免与5号环形重叠并增强天际线受光反光。",
+   "usd": 0.0,
+   "out": 12308,
+   "secs": 88.6
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 110.4,
+ "usd": 0,
+ "finished": true
+}

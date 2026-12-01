@@ -1,0 +1,35 @@
+{
+ "model": "gemini-4-neon",
+ "task": "B3_cube_section",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "拉远相机并缩小切割平面与底部卡片高度，使正方体和切割平面完整落在标题与底栏之间的居中安全区，同时优化时间缓动曲线与旋转角度，让六边形过渡和正六边形中点更清晰且无遮挡。",
+   "usd": 0.0,
+   "out": 15221,
+   "secs": 142.3
+  },
+  {
+   "k": 3,
+   "note": "略微拉远相机并微调切割平面尺寸，消除中后段切割平面尖角与副标题、底部卡片边缘的轻微接触，同时为正六边形状态的 3D 悬浮标签增加白色外描边以提升对比度。",
+   "usd": 0.0,
+   "out": 12562,
+   "secs": 156.8
+  },
+  {
+   "k": 4,
+   "error": "invalid model selection (--model \"Gemini 4 Neon (Medium)\" --effort \"\"): model Gemini 4 Neon (Medium) is not recognized as a known model or custom model in settings"
+  }
+ ],
+ "stop": "request failed",
+ "final": "r3",
+ "wall_s": 479.3,
+ "usd": 0,
+ "finished": true
+}

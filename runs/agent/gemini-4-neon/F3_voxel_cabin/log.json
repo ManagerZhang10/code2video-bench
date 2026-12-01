@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-neon",
+ "task": "F3_voxel_cabin",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "移除镜头轨道视线内的前景遮挡松树、拉远并优化构图视角、提亮暗木屋顶与暮色光线层次，并过滤贴近镜头的超大雪花。",
+   "usd": 0.0,
+   "out": 15399,
+   "secs": 141.7
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 176.6,
+ "usd": 0,
+ "finished": true
+}

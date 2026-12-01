@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "C3_galton_board",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16626,
+  "output_tokens": 10983,
+  "reasoning_tokens": 4170,
+  "secs": 79.5
+ },
+ "usd": 0.0,
+ "html_chars": 16920,
+ "wall_s": 79.5
+}

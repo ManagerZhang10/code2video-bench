@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "C2_wave_interference",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "降低波幅并引入二阶斯托克斯波形与暗场光学布光以消除平水炫光、凸显平静的干涉抵消带，改用水下立柱式点波源去除横杆遮挡，并增加远端消波使标题区完全清晰。",
+   "usd": 0.0,
+   "out": 31254,
+   "secs": 545.2
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 672.9,
+ "usd": 0,
+ "finished": true
+}

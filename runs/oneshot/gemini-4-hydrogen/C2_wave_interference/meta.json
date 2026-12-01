@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "C2_wave_interference",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16620,
+  "output_tokens": 7162,
+  "reasoning_tokens": 2548,
+  "secs": 49.5
+ },
+ "usd": 0.0,
+ "html_chars": 12147,
+ "wall_s": 49.5
+}

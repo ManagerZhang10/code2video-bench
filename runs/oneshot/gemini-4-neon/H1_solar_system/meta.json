@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "H1_solar_system",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15926,
+  "output_tokens": 18325,
+  "reasoning_tokens": 6325,
+  "secs": 149.5
+ },
+ "usd": 0.0,
+ "html_chars": 28375,
+ "wall_s": 149.5
+}

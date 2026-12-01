@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "E2_four_stroke",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15955,
+  "output_tokens": 31424,
+  "reasoning_tokens": 8446,
+  "secs": 251.8
+ },
+ "usd": 0.0,
+ "html_chars": 56855,
+ "wall_s": 251.8
+}

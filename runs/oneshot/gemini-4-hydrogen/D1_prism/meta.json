@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "D1_prism",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16632,
+  "output_tokens": 13167,
+  "reasoning_tokens": 5155,
+  "secs": 86.6
+ },
+ "usd": 0.0,
+ "html_chars": 18632,
+ "wall_s": 86.6
+}

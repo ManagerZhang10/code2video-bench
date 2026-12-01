@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "G2_elephant_toothpaste",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16614,
+  "output_tokens": 13431,
+  "reasoning_tokens": 3399,
+  "secs": 91.1
+ },
+ "usd": 0.0,
+ "html_chars": 23777,
+ "wall_s": 91.1
+}

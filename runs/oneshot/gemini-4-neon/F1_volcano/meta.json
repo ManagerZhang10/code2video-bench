@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "F1_volcano",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15920,
+  "output_tokens": 27114,
+  "reasoning_tokens": 9574,
+  "secs": 234.2
+ },
+ "usd": 0.0,
+ "html_chars": 42148,
+ "wall_s": 234.2
+}

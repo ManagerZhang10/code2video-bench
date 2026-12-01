@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "B1_fourier_cat",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "提前第 3 轮 128 圆闭合时刻以完整展示闭合猫轮廓与柔和填充，修正笔尖放大镜在 2 圆阶段的缩放倍率，并优化猫颈部、前爪与翘尾曲线比例。",
+   "usd": 0.0,
+   "out": 21401,
+   "secs": 315.5
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 374.8,
+ "usd": 0,
+ "finished": true
+}

@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-neon",
+ "task": "B1_fourier_cat",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "修复第 4 帧（5.83s）阶段淡出导致的空白画面，改为无缝交接并优化三阶段时长让 2/16/128 闭合轮廓均可清晰展示，同时提高旋转圆链亮度层次并微调猫耳比例。",
+   "usd": 0.0,
+   "out": 11688,
+   "secs": 113.5
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 141.4,
+ "usd": 0,
+ "finished": true
+}

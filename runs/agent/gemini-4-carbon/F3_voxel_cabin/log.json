@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "F3_voxel_cabin",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "修复体素小屋 InstancedMesh 在 t=0 时因初始包围球位于地下导致后续帧被视锥剔除而不可见的严重问题，并优化镜头构图、无缝雪地、八边形地基/墙体/屋顶逐层建造节奏以及门灯与窗格暖光细节。",
+   "usd": 0.0,
+   "out": 29705,
+   "secs": 493.4
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 563.8,
+ "usd": 0,
+ "finished": true
+}

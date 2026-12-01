@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "F3_voxel_cabin",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15929,
+  "output_tokens": 26945,
+  "reasoning_tokens": 12710,
+  "secs": 337.9
+ },
+ "usd": 0.0,
+ "html_chars": 34170,
+ "wall_s": 337.9
+}

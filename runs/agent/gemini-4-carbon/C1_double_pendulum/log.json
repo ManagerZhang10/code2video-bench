@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "C1_double_pendulum",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "修复底部间距演化曲线被 HUD 背景遮挡发暗的问题，优化初值筛选与状态判定避免后段轨迹回近导致状态回退，改进起点标注避让轨迹并增强橙青双色重叠与尾迹层次感。",
+   "usd": 0.0,
+   "out": 31103,
+   "secs": 375.7
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 428.2,
+ "usd": 0,
+ "finished": true
+}

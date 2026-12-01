@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "G1_fish_school",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16620,
+  "output_tokens": 13421,
+  "reasoning_tokens": 4102,
+  "secs": 88.8
+ },
+ "usd": 0.0,
+ "html_chars": 22684,
+ "wall_s": 88.8
+}

@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "A2_hash_chain",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "将校验印章（✓ / ✗）收入每个区块内部底栏、修复卡片位移导致的箭头错位并让箭头直连「本块哈希 → 下一块上一块哈希」，同时优化第 2 块改字高亮间距与顶部篡改提示签。",
+   "usd": 0.0,
+   "out": 26302,
+   "secs": 424.8
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 482.7,
+ "usd": 0,
+ "finished": true
+}

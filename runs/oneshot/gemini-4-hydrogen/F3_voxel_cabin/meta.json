@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "F3_voxel_cabin",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16636,
+  "output_tokens": 15844,
+  "reasoning_tokens": 6651,
+  "secs": 106.4
+ },
+ "usd": 0.0,
+ "html_chars": 25001,
+ "wall_s": 106.4
+}

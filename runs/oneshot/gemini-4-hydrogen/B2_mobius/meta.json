@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "B2_mobius",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16542,
+  "output_tokens": 14608,
+  "reasoning_tokens": 7362,
+  "secs": 105.0
+ },
+ "usd": 0.0,
+ "html_chars": 19075,
+ "wall_s": 105.0
+}

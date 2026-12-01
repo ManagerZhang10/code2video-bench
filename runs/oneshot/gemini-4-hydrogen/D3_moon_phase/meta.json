@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "D3_moon_phase",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16627,
+  "output_tokens": 13921,
+  "reasoning_tokens": 5450,
+  "secs": 90.4
+ },
+ "usd": 0.0,
+ "html_chars": 19975,
+ "wall_s": 90.4
+}

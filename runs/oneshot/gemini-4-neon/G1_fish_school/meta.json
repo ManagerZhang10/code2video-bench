@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "G1_fish_school",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15916,
+  "output_tokens": 18750,
+  "reasoning_tokens": 6572,
+  "secs": 165.6
+ },
+ "usd": 0.0,
+ "html_chars": 28663,
+ "wall_s": 165.6
+}

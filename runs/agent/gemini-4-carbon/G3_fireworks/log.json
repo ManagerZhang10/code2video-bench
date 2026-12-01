@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "G3_fireworks",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "修复地平线环境光在 y=760 处的矩形硬边裁切瑕疵，避开左上角标题区消除文字遮挡，大幅增强升空长尾迹、垂柳长弧度下坠拖尾、三种花型辨识度以及爆炸瞬间对建筑立面与海面的动态照亮效果。",
+   "usd": 0.0,
+   "out": 30039,
+   "secs": 425.2
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 489.2,
+ "usd": 0,
+ "finished": true
+}

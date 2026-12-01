@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "F2_block_tower",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16611,
+  "output_tokens": 8030,
+  "reasoning_tokens": 3170,
+  "secs": 58.6
+ },
+ "usd": 0.0,
+ "html_chars": 13091,
+ "wall_s": 58.6
+}

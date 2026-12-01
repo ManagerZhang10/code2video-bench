@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "E3_hdd_exploded",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16637,
+  "output_tokens": 16705,
+  "reasoning_tokens": 3224,
+  "secs": 126.7
+ },
+ "usd": 0.0,
+ "html_chars": 32663,
+ "wall_s": 126.7
+}

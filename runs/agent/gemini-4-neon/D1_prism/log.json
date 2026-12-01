@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-neon",
+ "task": "D1_prism",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "修复重复 seek 一致性问题（移除标题 DOM 动态变换并显式重置画布状态），优化棱镜倾角与色散张角，并将「红光 · 偏折最小」标注移至红光外侧干净区域消除遮挡。",
+   "usd": 0.0,
+   "out": 25302,
+   "secs": 589.0
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 617.5,
+ "usd": 0,
+ "finished": true
+}

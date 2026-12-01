@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-neon",
+ "task": "A3_binary_search",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "修复左右边界指针徽章裁切与历史轨迹右侧文字贴边重叠问题，并调整各步指针与卡片同步节奏使每一帧状态完全一致。",
+   "usd": 0.0,
+   "out": 15164,
+   "secs": 154.4
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 188.5,
+ "usd": 0,
+ "finished": true
+}

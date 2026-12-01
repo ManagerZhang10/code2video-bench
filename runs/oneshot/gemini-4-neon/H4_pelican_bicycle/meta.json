@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "H4_pelican_bicycle",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15977,
+  "output_tokens": 23354,
+  "reasoning_tokens": 4671,
+  "secs": 191.5
+ },
+ "usd": 0.0,
+ "html_chars": 43780,
+ "wall_s": 191.5
+}

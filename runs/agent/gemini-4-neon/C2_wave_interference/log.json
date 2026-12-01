@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-neon",
+ "task": "C2_wave_interference",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "加强顶部渐变遮罩并微调镜头构图以彻底解决高光干扰副标题可读性的问题，同时缩短波源探针并将标签移至探针顶端避免穿插重叠。",
+   "usd": 0.0,
+   "out": 9963,
+   "secs": 96.1
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 130.3,
+ "usd": 0,
+ "finished": true
+}

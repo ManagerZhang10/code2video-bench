@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "D1_prism",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "修复重复 seek 画面不一致问题（移除 DOM 动态样式引起的合成层抖动并启用确定性 Canvas 渲染），增强三棱镜三维立体切面玻璃质感、棱镜内色散分束与多重内反光，并拉宽出射七色光谱角展度使红紫偏折对比更鲜明。",
+   "usd": 0.0,
+   "out": 40191,
+   "secs": 600.6
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 678.5,
+ "usd": 0,
+ "finished": true
+}

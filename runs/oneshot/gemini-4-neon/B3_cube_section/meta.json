@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "B3_cube_section",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15922,
+  "output_tokens": 16866,
+  "reasoning_tokens": 5674,
+  "secs": 143.4
+ },
+ "usd": 0.0,
+ "html_chars": 26659,
+ "wall_s": 143.4
+}

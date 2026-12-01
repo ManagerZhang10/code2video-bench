@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "F1_volcano",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15923,
+  "output_tokens": 43777,
+  "reasoning_tokens": 17917,
+  "secs": 591.5
+ },
+ "usd": 0.0,
+ "html_chars": 62171,
+ "wall_s": 591.5
+}

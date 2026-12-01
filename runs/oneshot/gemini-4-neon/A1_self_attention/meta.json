@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "A1_self_attention",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15962,
+  "output_tokens": 26811,
+  "reasoning_tokens": 11851,
+  "secs": 226.7
+ },
+ "usd": 0.0,
+ "html_chars": 36338,
+ "wall_s": 226.7
+}

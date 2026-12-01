@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-neon",
+ "task": "H1_solar_system",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "收紧外行星轨道半径并重新分配天王星与海王星的方位角以避免贴边，提升轨道线与底部参数栏可读性，并将太阳标签纳入防重叠避让。",
+   "usd": 0.0,
+   "out": 15568,
+   "secs": 145.5
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 179.6,
+ "usd": 0,
+ "finished": true
+}

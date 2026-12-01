@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "B3_cube_section",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "缩小正方体与切割平面尺寸以完全收入标题与底部HUD之间的安全区，调整体对角线平移区间与缓慢转动角度，避免截面侧扁或出现退化短边，让三角形与六边形的过渡及中点正六边形在每一帧都清晰无遮挡。",
+   "usd": 0.0,
+   "out": 11275,
+   "secs": 86.5
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 115.5,
+ "usd": 0,
+ "finished": true
+}

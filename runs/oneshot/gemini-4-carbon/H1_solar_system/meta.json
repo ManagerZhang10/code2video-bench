@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "H1_solar_system",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15922,
+  "output_tokens": 14548,
+  "reasoning_tokens": 1949,
+  "secs": 162.1
+ },
+ "usd": 0.0,
+ "html_chars": 28484,
+ "wall_s": 162.1
+}

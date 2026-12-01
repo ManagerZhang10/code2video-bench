@@ -93,6 +93,37 @@ def _claude_cli(cfg, text_parts, images, system, timeout):
                          "reasoning_tokens": None}, float(d.get("total_cost_usd") or 0)
 
 
+def _agy_cli(cfg, text_parts, images, system, timeout):
+    """Antigravity CLI in print mode. With images it reads the contact sheet via read_file."""
+    parts = ([system, "\n\n"] if system else []) + list(text_parts)
+    text = "".join(parts)
+    cmd = ["agy", "-p", text, "--model", cfg["model"], "--output-format", "json",
+           "--disable-slash-commands", "--new-project", "--print-timeout", f"{int(timeout)}s"]
+    if images:
+        text += "\n\n" + "\n".join(f"关键帧拼图文件：{p}（请先用 read_file 工具查看这张图，不要读取或修改其他文件）" for p in images)
+        cmd[2] = text
+        cmd += ["--dangerously-skip-permissions", "--add-dir", str(Path(images[0]).parent)]
+        cwd = str(Path(images[0]).parent)
+    else:
+        cmd[2] = text + "\n\n（请不要调用任何工具、不要读写任何文件，直接输出完整的 ```html 代码块。）"
+        cwd = "/tmp"
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
+                       stdin=subprocess.DEVNULL, cwd=cwd)
+    raw = (r.stdout or "").strip()
+    json_line = next((l for l in reversed(raw.splitlines()) if l.strip().startswith("{")), raw)
+    if not json_line:
+        raise RuntimeError((r.stderr or f"empty output, rc={r.returncode}")[:300])
+    d = json.loads(json_line)
+    if d.get("status") != "SUCCESS":
+        raise RuntimeError(str(d.get("error") or d.get("status"))[:300])
+    u = d.get("usage") or {}
+    return d.get("response") or "", {
+        "input_tokens": u.get("input_tokens"),
+        "output_tokens": u.get("output_tokens"),
+        "reasoning_tokens": u.get("thinking_tokens"),
+    }, 0.0
+
+
 def _cost(cfg, usage, headers) -> float:
     if headers.get("x-litellm-response-cost"):  # LiteLLM proxies report the cost per call
         return float(headers["x-litellm-response-cost"])
@@ -102,7 +133,7 @@ def _cost(cfg, usage, headers) -> float:
     return 0.0
 
 
-PROVIDERS = {"openai": _openai, "anthropic": _anthropic, "claude-cli": _claude_cli}
+PROVIDERS = {"openai": _openai, "anthropic": _anthropic, "claude-cli": _claude_cli, "agy-cli": _agy_cli}
 
 
 def chat(tag: str, text_parts, system: str, images=(), timeout: float = 1800, tries: int = 1):
@@ -120,7 +151,7 @@ def chat(tag: str, text_parts, system: str, images=(), timeout: float = 1800, tr
         except urllib.error.HTTPError as e:
             if e.code not in RETRY or k == tries - 1:
                 raise RuntimeError(f"HTTP {e.code}: {e.read()[:300]!r}") from None
-        except (TimeoutError, urllib.error.URLError):
+        except (TimeoutError, urllib.error.URLError, subprocess.TimeoutExpired):
             if k == tries - 1:
                 raise
         time.sleep(10 * (k + 1))

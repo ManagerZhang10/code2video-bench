@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "D1_prism",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15919,
+  "output_tokens": 42678,
+  "reasoning_tokens": 22801,
+  "secs": 509.5
+ },
+ "usd": 0.0,
+ "html_chars": 48206,
+ "wall_s": 509.5
+}

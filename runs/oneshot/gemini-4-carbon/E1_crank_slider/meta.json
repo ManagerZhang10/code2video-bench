@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "E1_crank_slider",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15928,
+  "output_tokens": 24172,
+  "reasoning_tokens": 13211,
+  "secs": 403.4
+ },
+ "usd": 0.0,
+ "html_chars": 28212,
+ "wall_s": 403.5
+}

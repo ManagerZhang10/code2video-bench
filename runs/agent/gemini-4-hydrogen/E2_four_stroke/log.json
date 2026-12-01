@@ -1,0 +1,36 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "E2_four_stroke",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "调整相机视距与引擎垂直居中位置以彻底消除顶部标题与底部 HUD 遮挡，并增强曲轴箱补光、剖面边缘对比度与点火火花层次感。",
+   "usd": 0.0,
+   "out": 14853,
+   "secs": 107.0
+  },
+  {
+   "k": 3,
+   "note": "修复排气冲程粒子更新中变量 `r` 未声明导致的 `ReferenceError`，使 540°–720° 排气冲程与曲轴转角正常渲染。",
+   "usd": 0.0,
+   "out": 13683,
+   "secs": 93.4
+  },
+  {
+   "k": 4,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r3",
+ "wall_s": 230.1,
+ "usd": 0,
+ "finished": true
+}

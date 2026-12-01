@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "E2_four_stroke",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16661,
+  "output_tokens": 16171,
+  "reasoning_tokens": 4244,
+  "secs": 110.5
+ },
+ "usd": 0.0,
+ "html_chars": 31761,
+ "wall_s": 110.5
+}

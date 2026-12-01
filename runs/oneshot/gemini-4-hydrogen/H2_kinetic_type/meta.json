@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "H2_kinetic_type",
+ "ok": true,
+ "usage": {
+  "input_tokens": 2826,
+  "output_tokens": 7366,
+  "reasoning_tokens": 1782,
+  "secs": 54.5
+ },
+ "usd": 0.0,
+ "html_chars": 15783,
+ "wall_s": 54.5
+}

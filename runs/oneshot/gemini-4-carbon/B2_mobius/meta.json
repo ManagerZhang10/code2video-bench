@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "B2_mobius",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15833,
+  "output_tokens": 47352,
+  "reasoning_tokens": 32389,
+  "secs": 580.5
+ },
+ "usd": 0.0,
+ "html_chars": 37850,
+ "wall_s": 580.5
+}

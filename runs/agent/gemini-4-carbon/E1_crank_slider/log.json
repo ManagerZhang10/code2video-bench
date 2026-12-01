@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "E1_crank_slider",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "调整为立体感更强的四分之三视角与真实H型凹槽连杆/曲柄结构，优化红褐色金属飞轮与高反差金属棚拍反射，去掉顶出过高的导杆并加入清晰柔和的墙面与地面投影，同时调整转速使各关键帧完整展现上下止点与左右摆角。",
+   "usd": 0.0,
+   "out": 31072,
+   "secs": 421.7
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 496.9,
+ "usd": 0,
+ "finished": true
+}

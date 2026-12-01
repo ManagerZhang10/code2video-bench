@@ -15,7 +15,7 @@ render() {
   echo "rendered $d"
 }
 export -f render
-{ find runs/oneshot -name index.html -mindepth 4 -maxdepth 4; find runs/agent -path '*/final/index.html'; } |
+{ find runs/oneshot -name index.html -mindepth 3 -maxdepth 3; find runs/agent -path '*/final/index.html'; } |
   while read f; do d=$(dirname "$f"); [ -f "$d/video.render.json" ] && [ "$d/video.render.json" -nt "$f" ] || echo "$d"; done |
   xargs -P "$J" -I@ bash -c 'render @'
 python3 bench/build_site.py

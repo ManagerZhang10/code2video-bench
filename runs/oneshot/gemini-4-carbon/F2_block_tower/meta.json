@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "F2_block_tower",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15906,
+  "output_tokens": 21994,
+  "reasoning_tokens": 14116,
+  "secs": 276.4
+ },
+ "usd": 0.0,
+ "html_chars": 20377,
+ "wall_s": 276.4
+}

@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "G3_fireworks",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15916,
+  "output_tokens": 35737,
+  "reasoning_tokens": 14778,
+  "secs": 548.5
+ },
+ "usd": 0.0,
+ "html_chars": 51572,
+ "wall_s": 548.6
+}

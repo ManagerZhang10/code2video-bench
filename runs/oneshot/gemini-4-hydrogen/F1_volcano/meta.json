@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "F1_volcano",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16622,
+  "output_tokens": 14703,
+  "reasoning_tokens": 3077,
+  "secs": 106.3
+ },
+ "usd": 0.0,
+ "html_chars": 28812,
+ "wall_s": 106.3
+}

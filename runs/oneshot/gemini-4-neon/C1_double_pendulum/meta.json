@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "C1_double_pendulum",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15835,
+  "output_tokens": 16458,
+  "reasoning_tokens": 8403,
+  "secs": 153.6
+ },
+ "usd": 0.0,
+ "html_chars": 18867,
+ "wall_s": 153.6
+}

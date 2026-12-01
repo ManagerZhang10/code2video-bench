@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "F3_voxel_cabin",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "调整相机距离与俯仰重心使屋顶不再遮挡左上角标题文字，并提亮深色木屋顶与浅色木墙的色调对比以增强体素层叠立体感。",
+   "usd": 0.0,
+   "out": 10680,
+   "secs": 77.0
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 100.2,
+ "usd": 0,
+ "finished": true
+}

@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-neon",
+ "task": "G2_elephant_toothpaste",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "将泡沫改为“柔和体积底层+多尺度光泽泡”融合渲染以消除硬珠感，优化喷柱伞状弧线与催化滴落节奏，并收紧堆积边界避免边缘裁切。",
+   "usd": 0.0,
+   "out": 19455,
+   "secs": 168.0
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 198.2,
+ "usd": 0,
+ "finished": true
+}

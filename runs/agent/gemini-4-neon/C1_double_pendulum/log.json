@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-neon",
+ "task": "C1_double_pendulum",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "将初始 Δθ = 0.34° 标注固定在起点外侧避免被尾迹遮挡，并将 HUD 的累计角差改为直观的末端物理间距（米）。",
+   "usd": 0.0,
+   "out": 9735,
+   "secs": 104.5
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 145.6,
+ "usd": 0,
+ "finished": true
+}

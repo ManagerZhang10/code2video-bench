@@ -1,0 +1,24 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "B2_mobius",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "调整莫比乌斯带三维倾角与扭转相位使单面扭转结构及第 1、2 圈橙色轨迹全程清晰可见，消除带面高光过曝，并将第 1 圈终点背面停顿标注与引线精准对齐关键帧。",
+   "usd": 0.0,
+   "out": 33303,
+   "secs": 409.8
+  }
+ ],
+ "stop": "time limit",
+ "final": "r2",
+ "wall_s": 1085.8,
+ "usd": 0,
+ "finished": true
+}

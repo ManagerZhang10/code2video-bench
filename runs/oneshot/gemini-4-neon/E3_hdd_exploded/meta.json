@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "E3_hdd_exploded",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15930,
+  "output_tokens": 30702,
+  "reasoning_tokens": 10681,
+  "secs": 263.8
+ },
+ "usd": 0.0,
+ "html_chars": 49049,
+ "wall_s": 263.8
+}

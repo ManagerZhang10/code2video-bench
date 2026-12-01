@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "C3_galton_board",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15920,
+  "output_tokens": 25472,
+  "reasoning_tokens": 13977,
+  "secs": 217.7
+ },
+ "usd": 0.0,
+ "html_chars": 29326,
+ "wall_s": 217.7
+}

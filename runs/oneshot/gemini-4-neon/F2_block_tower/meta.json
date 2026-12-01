@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-neon",
+ "task": "F2_block_tower",
+ "ok": true,
+ "usage": {
+  "input_tokens": 15907,
+  "output_tokens": 13709,
+  "reasoning_tokens": 6740,
+  "secs": 119.3
+ },
+ "usd": 0.0,
+ "html_chars": 17576,
+ "wall_s": 119.3
+}

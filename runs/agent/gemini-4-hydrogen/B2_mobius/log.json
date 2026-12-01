@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "B2_mobius",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "缩小莫比乌斯带尺寸并调整相机与旋转角度，避免与顶部标题及底部 HUD 重叠，同时提前完成第二圈并在「2 圈」徽章处保持完全不透明与清晰居中展示。",
+   "usd": 0.0,
+   "out": 10544,
+   "secs": 85.8
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 127.3,
+ "usd": 0,
+ "finished": true
+}

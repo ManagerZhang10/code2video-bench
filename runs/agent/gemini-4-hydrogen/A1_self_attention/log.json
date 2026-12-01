@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "A1_self_attention",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "为百分比权重标签添加深色描边防遮挡并微调位置，同时增强 Q→K 与 V→it 曲线的箭头指向。",
+   "usd": 0.0,
+   "out": 12083,
+   "secs": 93.6
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 116.6,
+ "usd": 0,
+ "finished": true
+}

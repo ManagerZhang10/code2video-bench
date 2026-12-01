@@ -47,6 +47,7 @@
 | 22 | **太阳系**<br>1 秒 = 36.5 天 | 八大行星按真实周期比公转，10 秒地球一圈，日期计数 0–365 天。 10s | <a href="https://managerzhang10.github.io/code2video-bench/agent.html#H1_solar_system"><img src="docs/strips/H1_solar_system.gif" width="420"></a> |
 | 23 | **SIGNAL**<br>故障风片头 | 「SIGNAL」以 RGB 错位故障效果出现，稳定后出现小字并定格。 8s | <a href="https://managerzhang10.github.io/code2video-bench/agent.html#H2_kinetic_type"><img src="docs/strips/H2_kinetic_type.gif" width="420"></a> |
 | 24 | **像素巫师**<br>蓄力、施法、回收 ᴺᶜ | 像素巫师蓄力、施法击中木桩、收杖待机，边缘不能有抗锯齿。 8s | <a href="https://managerzhang10.github.io/code2video-bench/agent.html#H3_pixel_wizard"><img src="docs/strips/H3_pixel_wizard.gif" width="420"></a> |
+| 25 | **鹈鹕骑自行车**<br>脚蹬踏板，沿路骑行 | 滨海公路旁带大喉囊的鹈鹕蹬踏板骑完整自行车前行，背景视差滚动。 8s | <a href="https://managerzhang10.github.io/code2video-bench/agent.html#H4_pelican_bicycle">查看视频 →</a> |
 
 每条预览从左到右：SenseNova · Qwen3.8-27B（关思考）· DeepSeek V4.1 Flash · GPT-6.2 · GPT-6 Astra · Opus 5.5 · Fable 5.2。灰格表示该模型最终版没能渲染出视频。点预览图打开大图视频。ᴺᶜ 表示改编自 VibeVideoBench，许可证 CC BY-NC-SA 4.0。
 
@@ -62,6 +63,9 @@
 | GPT-6 Astra | 24 / 24 | 24 / 24 | 9 | 24 |
 | Claude Opus 5.5 | 24 / 24 | 24 / 24 | 21 | 24 |
 | Claude Fable 5.2 | 24 / 24 | 24 / 24 | 17 | 24 |
+| Gemini 4 Carbon (Medium) | 16 / 25 | 16 / 25 | 15 | 11 |
+| Gemini 4 Neon (Medium) | 25 / 25 | 25 / 25 | 23 | 23 |
+| Gemini 4 Hydrogen (Medium) | 25 / 25 | 25 / 25 | 20 | 25 |
 
 "能播"只表示页面跑起来、录出了完整视频，还不是质量分；按每题必须项做 VLM 判分加人工复核是下一步。各家思考档位都用默认设置，每题只跑一次，设置和已知问题见 [docs/method.md](docs/method.md)。
 

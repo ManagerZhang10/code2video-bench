@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "C1_double_pendulum",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16531,
+  "output_tokens": 10279,
+  "reasoning_tokens": 4240,
+  "secs": 76.0
+ },
+ "usd": 0.0,
+ "html_chars": 15429,
+ "wall_s": 76.0
+}

@@ -1,0 +1,24 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "H3_pixel_wizard",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "放大像素巫师与木桩角色比例并加描边细节，增强蓄力向内收拢粒子流线，优化命中时刻避免白块遮挡木桩并清晰呈现飞出轨迹残影、木桩受击后仰与彩色像素火花飞溅。",
+   "usd": 0.0,
+   "out": 33178,
+   "secs": 495.5
+  }
+ ],
+ "stop": "time limit",
+ "final": "r2",
+ "wall_s": 1226.0,
+ "usd": 0,
+ "finished": true
+}

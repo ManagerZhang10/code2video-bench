@@ -1,0 +1,29 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "A3_binary_search",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "将格子索引移至左下角避免被顶部指针徽章遮挡，并提前第 1 步中点显示时机使首帧即同时可见 lo/mid/hi 三个指针。",
+   "usd": 0.0,
+   "out": 10407,
+   "secs": 83.8
+  },
+  {
+   "k": 3,
+   "note": "DONE",
+   "usd": 0.0
+  }
+ ],
+ "stop": "model said DONE",
+ "final": "r2",
+ "wall_s": 122.0,
+ "usd": 0,
+ "finished": true
+}

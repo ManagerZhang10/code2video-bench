@@ -80,13 +80,20 @@ def run_task(tag: str, idx: int, t: dict, rounds: int, minutes: float, cap: floa
         notes = "\n".join(f"- 第 {r['k']} 轮：{r.get('note', '')}" for r in log["rounds"])
         parts = [user_prompt(idx, t),
                  f"\n\n这是第 {k} 轮。之前各轮：\n{notes}\n\n你上一版的完整代码：\n```html\n{(cur / 'index.html').read_text()}\n```\n\n上一版的自动检查结果：\n{fb_text}"]
-        if sheet and cfg["provider"] != "claude-cli":
+        if sheet and cfg["provider"] not in ("claude-cli", "agy-cli"):
             parts.append("\n\n上一版的关键帧拼图：")
+        remaining = minutes * 60 - (time.time() - t0)
+        if remaining <= 15:
+            log["stop"] = "time limit"; break
+        req_timeout = min(float(os.environ.get("C2V_TIMEOUT", 1800)), remaining)
         try:
             text, u, usd = client.chat(tag, parts, system, images=[str(sheet)] if sheet else [],
-                                       timeout=float(os.environ.get("C2V_TIMEOUT", 1800)), tries=2)
+                                       timeout=req_timeout, tries=2)
         except Exception as e:  # noqa: BLE001
-            log["rounds"].append({"k": k, "error": str(e)[:300]}); log["stop"] = "request failed"
+            if time.time() - t0 >= minutes * 60 - 5:
+                log["rounds"].append({"k": k, "error": "time limit reached during round"}); log["stop"] = "time limit"
+            else:
+                log["rounds"].append({"k": k, "error": str(e)[:300]}); log["stop"] = "request failed"
             break
         charge({"model": tag, "task": t["id"], "round": k, "usd": usd, "out": u.get("output_tokens"), "secs": u.get("secs"), "ts": time.time()})
         rk = d / f"r{k}"

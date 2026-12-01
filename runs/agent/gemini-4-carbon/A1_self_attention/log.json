@@ -1,0 +1,35 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "A1_self_attention",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "消除 it 上下端口与连线和权重标签的重叠，修复底部权重条分段断缝，加入 it 词块内部液位染色过程与独立 K/V 收发端口，优化时间节奏使点积、最大权重与加权汇入全程清晰可读。",
+   "usd": 0.0,
+   "out": 31211,
+   "secs": 448.5
+  },
+  {
+   "k": 3,
+   "note": "降低顶部 Q-K 连线拱高并固定最大权重标签位置以彻底消除与上方分栏标题及外圈连线的重叠，加入带描边箭头的定向 Value 胶囊粒子与更平缓的液位染色时间窗（5.3s–8.25s），使加权汇入与颜色渐变在各关键帧层次分明。",
+   "usd": 0.0,
+   "out": 30259,
+   "secs": 419.5
+  },
+  {
+   "k": 4,
+   "error": "time limit reached during round"
+  }
+ ],
+ "stop": "time limit",
+ "final": "r3",
+ "wall_s": 936.8,
+ "usd": 0,
+ "finished": true
+}

@@ -1,0 +1,14 @@
+{
+ "model": "gemini-4-hydrogen",
+ "task": "H4_pelican_bicycle",
+ "ok": true,
+ "usage": {
+  "input_tokens": 16682,
+  "output_tokens": 17615,
+  "reasoning_tokens": 4441,
+  "secs": 118.5
+ },
+ "usd": 0.0,
+ "html_chars": 32849,
+ "wall_s": 118.5
+}

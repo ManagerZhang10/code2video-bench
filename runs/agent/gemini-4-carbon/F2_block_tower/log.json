@@ -1,0 +1,28 @@
+{
+ "model": "gemini-4-carbon",
+ "task": "F2_block_tower",
+ "vision": true,
+ "rounds": [
+  {
+   "k": 1,
+   "note": "快速档原样结果",
+   "reused": true
+  },
+  {
+   "k": 2,
+   "note": "修复多块积木共用单个 Cannon Box 形状导致碰撞顶点缓存锁死不倒塌的缺陷，为每块积木独立创建刚体碰撞盒并优化碰撞轨迹，同时改用 HDR 半浮点渲染目标消除发光球过曝死白、增强木块轮廓与放射状投影清晰度。",
+   "usd": 0.0,
+   "out": 42055,
+   "secs": 615.5
+  },
+  {
+   "k": 3,
+   "error": "time limit reached during round"
+  }
+ ],
+ "stop": "time limit",
+ "final": "r2",
+ "wall_s": 1169.6,
+ "usd": 0,
+ "finished": true
+}
