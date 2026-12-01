@@ -30,9 +30,19 @@ def video(tier, m, t):
     return None
 
 
+def is_timeout(meta):
+    if not meta or meta.get("ok"):
+        return False
+    err = (meta.get("error") or "").lower()
+    return ("timeout" in err or "timed out" in err
+            or ("command '['agy'" in err and (meta.get("wall_s") or 0) >= 600))
+
+
 def fail_reason(meta, rep, log=None):
     if log is not None and not log.get("finished"):
         return "not run"
+    if is_timeout(meta):
+        return f'<div><span class="badge-to">TIMEOUT</span><div class="sub">{meta.get("wall_s", 0):.0f}s</div></div>'
     if meta is not None and not meta.get("ok"):
         return "no HTML returned: " + html.escape((meta.get("error") or "")[:90])
     if rep is None:
@@ -47,13 +57,21 @@ def cell(tier, m, t, label):
         if meta is None:
             return f'<div class="cell fail"><div class="empty">not run</div><div class="cap"><b>{label}</b></div></div>'
         u = meta.get("usage") or {}
-        stat = [f"{meta.get('wall_s', 0):.0f}s"] + ([f"{u['output_tokens'] / 1000:.1f}k tok"] if u.get("output_tokens") else [])
+        if is_timeout(meta):
+            stat = ["timeout", f"{meta.get('wall_s', 0):.0f}s"]
+        else:
+            stat = [f"{meta.get('wall_s', 0):.0f}s"] + ([f"{u['output_tokens'] / 1000:.1f}k tok"] if u.get("output_tokens") else [])
         title = ""
     else:
         d = ROOT / "runs/agent" / m / t["id"]
         log, rep = load(d / "log.json"), load(d / "final" / "video.render.json")
         meta = None
         if not log:
+            os_meta = load(ROOT / "runs/oneshot" / m / t["id"] / "meta.json")
+            if is_timeout(os_meta):
+                return (f'<div class="cell fail"><div class="empty"><div><span class="badge-to">TIMEOUT</span>'
+                        f'<div class="sub">one-shot timed out ({os_meta.get("wall_s", 0):.0f}s)</div></div></div>'
+                        f'<div class="cap"><b>{label}</b><span>one-shot timeout</span></div></div>')
             return f'<div class="cell fail"><div class="empty">not run</div><div class="cap"><b>{label}</b></div></div>'
         stat = [f"{len(log['rounds'])} rounds", STOP.get(log.get("stop"), log.get("stop") or ""), f"{log.get('wall_s', 0):.0f}s"]
         if log.get("usd"):
@@ -140,6 +158,8 @@ details{font-size:12px;color:var(--mut);margin-bottom:8px}details ul{padding-lef
 .cell{background:var(--card);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
 .vid{position:relative;aspect-ratio:3/4;background:#111;cursor:zoom-in}.vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .empty{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;color:var(--mut);font-size:12px;word-break:break-word;background:repeating-linear-gradient(45deg,transparent,transparent 8px,var(--line) 8px,var(--line) 16px)}
+.badge-to{display:inline-block;padding:2px 8px;border-radius:4px;background:var(--acc);color:#fff;font-weight:600;font-size:11px;letter-spacing:.04em}
+.empty .sub{margin-top:6px;font-size:11px;color:var(--mut)}
 .cap{padding:6px 8px;font-size:12px;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}.cap span{color:var(--mut)}
 .nav{font-size:13px;margin-bottom:8px}.nav a{color:var(--acc)}
 #zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:9}

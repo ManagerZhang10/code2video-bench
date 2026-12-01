@@ -64,7 +64,7 @@ Strip order: SenseNova · Qwen3.8-27B (no thinking) · DeepSeek V4.1 Flash · GP
 | GPT-6 Astra | 24 / 24 | 24 / 24 | 9 | 24 |
 | Claude Opus 5.5 | 24 / 24 | 24 / 24 | 21 | 24 |
 | Claude Fable 5.2 | 24 / 24 | 24 / 24 | 17 | 24 |
-| Gemini 4 Carbon (Medium) | 16 / 25 | 16 / 25 | 15 | 11 |
+| Gemini 4 Carbon (Medium) | 16 / 25 (9 timeout) | 16 / 25 | 15 | 11 |
 | Gemini 4 Neon (Medium) | 25 / 25 | 25 / 25 | 23 | 23 |
 | Gemini 4 Hydrogen (Medium) | 25 / 25 | 25 / 25 | 20 | 25 |
 

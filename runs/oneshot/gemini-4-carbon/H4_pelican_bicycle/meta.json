@@ -2,6 +2,6 @@
  "model": "gemini-4-carbon",
  "task": "H4_pelican_bicycle",
  "ok": false,
- "error": "Command '['agy', '-p', '你是代码动画导演。用户给你一个 10 秒以内的短视频题目，你只输出一个完整的单文件 HTML，它会被无头 Chromium 逐帧截图编码成 MP4。\\n\\n硬性约定（违反任意一条视为失败）：\\n1. 画布固定 1080×1440（竖屏 3:4），body 无边距、无滚动条，画面铺满视口。\\n2. 画面必须是时间 t（秒）的纯函数：暴露 `window.seek = async (t) => {...}`，调用后画面精确停在 t 时刻；\\n   不得依赖 Date.now()、performance.now()、未固定种子的 Math.random() 或自行运行的 requestAnimationFrame 循环。\\n   需要物理仿真时，用固定步长从 0 积分到 t（可缓存），保证同一 t 永远得到同一帧。\\n3. 设置 `window.DUR = <题目给的秒数>`；所有资源和字体就绪后设置 `window.READY = true`。\\n4. 只允许从 https://cdn.jsdelivr.net/npm/ 加载固定版本的库，其",
+ "error": "timeout after 660s",
  "wall_s": 659.9
 }

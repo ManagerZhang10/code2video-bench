@@ -107,8 +107,11 @@ def _agy_cli(cfg, text_parts, images, system, timeout):
     else:
         cmd[2] = text + "\n\n（请不要调用任何工具、不要读写任何文件，直接输出完整的 ```html 代码块。）"
         cwd = "/tmp"
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
-                       stdin=subprocess.DEVNULL, cwd=cwd)
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
+                           stdin=subprocess.DEVNULL, cwd=cwd)
+    except subprocess.TimeoutExpired:
+        raise TimeoutError(f"timeout after {int(timeout)}s") from None
     raw = (r.stdout or "").strip()
     json_line = next((l for l in reversed(raw.splitlines()) if l.strip().startswith("{")), raw)
     if not json_line:
